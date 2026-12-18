@@ -55,17 +55,11 @@ export function createScene(T, opts = {}) {
     g.putImageData(img, 0, 0); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(30, 15); return t;
   })();
   const grille = tex(128, 128, (g, w) => { g.fillStyle = '#9aa3a3'; g.fillRect(0, 0, w, w); g.fillStyle = '#5b6363'; for (let y = 6; y < w; y += 10) g.fillRect(6, y, w - 12, 4); });
-  const signTex = tex(2048, 380, (g, w, h) => {
-    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#355f4d'); gr.addColorStop(1, '#22443a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(232,196,120,.8)'; g.lineWidth = 6; g.strokeRect(14, 14, w - 28, h - 28);
-    const font = '"Sora","Inter","Helvetica Neue",Arial,sans-serif';
-    g.textBaseline = 'middle'; g.textAlign = 'center';
-    g.font = `700 230px ${font}`; g.fillStyle = '#e9c47a'; const xw = g.measureText('X').width;
-    g.font = `700 170px ${font}`; const bw = g.measureText('BOWLING').width;
-    const gap = 60, total = xw + gap + bw * 1.08, x0 = w / 2 - total / 2;
-    g.font = `700 230px ${font}`; g.fillText('X', x0 + xw / 2, h / 2 + 8);
-    g.font = `700 170px ${font}`; g.fillStyle = '#fbf6ec'; if ('letterSpacing' in g) g.letterSpacing = '14px'; g.fillText('BOWLING', x0 + xw + gap + bw * .54, h / 2 + 8);
-  });
+  const loader = new T.TextureLoader();
+  const band = { ready: 0 };
+  const loadTex = (name, srgb) => loader.load(new URL('./' + name, import.meta.url).href, t => { band.ready++; if (band.ready === 2 && band.mesh) band.mesh.visible = true; }, undefined, () => {});
+  const bandTex = loadTex('band.png'); bandTex.colorSpace = T.SRGBColorSpace; bandTex.anisotropy = 8;
+  const bandGlow = loadTex('band-glow.jpg'); bandGlow.colorSpace = T.SRGBColorSpace; bandGlow.anisotropy = 8;
   const stripeTex = tex(64, 512, (g, w, h) => { g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, w, h); g.fillStyle = '#c0392b'; g.fillRect(0, h * (1 - .70), w, h * .022); g.fillRect(0, h * (1 - .665), w, h * .022); });
 
   const M = {
@@ -84,7 +78,7 @@ export function createScene(T, opts = {}) {
     glass: clipped(new T.MeshPhysicalMaterial({ color: 0xa9c4c2, roughness: .04, metalness: .1, transparent: true, opacity: .32, envMapIntensity: 1.6, side: T.DoubleSide, depthWrite: false })),
     glow: clipped(new T.MeshBasicMaterial({ color: 0xffc06a, transparent: true, opacity: .35 })),
     led: clipped(new T.MeshBasicMaterial({ color: 0xffd28a })),
-    sign: clipped(new T.MeshStandardMaterial({ map: signTex, emissiveMap: signTex, emissive: 0xffffff, emissiveIntensity: .05, roughness: .45, transparent: true })),
+    sign: clipped(new T.MeshStandardMaterial({ map: bandTex, emissiveMap: bandGlow, emissive: 0xffe2b8, emissiveIntensity: .2, roughness: .5, metalness: .05, transparent: true, alphaTest: .03, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })),
     pin: clipped(new T.MeshPhysicalMaterial({ map: stripeTex, roughness: .18, clearcoat: 1, clearcoatRoughness: .1 })),
     ball: clipped(new T.MeshStandardMaterial({ color: 0xc89a3e, metalness: 1, roughness: .2 })),
     hole: clipped(new T.MeshBasicMaterial({ color: 0x2a1d0e })),
@@ -225,28 +219,35 @@ export function createScene(T, opts = {}) {
   const net = new T.LineSegments(netGeo, M.net); membraneGroup.add(net);
   const netCount = netGeo.attributes.position.count;
 
-  // sign band conforming to the dome
+  // signage band: the front half of the membrane, textured from a front elevation
   const signGeo = (() => {
-    const X = 10, z0 = 3.6, z1 = 7.2, nx = 64, nz = 12, pos = [], uv = [], idx = [];
-    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = -X + 2 * X * i / nx, z = z0 + (z1 - z0) * j / nz; const n = normalAt(x, z), y = hxz(x, z); pos.push(x + n.x * .12, y + n.y * .12, z + n.z * .12); uv.push(i / nx, 1 - j / nz); }
-    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const p = j * (nx + 1) + i, q = p + nx + 1; idx.push(p, q, p + 1, p + 1, q, q + 1); }
+    const R = 60, S = 160, pos = [], uv = [], idx = [];
+    for (let i = 0; i <= R; i++) {
+      const s = Math.min(Math.pow(i / R, .9), .9995); const y = hf(s);
+      for (let j = 0; j <= S; j++) {
+        const [ex, ez] = edge(j / S * Math.PI); const x = ex * s, z = ez * s; const n = normalAt(x, z);
+        pos.push(x + n.x * .11, y + n.y * .11, z + n.z * .11); uv.push((x + a) / (2 * a), y / H);
+      }
+    }
+    for (let i = 0; i < R; i++) for (let j = 0; j < S; j++) { const p = i * (S + 1) + j, q = p + S + 1; idx.push(p, q, p + 1, p + 1, q, q + 1); }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
   })();
   const sign = mesh(signGeo, M.sign, membraneGroup, false);
+  sign.visible = false; band.mesh = sign; if (band.ready === 2) sign.visible = true;
 
   // entrance: arched bronze portal with timber fins and a glass wall
   const facade = new T.Group(); upper.add(facade);
-  const W = 9, AH = 6.4, D0 = 7.6, D1 = 14.4;
+  const W = 7.5, AH = 4.6, D0 = 7.6, D1 = 14.4;
   const ring = new T.Shape(); ring.moveTo(-(W + .8), 0); ring.absellipse(0, 0, W + .8, AH + .7, Math.PI, 0, true); ring.absellipse(0, 0, W, AH, 0, Math.PI, false);
   const archGeo = new T.ExtrudeGeometry(ring, { depth: D1 - D0, bevelEnabled: true, bevelSize: .08, bevelThickness: .08, bevelSegments: 2, curveSegments: 48 });
   const arch = mesh(archGeo, M.bronze, facade); arch.position.z = D0;
-  for (let k = 0; k <= 44; k++) { const th = Math.PI * k / 44; const fx = Math.cos(th) * (W + .4), fy = Math.sin(th) * (AH + .35); const f = box(.14, 1.25, .7, M.wood, fx, fy, D1 + .35, facade); f.rotation.z = Math.atan2(fy / (AH + .35) / (AH + .35), fx / (W + .4) / (W + .4)) - Math.PI / 2; }
+  for (let k = 0; k <= 38; k++) { const th = Math.PI * k / 38; const fx = Math.cos(th) * (W + .4), fy = Math.sin(th) * (AH + .35); const f = box(.14, 1.25, .7, M.wood, fx, fy, D1 + .35, facade); f.rotation.z = Math.atan2(fy / (AH + .35) / (AH + .35), fx / (W + .4) / (W + .4)) - Math.PI / 2; }
   const half = new T.Shape(); half.moveTo(-W, 0); half.absellipse(0, 0, W, AH, Math.PI, 0, true); half.lineTo(-W, 0);
   const glassGeo = new T.ShapeGeometry(half, 48);
   const glow = mesh(glassGeo, M.glow, facade, false); glow.position.z = D1 - 1.6;
   const glass = mesh(glassGeo, M.glass, facade, false); glass.position.z = D1 - .15; glass.renderOrder = 2;
-  for (let x = -8; x <= 8.01; x += 1.6) { const hh = AH * Math.sqrt(Math.max(0, 1 - (x / W) ** 2)); box(.09, hh, .14, M.darkBronze, x, hh / 2, D1 - .1, facade); }
-  for (const y of [2.9, 4.9]) { const ww = 2 * W * Math.sqrt(1 - (y / AH) ** 2); box(ww, .09, .14, M.darkBronze, 0, y, D1 - .1, facade); }
+  for (let x = -6.4; x <= 6.41; x += 1.6) { const hh = AH * Math.sqrt(Math.max(0, 1 - (x / W) ** 2)); box(.09, hh, .14, M.darkBronze, x, hh / 2, D1 - .1, facade); }
+  for (const y of [2.2, 3.6]) { const ww = 2 * W * Math.sqrt(1 - (y / AH) ** 2); box(ww, .09, .14, M.darkBronze, 0, y, D1 - .1, facade); }
   const ledPts = []; for (let k = 0; k <= 64; k++) { const th = Math.PI * k / 64; ledPts.push(new T.Vector3(Math.cos(th) * (W + .06), Math.sin(th) * (AH + .06), D1 + .05)); }
   mesh(new T.TubeGeometry(new T.CatmullRomCurve3(ledPts), 96, .07, 6), M.led, facade, false);
   const door = new T.Group(); door.position.set(0, 0, D1 + .9); facade.add(door);
@@ -373,7 +374,7 @@ export function createScene(T, opts = {}) {
     fog.color.copy(cDay.fog).lerp(cDusk.fog, k);
     const g = .35 + .65 * k;
     M.glow.opacity = lerp(.28, .9, k); M.led.color.setRGB(1, .82, .54).multiplyScalar(lerp(.75, 1.6, k));
-    M.sign.emissiveIntensity = lerp(.05, .75, k);
+    M.sign.emissiveIntensity = lerp(.2, 1.7, k);
     M.lampHead.color.set(0xbfb9ad).lerp(tmp.set(0xffe2a8), k).multiplyScalar(lerp(1, 1.8, k));
     headMat.color.set(0xfff2cc).multiplyScalar(lerp(.8, 2.2, k)); tailMat.color.set(0x8a1d12).lerp(tmp.set(0xff3b26), k);
     M.mask.emissiveIntensity = lerp(.35, 1.2, k);
@@ -386,7 +387,7 @@ export function createScene(T, opts = {}) {
   const views = {
     street: { yaw: .42, pitch: .2, dist: 82, target: [0, 4, 4] },
     aerial: { yaw: .8, pitch: .88, dist: 100, target: [0, 2, 0] },
-    entrance: { yaw: .06, pitch: .1, dist: 40, target: [0, 4.5, 9] },
+    entrance: { yaw: .06, pitch: .12, dist: 42, target: [0, 4.2, 9] },
     inside: { yaw: .55, pitch: 1.0, dist: 64, target: [0, 0, 0], cut: true },
     waterfront: { yaw: 2.6, pitch: .3, dist: 90, target: [0, 4, 0] },
   };
