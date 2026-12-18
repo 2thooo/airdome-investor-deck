@@ -1254,12 +1254,14 @@ function fit(){
   sl.style.zoom='';sl.style.minHeight='';
   if(sl.querySelector('details[open]')||sl.querySelector('#model'))return;
   sl.style.minHeight='0px';
-  let h=sl.getBoundingClientRect().height,k=1;
-  for(let t=0;t<5&&h>avail-1;t++){
-    k=Math.max(.78,k*(avail-3)/h);sl.style.zoom=k;
-    h=sl.getBoundingClientRect().height;
-    if(k===.78)break;
+  const lim=avail-3,H=z=>{sl.style.zoom=z;return sl.getBoundingClientRect().height;};
+  let k=1;
+  if(H(1)>lim){
+    let lo=.78,hi=1;
+    if(H(lo)>lim)k=lo;
+    else{for(let t=0;t<7;t++){const m=(lo+hi)/2;if(H(m)<=lim)lo=m;else hi=m;}k=Math.floor(lo*100)/100;}
   }
+  sl.style.zoom=k===1?'':k;
   sl.style.minHeight=(avail/k)+'px';
   sl.dataset.fit=k.toFixed(2);
 }
