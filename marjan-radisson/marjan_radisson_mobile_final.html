@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en" class="ph">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>X Bowling | Radisson Resort Al Marjan Island proposal</title><meta name="description" content="X Bowling commercial partnership proposal for Radisson Resort, Al Marjan Island: concept, shared investment, rental terms, layout, design and power load."><meta name="robots" content="noindex">
+<link rel="preload" href="assets_final/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Instrument Serif";font-weight:400;font-display:swap;src:url(assets_final/InstrumentSerif-400.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(assets_final/Manrope-400.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:600;font-display:swap;src:url(assets_final/Manrope-600.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:700 800;font-display:swap;src:url(assets_final/Manrope-700.woff2) format("woff2")}
+
+:root{--ink:#1a2130;--muted:#555d6a;--paper:#f8f6f2;--white:#fffdf7;--navy:#1b2538;--sky:#2d5f8b;--sky2:#86a4c2;--rule:#d6d0c2;--accent:#a24635;--accent2:#c9876f;--surface:#efebe3;--deep:#141b2b;
+ color-scheme:light;color:var(--ink);background:var(--paper);font-family:Manrope,system-ui,sans-serif;font-synthesis:none}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper)}
+button,select{font:inherit;cursor:pointer}
+button,a{-webkit-tap-highlight-color:transparent}
+:where(a,button,summary,[tabindex="0"]):focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+a{color:inherit}
+[hidden]{display:none!important}
+::selection{background:#dfab91;color:var(--ink)}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+.svg-defs{position:absolute;width:0;height:0}
+.shell{min-height:100svh;display:flex;flex-direction:column}
+.top,.controls{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px clamp(16px,4.7vw,76px);color:var(--ink);background:rgba(248,246,242,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top{border-bottom:1px solid var(--rule)}
+.controls{position:sticky;bottom:0;z-index:3;border-top:1px solid var(--rule);min-height:58px}
+.brand,.controls>span{display:flex;gap:10px;align-items:center;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:750}
+.brand b{display:grid;place-items:center;background:var(--navy);color:var(--white);width:31px;height:31px;border-radius:3px;font-size:16px;letter-spacing:0}
+.toolbar,.pager{display:flex;align-items:center;gap:10px}
+.toolbar button,.pager button,.controls .exit{display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--navy);border:1px solid #b9b7a8;border-radius:4px;padding:7px 10px;font-weight:650}
+.toolbar button:hover,.pager button:hover{background:var(--surface)}
+.toolbar .icon{width:16px;height:16px}
+#fullscreen .icon{width:13px;height:13px;fill:currentColor;stroke:none}
+.pager #next:not(:disabled){background:var(--navy);color:var(--white);border-color:var(--navy)}
+.pager button:disabled{opacity:.4;cursor:default}
+.prev .icon{transform:rotate(180deg)}
+#slide-count{min-width:64px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.controls .exit{margin-left:auto;margin-right:12px}
+.progress{height:2px;background:#e0d9c8}
+.progress div{height:100%;width:0;background:var(--accent);transition:width .28s ease}
+.deck{flex:1;background:radial-gradient(900px 520px at 6% 0%,rgba(45,95,139,.07),transparent 70%),radial-gradient(820px 500px at 100% 35%,rgba(195,146,66,.10),transparent 70%),radial-gradient(900px 600px at 50% 112%,rgba(79,134,173,.07),transparent 70%),var(--paper)}
+body.presenting .top,body.presenting .progress{display:none}
+body.presenting .slide{min-height:calc(100svh - 58px)}
+
+.slide{min-height:calc(100svh - 120px);display:flex;flex-direction:column;padding:clamp(34px,5.2vh,72px) clamp(20px,6vw,104px) 24px;position:relative;overflow:hidden;isolation:isolate}
+.slide-head{margin-bottom:clamp(22px,3.6vh,40px)}
+.eyebrow{display:none}
+h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(40px,4.9vw,80px);letter-spacing:-.025em;line-height:.99;font-weight:400;text-wrap:balance;max-width:20ch;margin:0}
+h1[tabindex="-1"]:focus{outline:none}
+h2,h3,p,figure{margin:0}
+.lede{color:var(--muted);font-size:clamp(14px,1.27vw,19px);margin-top:14px;line-height:1.52;max-width:72ch}
+.body{flex:1;display:grid;gap:clamp(14px,2.4vh,28px);align-content:start;min-width:0}
+.slide-foot{color:var(--muted);border-top:1px solid var(--rule);margin-top:24px;padding-top:11px;font-size:12px;line-height:1.45}
+.slide-foot:has(>span:empty){border:0;padding:0;margin:0}
+.caption,figcaption{font-size:13px;color:var(--muted);line-height:1.5}
+sup{font-size:.6em;line-height:0}
+
+/* cover */
+.cover{background:linear-gradient(160deg,#22304a,#141b2b);color:#fff8eb;padding:clamp(36px,5vw,88px) 55% clamp(25px,5vw,60px) clamp(20px,6vw,104px);justify-content:center}
+.cover .hero-image{position:absolute;z-index:-1;inset:0 0 0 auto;width:50%;height:100%;object-fit:cover;object-position:50% 50%}
+.cover .slide-head{margin:auto 0 0}
+.cover h1{font-size:clamp(52px,6.9vw,116px);line-height:.9;max-width:10ch;color:#fff8eb;text-wrap:initial}
+.cover .lede{color:#d8dde5;max-width:34ch}
+.cover .body{flex:0;margin:26px 0 auto;gap:10px}
+.cover .tag{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#eac3a9}
+.cover .tag b{color:#fff8eb;font-weight:700}
+.cover .slide-foot{border-color:#aab4c260;color:#c3cad5}
+
+/* overview */
+.chapters{display:grid;max-width:980px;border-top:1px solid var(--rule)}
+.chapters a{display:grid;grid-template-columns:52px 1fr 25px;gap:14px;align-items:center;text-decoration:none;padding:17px 0;border-bottom:1px solid var(--rule);font-size:clamp(17px,2vw,28px);font-weight:650}
+.chapters a:hover{background:var(--surface)}
+.chapters small{color:var(--accent);font-size:13px;font-variant-numeric:tabular-nums;font-weight:750}
+.chapters .icon{color:var(--muted)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:clamp(12px,2.45vw,34px)}
+.stat{border-top:1px solid #b3b1aa;padding:16px 0 6px;min-width:0}
+.stat strong{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-variant-numeric:lining-nums tabular-nums;color:var(--navy);font-size:clamp(34px,4.3vw,70px);letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+.stat .cur{font-family:Manrope,system-ui,sans-serif;font-size:.26em;letter-spacing:.12em;font-weight:750;color:var(--accent);margin-right:.35em;vertical-align:.95em}
+.stat>span{display:block;font-size:clamp(12px,1.12vw,16px);margin-top:4px;color:var(--muted);line-height:1.4}
+.stats.small .stat strong{font-size:clamp(28px,3.2vw,52px)}
+
+/* text lists without boxes */
+.offer{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:clamp(14px,2.4vw,34px)}
+.offer li,.offer>div{list-style:none;border-top:1px solid #b3b1aa;padding-top:14px}
+.offer{margin:0;padding:0}
+.offer .icon{color:var(--accent);width:24px;height:24px;margin-bottom:9px}
+.offer h2,.offer h3{font-size:clamp(15px,1.35vw,20px);font-weight:750;line-height:1.2;margin-bottom:6px}
+.offer p{font-size:clamp(13px,1.08vw,15.5px);line-height:1.52;color:var(--muted)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid #b3b1aa}
+.ticks li{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:clamp(13px,1.15vw,16.5px);line-height:1.45}
+.ticks li::before{content:'';width:7px;height:7px;margin-top:.55em;background:var(--accent);border-radius:1px}
+.ticks b{font-weight:750;color:var(--ink)}
+.ticks span{color:var(--muted)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3.6vw,60px)}
+.cols2 h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:780;margin-bottom:8px}
+.terms{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(18px,3.6vw,60px);margin:0;border-top:1px solid #b3b1aa}
+.terms div{display:grid;grid-template-columns:minmax(130px,.8fr) 1.4fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:clamp(13px,1.15vw,16.5px);line-height:1.4}
+.terms dt{color:var(--muted)}
+.terms dd{margin:0;font-weight:700}
+
+/* photos */
+.split{display:grid;grid-template-columns:var(--split,1.15fr 1fr);gap:clamp(18px,4vw,66px);align-items:center}
+.split>*{min-width:0}
+figure img{display:block;width:100%;border-radius:4px;background:#e9e4d7}
+.photo img{height:clamp(260px,46vh,520px);object-fit:cover}
+.frame{background:#fffdf8;border:1px solid var(--rule);border-radius:4px;padding:14px}
+.frame img{object-fit:contain;max-height:56vh;background:#fff}
+figcaption{margin-top:8px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gallery figure{position:relative;overflow:hidden;border-radius:4px}
+.gallery img{height:clamp(150px,23vh,260px);object-fit:cover;border-radius:4px}
+.gallery figcaption{position:absolute;left:10px;bottom:10px;margin:0;background:var(--deep);color:#fff8eb;padding:6px 11px;border-radius:2px;font-size:13px;font-weight:650}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair img{aspect-ratio:3/2;object-fit:cover}
+
+/* bars */
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:clamp(9px,1.5vh,16px)}
+.bars li{display:grid;grid-template-columns:minmax(180px,1.1fr) 2fr minmax(90px,.5fr);align-items:center;gap:14px;font-size:clamp(13px,1.15vw,16.5px)}
+.bars strong{text-align:right;font-variant-numeric:tabular-nums;font-weight:750}
+.track{height:13px;background:#e9e2d3;border-radius:2px;overflow:hidden;position:relative}
+.track i{display:block;width:var(--w);height:100%;background:var(--sky);border-radius:1px;transform-origin:left}
+.bars li.lead i{background:var(--accent)}
+.bars li.soft i{background:repeating-linear-gradient(135deg,#2d5f8b 0 5px,#86a4c2 5px 9px)}
+
+/* stacked rent rows */
+.rent{list-style:none;margin:0;padding:0;display:grid;gap:clamp(14px,2.6vh,26px);position:relative}
+.rent li{display:grid;grid-template-columns:minmax(190px,.9fr) 2.6fr minmax(130px,.6fr);gap:18px;align-items:center}
+.rent .lab b{display:block;font-size:clamp(15px,1.3vw,19px);font-weight:750}
+.rent .lab span{font-size:12.5px;color:var(--muted)}
+.rent .bar{position:relative;height:30px;background:#e9e2d3;border-radius:2px}
+.rent .fill{display:flex;height:100%;width:var(--w);transform-origin:left}
+.rent .fill i{display:block;height:100%}
+.rent .fill .fx{background:var(--navy)}
+.rent .fill .vr{background:var(--accent)}
+.rent .tot{text-align:right;font-family:"Instrument Serif",Georgia,serif;font-size:clamp(24px,2.4vw,38px);color:var(--navy);line-height:1;white-space:nowrap}
+.rent .tot small{display:block;font-family:Manrope,sans-serif;font-size:11.5px;color:var(--muted);letter-spacing:.02em;margin-top:4px}
+.rent .mark{position:absolute;top:-8px;bottom:-8px;left:var(--b);border-left:2px dashed #7d8796;z-index:1}
+.rent .mark em{position:absolute;top:-22px;left:6px;font-style:normal;font-size:11.5px;font-weight:700;color:#4c5562;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted);font-weight:600}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--k)}
+.key i.dash{background:none;border-left:2px dashed #7d8796;width:2px;height:13px;border-radius:0}
+
+/* column chart */
+.cols{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:clamp(12px,2.4vw,36px);align-items:end;height:clamp(190px,33vh,340px);border-bottom:1px solid #b3b1aa;padding-top:28px}
+.col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.col .stack{height:var(--h);display:flex;flex-direction:column-reverse;transform-origin:bottom;border-radius:2px 2px 0 0;overflow:hidden}
+.col .stack i{display:block}
+.col .stack .fx{background:var(--navy);flex:var(--f)}
+.col .stack .vr{background:var(--accent);flex:var(--v)}
+.col b{position:absolute;left:0;right:0;bottom:calc(var(--h) + 6px);text-align:center;font-size:clamp(12px,1.1vw,15px);font-weight:750;font-variant-numeric:tabular-nums}
+.col-labels{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:clamp(12px,2.4vw,36px);margin-top:8px;font-size:12.5px;color:var(--muted);text-align:center}
+.col-labels span b{display:block;color:var(--ink);font-size:13px}
+
+/* line chart */
+.line{display:block;width:100%;height:auto;max-height:44vh;overflow:visible}
+.line text{font:12.5px Manrope,system-ui,sans-serif;fill:var(--muted)}
+.line .grid{stroke:#d5cdbd;fill:none}
+.line .ln{fill:none;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}
+.line .a{stroke:var(--sky)}.line .b{stroke:var(--accent)}.line .c{stroke:#7d8796;stroke-dasharray:6 6}
+.line circle{stroke:#fffdf7;stroke-width:2}
+.line .lab{font-weight:750;fill:var(--ink)}
+
+/* donut */
+.donut-wrap{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:clamp(18px,3vw,44px);align-items:center}
+.donut{position:relative;aspect-ratio:1}
+.donut svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:13}
+.donut strong{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(28px,3vw,46px);color:var(--navy);line-height:1}
+.donut strong small{display:block;font-family:Manrope,sans-serif;font-size:11px;letter-spacing:.12em;color:var(--accent);font-weight:750;margin-bottom:4px}
+.legend-list{list-style:none;margin:0;padding:0;border-top:1px solid #b3b1aa}
+.legend-list li{display:grid;grid-template-columns:12px 1fr auto;gap:4px 12px;padding:13px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.legend-list li i{width:10px;height:10px;border-radius:2px;background:var(--k)}
+.legend-list b{font-size:clamp(14px,1.25vw,18px)}
+.legend-list strong{font-variant-numeric:tabular-nums;font-size:clamp(14px,1.25vw,18px)}
+.legend-list span{grid-column:2/-1;color:var(--muted);font-size:13px;line-height:1.45}
+
+/* plan drawing */
+.plan svg{display:block;width:100%;height:auto;max-height:58vh}
+.plan .room{fill:#fffdf8;stroke:#263248;stroke-width:1.6}
+.plan .enc{fill:rgba(45,95,139,.05);stroke:var(--sky);stroke-width:2.4}
+.plan .zone{fill:rgba(162,70,53,.06);stroke:#b9a48a;stroke-width:1.2;stroke-dasharray:5 4}
+.plan .tbl{fill:#e9f0f5;stroke:#5d7f9f;stroke-width:1.2}
+.plan .lane{stroke:#c9d5df;stroke-width:1}
+.plan text{font:600 13px Manrope,system-ui,sans-serif;fill:#263248;text-anchor:middle}
+.plan text.s{font-weight:500;font-size:11.5px;fill:#555d6a}
+.plan .door{fill:var(--accent)}
+.enter .plan .room,.enter .plan .enc{stroke-dasharray:2400;animation:drawline 1.8s ease-out both}
+@keyframes drawline{from{stroke-dashoffset:2400}to{stroke-dashoffset:0}}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:clamp(14px,2.4vw,34px)}
+.steps li{border-top:1px solid #b3b1aa;padding-top:14px;display:grid;gap:8px;align-content:start}
+.step-num{display:grid;place-content:center;width:31px;height:31px;border:1px solid #a46d5e;color:#8a3e30;border-radius:3px;font-size:13px;font-weight:750}
+.steps h2{font-size:clamp(15px,1.35vw,20px);font-weight:750;line-height:1.2}
+.steps p{font-size:clamp(13px,1.08vw,15.5px);line-height:1.52;color:var(--muted)}
+.people{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:clamp(14px,2.4vw,34px);border-top:1px solid #b3b1aa;padding-top:14px}
+.people h2{font-size:clamp(16px,1.5vw,22px);font-weight:750}
+.people p{color:var(--muted);font-size:14px;line-height:1.55}
+.people p b{color:var(--accent);font-weight:700}
+
+/* details and tables */
+details{border:1px solid var(--rule);border-radius:4px;min-width:0}
+summary{cursor:pointer;font-weight:700;padding:10px 13px;font-size:14px}
+summary:hover{background:var(--surface)}
+.detail-panel{padding:13px;border-top:1px solid var(--rule)}
+.table-scroll{overflow:auto;border:1px solid var(--rule);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:clamp(12px,1.05vw,15px);line-height:1.3;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:8px 12px;border-bottom:1px solid #dfd6c8}
+td.n,th.n{text-align:right}
+thead{background:var(--navy);color:var(--white)}
+thead th{font-weight:700}
+tbody th{font-weight:600}
+tbody tr:nth-child(even){background:#eee9de}
+tfoot th,tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:0}
+
+/* contents */
+dialog{width:min(92vw,620px);max-height:80dvh;border:1px solid #b0b4bd;border-radius:5px;background:var(--paper);color:var(--ink);padding:20px}
+dialog::backdrop{background:#08151bca}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dialog-head h2{font-size:18px}
+.dialog-head button{background:transparent;border:1px solid #b0b4bd;border-radius:4px;padding:6px 10px}
+dialog ol{padding-left:24px;margin:0}
+dialog li{margin:4px 0}
+dialog a{display:block;padding:5px;text-decoration:none}
+dialog [aria-current]{background:#e6e8ee}
+
+/* motion: fades, rises, growing bars, tracing lines, counting numbers */
+.slide.enter .slide-head>*{animation:arrive .55s cubic-bezier(.2,.75,.25,1) both}
+.slide.enter .slide-head>:nth-child(3){animation-delay:.08s}
+.slide.enter .body>*{animation:arrive .6s cubic-bezier(.2,.75,.25,1) both;animation-delay:.14s}
+.slide.enter .body>:nth-child(2){animation-delay:.24s}
+.slide.enter .body>:nth-child(3){animation-delay:.32s}
+.slide.enter .body>:nth-child(n+4){animation-delay:.4s}
+.slide.enter :is(.stats,.offer,.steps,.gallery,.chapters,.ticks,.people,.terms)>*{animation:arrive .5s ease-out both;animation-delay:calc(.2s + var(--i,0) * 70ms)}
+.slide.enter .slide-foot{animation:fade .6s ease .45s both}
+.slide.enter .track i{animation:grow .8s cubic-bezier(.17,.74,.27,1) var(--d,0ms) both}
+.slide.enter .rent .fill{animation:grow .9s cubic-bezier(.17,.74,.27,1) var(--d,0ms) both}
+.slide.enter .rent .mark{animation:fade .5s ease 1s both}
+.slide.enter .col .stack{animation:growY .85s cubic-bezier(.17,.74,.27,1) var(--d,0ms) both}
+.slide.enter .col b{animation:fade .4s ease calc(var(--d,0ms) + .7s) both}
+.slide.enter .line .ln{stroke-dasharray:1;animation:trace 1.4s ease-out both}
+.slide.enter .line .c{stroke-dasharray:6 6;animation:fade .8s ease .3s both}
+.slide.enter .line circle,.slide.enter .line .lab{animation:fade .35s ease 1.2s both}
+.slide.enter .donut circle.seg{animation:segment .9s ease-out both}
+.slide.enter :is(.photo,.gallery,.pair) img{animation:drift 1.6s cubic-bezier(.2,.75,.25,1) both}
+.cover.enter .hero-image{animation:ken 9s ease-out both}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes segment{from{stroke-dasharray:0 100}}
+@keyframes drift{from{transform:scale(1.06)}to{transform:scale(1)}}
+@keyframes ken{from{transform:scale(1.1)}to{transform:scale(1)}}
+.gallery figure,.photo,.pair{overflow:hidden;border-radius:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important}}
+@media print{.top,.controls,.progress,dialog{display:none!important}.slide[hidden]{display:flex!important}.slide{min-height:0;break-after:page}}
+@media(max-width:900px){.split,.cols2,.terms{grid-template-columns:1fr}.offer{--cols:2}.steps{--cols:1}.gallery{grid-template-columns:1fr 1fr}.cover{padding-right:20px}.cover .hero-image{width:100%;opacity:.25}}
+
+/* ===== phone edition: its own layout, same palette ===== */
+html.ph{--bg:#f8f6f2;--bg2:#ede7d8;--glass:#fffdf7;--line:#ddd6c8;--tx:#1b2538;--mu:#555d6a;--r:14px;--sh:0 1px 2px rgba(27,37,56,.04),0 6px 18px rgba(27,37,56,.06)}
+html.ph,html.ph body{height:100%;overscroll-behavior:none;background:var(--bg);color:var(--tx)}
+html.ph body{-webkit-text-size-adjust:100%}
+html.ph .shell{position:fixed;inset:0;display:flex;flex-direction:column;min-height:0;overflow:hidden;background:radial-gradient(900px 520px at 6% 0%,rgba(45,95,139,.07),transparent 70%),radial-gradient(820px 500px at 100% 35%,rgba(195,146,66,.10),transparent 70%),#f8f6f2}
+@media(min-width:620px){html.ph body{background:radial-gradient(900px 600px at 50% 0%,#ece6da,#d6cfc1)}html.ph .shell{top:18px;bottom:18px;left:50%;width:430px;margin-left:-215px;border-radius:30px;box-shadow:0 30px 80px rgba(27,37,56,.25),0 0 0 1px rgba(27,37,56,.08)}}
+html.ph body.presenting .shell{inset:0;width:100%;left:0;margin:0;border-radius:0}
+html.ph .progress{display:none}
+html.ph .top{flex:none;position:relative;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:6px 14px 4px;padding-top:calc(max(8px,env(safe-area-inset-top)) + 10px);gap:10px}
+html.ph .ph-seg{position:absolute;left:14px;right:14px;top:max(8px,env(safe-area-inset-top));display:flex;gap:3px}
+html.ph .ph-seg i{flex:1;height:3px;border-radius:3px;background:rgba(27,37,56,.12);overflow:hidden;position:relative}
+html.ph .ph-seg i::after{content:'';position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.75,.25,1)}
+html.ph .ph-seg i.on::after{transform:scaleX(1)}
+html.ph .brand{font-size:9.5px;letter-spacing:.2em;gap:8px}
+html.ph .brand b{width:26px;height:26px;font-size:13px;border-radius:8px}
+html.ph .toolbar{gap:8px}
+html.ph .toolbar button{width:36px;height:36px;padding:0;font-size:0;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line);color:var(--tx);gap:0}
+html.ph .toolbar .icon{width:16px;height:16px}
+html.ph #fullscreen .icon{width:13px;height:13px}
+html.ph .deck{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;position:relative;scrollbar-width:none;background:transparent}
+html.ph .deck::-webkit-scrollbar{display:none}
+html.ph .controls{flex:none;position:relative;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;min-height:0;padding:6px 14px;padding-bottom:calc(max(8px,env(safe-area-inset-bottom)) + 2px);justify-content:center}
+html.ph .controls>span{display:none}
+html.ph .pager{width:100%;justify-content:space-between;gap:10px;padding:5px;border-radius:99px;background:rgba(255,253,247,.92);box-shadow:var(--sh);border:1px solid var(--line)}
+html.ph .pager button{width:46px;height:38px;border-radius:99px;justify-content:center;background:transparent;border:0;color:var(--tx);padding:0}
+html.ph .pager #next:not(:disabled){background:var(--tx);color:#fff}
+html.ph .pager button:disabled{opacity:.3}
+html.ph .pager .icon{width:18px;height:18px}
+html.ph #slide-count{flex:1;font-size:11.5px;letter-spacing:.18em;color:var(--mu);font-weight:700}
+html.ph .controls .exit{margin:0 8px 0 0;border-radius:99px;background:var(--glass);border-color:var(--line)}
+
+html.ph .slide{min-height:100%;width:100%;padding:clamp(12px,2.2vh,20px) 16px clamp(8px,1.4vh,14px);overflow:visible;background:transparent;color:var(--tx)}
+html.ph .slide *{min-width:0}
+html.ph .slide-head{margin:0 0 clamp(12px,2vh,18px)}
+html.ph .eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:10px;letter-spacing:.2em;font-weight:800;color:var(--accent);text-transform:uppercase}
+html.ph .eyebrow::before{content:'';width:18px;height:2px;border-radius:2px;background:var(--accent)}
+html.ph h1{font-size:clamp(27px,min(8.2vw,4.7vh),37px);line-height:1;letter-spacing:-.012em;max-width:none}
+html.ph .lede{font-size:clamp(12.5px,1.9vh,14px);line-height:1.45;margin-top:8px;max-width:none}
+html.ph .slide>.body{align-content:center;gap:clamp(10px,1.7vh,15px)}
+html.ph .slide-foot{flex:none;margin-top:clamp(8px,1.4vh,14px);padding:0;border:0;font-size:10px;line-height:1.4;color:#6b7280}
+html.ph .caption,html.ph figcaption{font-size:11px;line-height:1.4}
+
+/* motion */
+html.ph .slide.enter{animation:phSlide .5s cubic-bezier(.2,.75,.25,1) both}
+html.ph .slide.enter .slide-head>*{animation:phRise .6s cubic-bezier(.2,.75,.25,1) both}
+html.ph .slide.enter .slide-head>:nth-child(2){animation-delay:.06s}
+html.ph .slide.enter .slide-head>:nth-child(3){animation-delay:.12s}
+@keyframes phSlide{from{opacity:0;transform:translateX(calc(var(--dir,1) * 40px))}to{opacity:1;transform:none}}
+@keyframes phRise{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+
+/* glass tiles on phone */
+html.ph :is(.stat,.offer>*,.steps li,.chapters a,.people>div,.cols2>div,.ph-card){background:var(--glass);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+html.ph .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html.ph .stats.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+html.ph .stats.three .stat{padding:10px 8px}
+html.ph .stats.three .stat strong{font-size:clamp(19px,5.7vw,24px)}
+html.ph .stat{padding:clamp(10px,1.6vh,13px) 11px;position:relative;overflow:hidden}
+html.ph .stat::before{content:'';position:absolute;left:11px;top:0;width:22px;height:2px;background:var(--accent)}
+html.ph .stat strong{font-size:clamp(23px,7vw,30px);line-height:1;color:var(--tx)}
+html.ph .stat .cur{font-size:9px;vertical-align:.95em;margin-right:4px;letter-spacing:.1em}
+html.ph .stat>span{font-size:10.5px;line-height:1.3;margin-top:5px}
+html.ph .offer{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html.ph .offer>*{padding:10px;border-top:1px solid var(--line);display:grid;grid-template-columns:24px 1fr;column-gap:8px;row-gap:4px;align-items:center;align-content:start}
+html.ph .offer .icon{width:24px;height:24px;padding:4px;margin:0;border-radius:7px;background:rgba(162,70,53,.09)}
+html.ph .offer h2,html.ph .offer h3{font-size:12.5px;margin:0}
+html.ph .offer>*>:not(.icon):not(h2):not(h3){grid-column:1/-1}
+html.ph .offer>*:not(:has(.icon)){grid-template-columns:1fr}
+html.ph .offer p{font-size:11px;line-height:1.4}
+html.ph .ticks{border-top:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html.ph .ticks li{grid-template-columns:1fr;gap:4px;padding:10px;background:var(--glass);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);font-size:11px;line-height:1.4;align-content:start}
+html.ph .ticks li::before{width:16px;height:2px;margin:0}
+html.ph .ticks li b{font-size:12px}
+html.ph .ticks.one{grid-template-columns:1fr}
+html.ph .cols2{grid-template-columns:1fr 1fr;gap:8px}
+html.ph .cols2>div{padding:11px 10px}
+html.ph .cols2 h2{font-size:9.5px;letter-spacing:.14em;margin-bottom:6px}
+html.ph .cols2 .ticks{grid-template-columns:1fr;gap:0}
+html.ph .cols2 .ticks li{background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:7px 0;font-size:10.5px}
+html.ph .cols2 .ticks li::before{display:none}
+html.ph .terms{grid-template-columns:1fr 1fr;gap:8px;border:0}
+html.ph .terms div{grid-template-columns:1fr;gap:3px;padding:9px 10px;background:var(--glass);border:1px solid var(--line);border-radius:12px;font-size:11.5px}
+html.ph .terms dt{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+html.ph .terms dd{font-size:12px;line-height:1.3}
+
+/* cover */
+html.ph .cover{padding:0;justify-content:flex-end;position:relative;background:linear-gradient(160deg,#22304a,#141b2b);overflow:hidden;color:#fff8eb}
+html.ph .cover .hero-image{position:absolute;inset:0 0 auto 0;width:100%;height:58%;opacity:1;object-fit:cover;object-position:50% 50%;z-index:0}
+html.ph .cover::after{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(20,27,43,0) 0%,rgba(20,27,43,0) 34%,rgba(20,27,43,.9) 54%,#18213a 62%)}
+html.ph .cover>*{position:relative;z-index:1}
+html.ph .cover .slide-head{margin:auto 0 0;padding:0 20px}
+html.ph .cover .eyebrow{color:#eac3a9}html.ph .cover .eyebrow::before{background:#eac3a9}
+html.ph .cover h1{font-size:clamp(38px,min(11.6vw,6.9vh),52px);line-height:.93;color:#fff8eb}
+html.ph .cover .lede{color:#d8dde5;font-size:13.5px}
+html.ph .cover .body{flex:none;margin:14px 0 0;padding:0 20px;align-content:start}
+html.ph .cover .tag{font-size:10px;letter-spacing:.18em}
+html.ph .cover .slide-foot{padding:14px 20px 6px;color:rgba(216,221,229,.7)}
+
+/* overview tiles */
+html.ph .chapters{grid-template-columns:1fr 1fr;gap:8px;border:0}
+html.ph .chapters a{grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:6px 8px;padding:clamp(11px,2vh,16px) 12px;min-height:clamp(78px,14vh,130px);font-size:13.5px;line-height:1.2;font-weight:700;align-content:space-between}
+html.ph .chapters a:first-child{grid-column:1/-1;min-height:clamp(64px,10vh,90px);background:linear-gradient(135deg,#fffdf7,#f3e6dd);border-color:rgba(162,70,53,.28)}
+html.ph .chapters small{font-family:"Instrument Serif",Georgia,serif;font-size:28px;line-height:.9}
+html.ph .chapters span{grid-column:1/-1;align-self:end}
+html.ph .chapters .icon{grid-row:1;grid-column:2;width:17px;height:17px}
+
+/* photos */
+html.ph .split{grid-template-columns:1fr;gap:clamp(10px,1.7vh,14px)}
+html.ph .photo,html.ph .gallery figure,html.ph .pair{border-radius:var(--r)}
+html.ph .photo img{height:clamp(140px,25vh,250px);border-radius:var(--r)}
+html.ph .photo.tall img{height:clamp(190px,36vh,330px);object-position:50% 40%}
+html.ph .frame{padding:8px;border-radius:var(--r);border-color:var(--line);box-shadow:var(--sh)}
+html.ph .frame img{max-height:none;height:auto}
+html.ph .gallery{grid-template-columns:1fr 1fr;gap:8px}
+html.ph .gallery img{height:clamp(84px,15.5vh,150px);border-radius:var(--r)}
+html.ph .gallery figcaption{left:7px;bottom:7px;right:auto;padding:4px 8px;border-radius:8px;background:rgba(255,253,247,.93);color:var(--tx);font-size:10.5px}
+html.ph .pair{gap:8px}
+html.ph .pair img{aspect-ratio:auto;height:clamp(90px,16vh,160px);border-radius:var(--r)}
+html.ph .slide.enter :is(.photo,.gallery,.pair) img{animation:drift 1.6s cubic-bezier(.2,.75,.25,1) both}
+
+/* charts on phone */
+html.ph .bars li{grid-template-columns:1fr auto;grid-template-areas:"l v" "t t";gap:5px 10px;font-size:11.5px}
+html.ph .bars li>span{grid-area:l}html.ph .bars li>strong{grid-area:v}html.ph .bars li>.track{grid-area:t}
+html.ph .track{height:8px;border-radius:99px}html.ph .track i{border-radius:99px}
+html.ph .bars{gap:10px}
+html.ph .rent{gap:14px}
+html.ph .rent li{grid-template-columns:1fr auto;grid-template-areas:"l v" "b b";gap:6px 10px}
+html.ph .rent .lab{grid-area:l}html.ph .rent .tot{grid-area:v;font-size:24px}html.ph .rent .bar{grid-area:b;height:18px;border-radius:99px}
+html.ph .rent .fill{border-radius:99px;overflow:hidden}
+html.ph .rent .lab b{font-size:13px}html.ph .rent .lab span{font-size:10.5px}
+html.ph .rent .tot small{font-size:9.5px}
+html.ph .rent .mark{top:-4px;bottom:-4px}
+html.ph .rent .mark em{top:auto;bottom:-17px;left:4px;font-size:9.5px}
+html.ph .key{gap:6px 14px;font-size:10.5px}
+html.ph .cols{height:clamp(150px,27vh,250px);gap:7px;padding-top:22px}
+html.ph .col b{font-size:10.5px}
+html.ph .col-labels{gap:7px;font-size:10px}
+html.ph .col-labels span b{font-size:10.5px}
+html.ph .line{max-height:none}
+html.ph .line text{font-size:15px}
+html.ph .donut-wrap{grid-template-columns:clamp(110px,34vw,150px) 1fr;gap:14px}
+html.ph .donut strong{font-size:clamp(22px,6.6vw,28px)}
+html.ph .donut strong small{font-size:8.5px}
+html.ph .legend-list li{padding:8px 0;gap:2px 8px}
+html.ph .legend-list b,html.ph .legend-list strong{font-size:12.5px}
+html.ph .legend-list span{font-size:10.5px}
+html.ph .plan svg{max-height:none}
+html.ph .plan text{font-size:17px}html.ph .plan text.s{font-size:14.5px}
+html.ph .steps{grid-template-columns:1fr 1fr;gap:8px}
+html.ph .steps li{padding:10px;border-top:1px solid var(--line);grid-template-columns:26px 1fr;column-gap:8px;row-gap:5px;align-items:center}
+html.ph .step-num{width:26px;height:26px;font-size:11.5px;border-radius:8px;border:0;background:rgba(162,70,53,.09)}
+html.ph .steps h2{font-size:12.5px}
+html.ph .steps li>p{grid-column:1/-1;font-size:11px;line-height:1.4}
+html.ph .steps.odd>li:last-child{grid-column:1/-1}
+html.ph .people{grid-template-columns:1fr 1fr;gap:8px;border:0;padding:0}
+html.ph .people>div{padding:10px}
+html.ph .people h2{font-size:13px}
+html.ph .people p{font-size:10.5px;line-height:1.45}
+
+/* details open as a sheet */
+html.ph details{border-radius:14px;background:var(--glass);border-color:var(--line)}
+html.ph summary{font-size:12.5px;padding:10px 13px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+html.ph summary::-webkit-details-marker{display:none}
+html.ph summary::after{content:'+';font-size:18px;line-height:1;color:var(--accent);font-weight:400}
+html.ph .ph-sheet{position:fixed;inset:0;z-index:200}
+html.ph .ph-sheet[hidden]{display:none}
+html.ph .ph-sheet-bg{position:absolute;inset:0;background:rgba(27,37,56,.28);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s}
+html.ph .ph-sheet-card{position:absolute;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));max-height:calc(100% - 70px);display:flex;flex-direction:column;background:#fffdf7;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(27,37,56,.22);transform:translateY(24px);opacity:0;transition:transform .3s cubic-bezier(.2,.75,.25,1),opacity .25s;overflow:hidden}
+@media(min-width:620px){html.ph .ph-sheet-card{left:50%;right:auto;width:410px;margin-left:-205px;bottom:28px}}
+html.ph .ph-sheet.on .ph-sheet-bg{opacity:1}
+html.ph .ph-sheet.on .ph-sheet-card{transform:none;opacity:1}
+html.ph .ph-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 10px 16px;border-bottom:1px solid var(--line)}
+html.ph .ph-sheet-head h2{font-size:14px;line-height:1.25;font-weight:750}
+html.ph .ph-sheet-head button{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--tx);font-size:20px;line-height:1;display:grid;place-items:center;padding:0}
+html.ph .ph-sheet-body{overflow:auto;overscroll-behavior:contain;padding:12px 14px 16px}
+html.ph .ph-sheet-body .detail-panel{padding:0;border:0}
+html.ph .ph-sheet-body .table-scroll{overflow:visible;border-radius:12px}
+html.ph .ph-sheet-body table{font-size:11px;table-layout:fixed}
+html.ph .ph-sheet-body td,html.ph .ph-sheet-body th{padding:6px 7px;overflow-wrap:anywhere}
+html.ph .ph-sheet-body th:first-child{width:46%}
+html.ph dialog{width:min(92vw,400px);background:#fffdf7;border:1px solid var(--line);border-radius:22px;padding:18px}
+html.ph dialog::backdrop{background:rgba(27,37,56,.35);backdrop-filter:blur(6px)}
+html.ph dialog a{font-size:14px;border-radius:10px}
+html.ph dialog [aria-current]{background:#efe9dd;color:var(--accent)}
+html.ph dialog button{border-radius:99px}
+/* phone-only and PC-only bits */
+.ph-only{display:none}
+html.ph .ph-only{display:revert}
+html.ph .pc-only{display:none}
+</style></head>
+<body>
+<svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="i-bowl" viewBox="0 0 24 24"><path d="M9 3c1.3 0 2 1 2 2.3 0 1.2-.8 1.8-.8 3 0 1.5 1.8 2.6 1.8 5.8 0 3.4-1.5 6.9-3 6.9s-3-3.5-3-6.9c0-3.2 1.8-4.3 1.8-5.8 0-1.2-.8-1.8-.8-3C7 4 7.7 3 9 3z"/><circle cx="17" cy="16" r="4"/></symbol><symbol id="i-cue" viewBox="0 0 24 24"><circle cx="7" cy="17" r="4"/><circle cx="16" cy="17" r="4"/><path d="M4 4l16 9"/></symbol><symbol id="i-game" viewBox="0 0 24 24"><path d="M7 7h10c2 0 3 2 4 5l1 5-2 2-5-4H9l-5 4-2-2 1-5c1-3 2-5 4-5ZM6 11h6m-3-3v6m7-3h.01m3 2h.01"/></symbol><symbol id="i-laser" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h13v4a6 6 0 01-6 6H10a6 6 0 01-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 010 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7Z"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></svg>
+<div class="shell">
+<header class="top"><div class="brand"><b aria-hidden="true">X</b> X Entertainment</div><div class="toolbar"><button id="open-contents" type="button"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg> Slides</button><button id="fullscreen" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Present</button></div></header>
+<div class="progress" aria-hidden="true"><div id="progress"></div></div>
+<main class="deck">
+<section class="slide cover" id="slide-1" aria-labelledby="title-1" hidden><img class="hero-image" src="assets_final/cover.jpg" alt="Concept of the X Bowling hall with lanes, warm golden lighting and greenery"><header class="slide-head"><p class="eyebrow">Commercial partnership proposal</p><h1 id="title-1" tabindex="-1">X Bowling</h1><p class="lede">A premium bowling, leisure and dining destination at Radisson Resort, Al Marjan Island.</p></header><div class="body"><p class="tag">Prepared for <b>Radisson Resort, Al Marjan Island</b></p><p class="tag">X Entertainment · December 2026</p></div><footer class="slide-foot"><span>Eight lanes · 434 m² enclosure · Concept visual</span></footer></section>
+<section class="slide " id="slide-2" aria-labelledby="title-2" hidden><header class="slide-head"><p class="eyebrow">Overview</p><h1 id="title-2" tabindex="-1">Proposal overview</h1></header><div class="body"><nav class="chapters" aria-label="Chapters"><a href="#3"><small>01</small><span>Partnership overview</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#6"><small>02</small><span>Commercial framework</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#9"><small>03</small><span>Technical and design concept</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#12"><small>04</small><span>Agreement and next steps</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></nav></div><footer class="slide-foot"><span></span></footer></section>
+<section class="slide " id="slide-3" aria-labelledby="title-3" hidden><header class="slide-head"><p class="eyebrow">Partnership overview</p><h1 id="title-3" tabindex="-1">A destination within the resort</h1><p class="lede">Following the recent site meeting, X Entertainment proposes a premium indoor entertainment venue inside Radisson Resort, Al Marjan Island.</p></header><div class="body"><div class="stats" style="--cols:4"><div class="stat"><strong><span class="count" data-value="8" data-decimals="0" data-prefix="" data-suffix="">8</span></strong><span>Bowling lanes at the heart of the venue</span></div><div class="stat"><strong><span class="count" data-value="434" data-decimals="0" data-prefix="" data-suffix=" m">434 m</span><sup>2</sup></strong><span>Existing open area to enclose, 31 × 14 m</span></div><div class="stat"><strong><small class="cur">AED</small><span class="count" data-value="1.7" data-decimals="1" data-prefix="" data-suffix="M">1.7M</span></strong><span>Combined investment by both partners</span></div><div class="stat"><strong><span class="count" data-value="5" data-decimals="0" data-prefix="" data-suffix=" yrs">5 yrs</span></strong><span>Proposed term, renewable</span></div></div><ul class="ticks" style="--x:0"><li><div><b>For hotel guests and visitors.</b> <span>An attractive leisure offer for resort guests and for external visitors to Al Marjan Island.</span></div></li><li><div><b>More footfall and a richer stay.</b> <span>Additional visits to the resort, a stronger guest experience and potential support for hotel occupancy.</span></div></li><li><div><b>Confidence in the destination.</b> <span>The revised proposal reflects current market conditions and the long-term potential of Al Marjan Island.</span></div></li></ul></div><footer class="slide-foot"><span>The AED 1.7 million combined investment adds the hotel&#8217;s estimated AED 300,000 enabling works to X Entertainment&#8217;s AED 1.4 million equipment investment.</span></footer></section>
+<section class="slide " id="slide-4" aria-labelledby="title-4" hidden><header class="slide-head"><p class="eyebrow">Partnership overview</p><h1 id="title-4" tabindex="-1">The X Bowling concept</h1><p class="lede">Entertainment-led hospitality, inspired by venues such as Brass Monkey and Triple 777.</p></header><div class="body"><div class="split" style="--split:1.25fr 1fr"><figure class="photo"><img src="assets_final/interior.jpg" alt="Interior concept with bowling lanes, warm lighting and greenery"></figure><div><div class="offer" style="--cols:2"><div><svg class="icon" aria-hidden="true"><use href="#i-bowl"/></svg><h2>Eight bowling lanes</h2><p>The anchor attraction, with RGB ceiling lighting over the lanes.</p></div><div><svg class="icon" aria-hidden="true"><use href="#i-cue"/></svg><h2>Billiards</h2><p>Two billiard areas beside the lanes.</p></div><div><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg><h2>Arcade and gaming</h2><p>An arcade zone and a dark PC and steering gaming room.</p></div><div><svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg><h2>Restaurant and bar</h2><p>Dining and drinks, with a cashier and quick snack counter.</p></div></div></div></div></div><footer class="slide-foot"><span>Concept visualization only. Equipment counts and placement follow the supplied 2D plan and final technical design.</span></footer></section>
+<section class="slide " id="slide-5" aria-labelledby="title-5" hidden><header class="slide-head"><p class="eyebrow">Partnership overview</p><h1 id="title-5" tabindex="-1">A shared investment</h1><p class="lede">X Entertainment carries about four-fifths of the combined investment and runs the venue.</p></header><div class="body"><div class="split" style="--split:1fr 1.15fr"><div class="donut-wrap"><div class="donut" role="img" aria-label="Investment split: X Entertainment AED 1.4 million, 82%; Radisson Resort AED 0.3 million, 18%"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" stroke="#e9e2d3"/><circle class="seg" cx="21" cy="21" r="15.9" pathLength="100" stroke="#1b2538" stroke-dasharray="82.35 100"/><circle class="seg" cx="21" cy="21" r="15.9" pathLength="100" stroke="#a24635" stroke-dasharray="17.65 100" stroke-dashoffset="-82.35" style="animation-delay:.25s"/></svg><strong><small>AED</small>1.7M</strong></div><ul class="legend-list"><li><i style="--k:#1b2538"></i><b>X Entertainment</b><strong>AED 1,400,000</strong><span>Eight bowling lanes and other equipment, 82% of the total</span></li><li><i style="--k:#a24635"></i><b>Radisson Resort</b><strong>AED 300,000</strong><span>Estimated enabling works, 18% of the total</span></li></ul></div><div class="cols2"><div><h2>Radisson Resort</h2><ul class="ticks"><li><div><b>Enclose the open area</b> <span>of 31 × 14 m (434 m²).</span></div></li><li><div><b>Air conditioning, MEP and fire safety,</b> <span>with the approvals they need.</span></div></li><li><div><b>Receives</b> <span>fixed rent, revenue-based rent and agreed alcohol handling fees.</span></div></li></ul></div><div><h2>X Entertainment</h2><ul class="ticks"><li><div><b>Invests AED 1.4 million</b> <span>in the lanes and equipment as principal investment.</span></div></li><li><div><b>Operates the venue</b> <span>and the food and beverage business.</span></div></li><li><div><b>Runs alcohol service</b> <span>subject to licensing and agreed hotel arrangements.</span></div></li></ul></div></div></div></div><footer class="slide-foot"><span>Percentages are derived from the proposal&#8217;s figures. All scope, costs and approvals remain subject to technical review and a definitive agreement.</span></footer></section>
+<section class="slide " id="slide-6" aria-labelledby="title-6" hidden><header class="slide-head"><p class="eyebrow">Commercial framework</p><h1 id="title-6" tabindex="-1">Proposed commercial terms</h1><p class="lede">A fixed base rent plus a share of revenue, with alcohol handling fees on top.</p></header><div class="body"><div class="stats" style="--cols:3"><div class="stat"><strong><small class="cur">AED</small><span class="count" data-value="100000" data-decimals="0" data-prefix="" data-suffix="">100,000</span></strong><span>Fixed annual rent</span></div><div class="stat"><strong><span class="count" data-value="10" data-decimals="0" data-prefix="" data-suffix="%">10%</span></strong><span>Revenue-based rent on venue revenue</span></div><div class="stat"><strong><span class="count" data-value="5" data-decimals="0" data-prefix="" data-suffix=" years">5 years</span></strong><span>Contract duration, renewable</span></div></div><dl class="terms"><div><dt>Revenue-based rent</dt><dd>10% of revenue; definition and reporting to be agreed</dd></div><div><dt>Alcohol handling</dt><dd>Standard hotel service fee; structure to be agreed</dd></div><div><dt>Hotel enabling works</dt><dd>Estimated AED 300,000</dd></div><div><dt>Bowling and equipment</dt><dd>AED 1,400,000, invested by X Entertainment</dd></div><div><dt>Contract duration</dt><dd>5 years, renewable</dd></div><div><dt>Premises</dt><dd>Enclosed area of 434 m² at the resort</dd></div></dl></div><footer class="slide-foot"><span></span></footer></section>
+<section class="slide " id="slide-7" aria-labelledby="title-7" hidden><header class="slide-head"><p class="eyebrow">Commercial framework</p><h1 id="title-7" tabindex="-1">Illustrative annual rental income</h1><p class="lede">The hotel&#8217;s annual rent would be AED 600,000 at the opening projection, and could double to AED 1.2 million as revenue grows.</p></header><div class="body"><ul class="rent"><li><div class="lab"><b>AED 5M revenue</b><span>Opening projection</span></div><div class="bar"><div class="fill" style="--w:46.15%;--d:0ms"><i class="fx" style="width:16.67%"></i><i class="vr" style="width:83.33%"></i></div></div><div class="tot"><span class="count" data-value="600000" data-decimals="0" data-prefix="" data-suffix="">600,000</span><small>AED a year · 12.0% of revenue</small></div></li><li><div class="lab"><b>AED 11M revenue</b><span>Growth potential within a few years</span></div><div class="bar"><div class="fill" style="--w:92.31%;--d:120ms"><i class="fx" style="width:8.33%"></i><i class="vr" style="width:91.67%"></i></div></div><div class="tot"><span class="count" data-value="1200000" data-decimals="0" data-prefix="" data-suffix="">1,200,000</span><small>AED a year · 10.9% of revenue</small></div></li></ul><div class="key"><span><i style="--k:var(--navy)"></i>Fixed rent, AED 100,000</span><span><i style="--k:var(--accent)"></i>10% revenue rent</span></div><div class="stats small" style="--cols:3"><div class="stat"><strong><small class="cur">AED</small><span class="count" data-value="1382" data-decimals="0" data-prefix="" data-suffix="">1,382</span></strong><span>Rent per m² of the 434 m² enclosure a year, at AED 5M revenue</span></div><div class="stat"><strong><small class="cur">AED</small><span class="count" data-value="2765" data-decimals="0" data-prefix="" data-suffix="">2,765</span></strong><span>Rent per m² a year, at AED 11M revenue</span></div><div class="stat"><strong><span class="count" data-value="2" data-decimals="0" data-prefix="" data-suffix="×">2×</span></strong><span>Rent rises from AED 600,000 to 1.2 million as revenue grows</span></div></div></div><footer class="slide-foot"><span>Revenue assumptions come from X Entertainment&#8217;s reference bowling centre in Ras Al Khaimah: AED 5 million a year, with potential growth to AED 11 million within a few years. Indicative, not guaranteed. Totals include the fixed rent and exclude alcohol handling fees. Per m² figures are derived.</span></footer></section>
+<section class="slide " id="slide-8" aria-labelledby="title-8" hidden><header class="slide-head"><p class="eyebrow">Commercial framework</p><h1 id="title-8" tabindex="-1">What the hotel recovers</h1><p class="lede">At the opening projection, the hotel&#8217;s AED 300,000 enabling works are matched by rent within about six months.</p></header><div class="body"><div class="split" style="--split:1fr 1.5fr;align-items:center"><div class="stats" style="--cols:1;gap:4px"><div class="stat"><strong><span class="count" data-value="6" data-decimals="0" data-prefix="" data-suffix=" months">6 months</span></strong><span>For rent at AED 5M revenue to equal the AED 300,000 works</span></div><div class="stat"><strong><span class="count" data-value="3" data-decimals="0" data-prefix="" data-suffix=" years">3 years</span></strong><span>For the fixed rent alone to equal the works</span></div><div class="stat"><strong><span class="count" data-value="10" data-decimals="0" data-prefix="" data-suffix="×">10×</span></strong><span>Five-year rent at AED 5M revenue, against the works</span></div></div><div><svg class="line" viewBox="0 0 640 310" role="img" aria-label="Cumulative rent over five years: AED 3 million at AED 5 million revenue, AED 0.5 million from fixed rent alone, against AED 300,000 of hotel enabling works."><line class="grid" x1="56" x2="620" y1="262.0" y2="262.0"/><text x="46" y="266.0" text-anchor="end">0M</text><line class="grid" x1="56" x2="620" y1="185.8" y2="185.8"/><text x="46" y="189.8" text-anchor="end">1M</text><line class="grid" x1="56" x2="620" y1="109.5" y2="109.5"/><text x="46" y="113.5" text-anchor="end">2M</text><line class="grid" x1="56" x2="620" y1="33.2" y2="33.2"/><text x="46" y="37.2" text-anchor="end">3M</text><text x="56.0" y="284" text-anchor="middle">Start</text><text x="168.8" y="284" text-anchor="middle">Year 1</text><text x="281.6" y="284" text-anchor="middle">Year 2</text><text x="394.4" y="284" text-anchor="middle">Year 3</text><text x="507.2" y="284" text-anchor="middle">Year 4</text><text x="620.0" y="284" text-anchor="middle">Year 5</text><line class="ln c" x1="56" x2="620" y1="239.1" y2="239.1"/><text class="lab" x="618" y="231.1" text-anchor="end">Hotel works AED 300k</text><polyline class="ln a" pathLength="1" points="56.0,262.0 168.8,216.2 281.6,170.5 394.4,124.8 507.2,79.0 620.0,33.2"/><polyline class="ln b" pathLength="1" points="56.0,262.0 168.8,254.4 281.6,246.8 394.4,239.1 507.2,231.5 620.0,223.9"/><circle cx="620.0" cy="33.2" r="5" fill="#2d5f8b"/><circle cx="620.0" cy="223.9" r="5" fill="#a24635"/><text class="lab" x="610.0" y="21.2" text-anchor="end">AED 3.0M at AED 5M revenue</text><text class="lab" x="610.0" y="211.9" text-anchor="end">AED 0.5M fixed rent alone</text></svg></div></div></div><footer class="slide-foot"><span>Derived from the proposal&#8217;s figures. Assumes revenue stays at AED 5 million a year with no growth, and excludes alcohol handling fees, utilities and the hotel&#8217;s own operating costs. Illustrative only.</span></footer></section>
+<section class="slide " id="slide-9" aria-labelledby="title-9" hidden><header class="slide-head"><p class="eyebrow">Technical and design concept</p><h1 id="title-9" tabindex="-1">Proposed 2D layout</h1></header><div class="body"><div class="split" style="--split:1.9fr 1fr;align-items:center"><figure class="frame plan"><svg viewBox="0 0 938 631" role="img" aria-label="Proposed layout: kitchen and storage on the left, restaurant and bar above, and the enclosure with eight bowling lanes, arcade zone, two billiard areas, cashier and stairs; dark gaming room and office beside it."><rect class="room" x="14.0" y="14.0" width="104.0" height="390.0"/><rect class="room" x="118.0" y="14.0" width="338.0" height="208.0"/><rect class="room" x="14.0" y="404.0" width="104.0" height="104.0"/><rect class="room" x="14.0" y="508.0" width="104.0" height="78.0"/><rect class="enc" x="118.0" y="222.0" width="806.0" height="364.0"/><rect class="zone" x="274.0" y="222.0" width="650.0" height="364.0"/><line class="lane" x1="378" x2="924" y1="267.5" y2="267.5"/><line class="lane" x1="378" x2="924" y1="313.0" y2="313.0"/><line class="lane" x1="378" x2="924" y1="358.5" y2="358.5"/><line class="lane" x1="378" x2="924" y1="404.0" y2="404.0"/><line class="lane" x1="378" x2="924" y1="449.5" y2="449.5"/><line class="lane" x1="378" x2="924" y1="495.0" y2="495.0"/><line class="lane" x1="378" x2="924" y1="540.5" y2="540.5"/><circle cx="903.2" cy="244.8" r="3.5" fill="#86a4c2"/><circle cx="903.2" cy="290.2" r="3.5" fill="#86a4c2"/><circle cx="903.2" cy="335.8" r="3.5" fill="#86a4c2"/><circle cx="903.2" cy="381.2" r="3.5" fill="#86a4c2"/><circle cx="903.2" cy="426.8" r="3.5" fill="#86a4c2"/><circle cx="903.2" cy="472.2" r="3.5" fill="#86a4c2"/><circle cx="903.2" cy="517.8" r="3.5" fill="#86a4c2"/><circle cx="903.2" cy="563.2" r="3.5" fill="#86a4c2"/><rect class="room" x="125.8" y="229.8" width="130.0" height="104.0"/><rect class="tbl" x="133.6" y="357.2" width="114.4" height="67.6"/><rect class="tbl" x="133.6" y="453.4" width="114.4" height="67.6"/><rect class="room" x="125.8" y="534.0" width="130.0" height="52.0"/><rect class="room" x="255.8" y="534.0" width="104.0" height="52.0"/><text x="66" y="196" transform="rotate(-90 66 196)">Kitchen &amp; storage</text><text class="s" x="89.39999999999999" y="196" transform="rotate(-90 89.39999999999999 196)">15 × 4 m</text><text x="287.0" y="112.8">Restaurant &amp; bar</text><text class="s" x="287.0" y="138.8">8 × 13 m</text><text x="66.0" y="445.6">Dark gaming</text><text class="s" x="66.0" y="466.4">PC &amp; steering</text><text class="s" x="66.0" y="487.2">4 × 4 m</text><text x="66.0" y="544.4">Office</text><text class="s" x="66.0" y="565.2">4 × 3 m</text><text x="190.8" y="279.2">Arcade zone</text><text class="s" x="190.8" y="300.0">5 × 4 m</text><text x="190.8" y="396.2">Billiards</text><text class="s" x="190.8" y="414.4">4.5 × 6 m</text><text x="190.8" y="492.4">Billiards</text><text class="s" x="190.8" y="510.6">4.5 × 6 m</text><text x="190.8" y="557.4">Cashier &amp; snack</text><text class="s" x="190.8" y="575.6">5 × 2 m</text><text x="307.8" y="557.4">Stairs</text><text class="s" x="307.8" y="575.6">4 × 2 m</text><text x="651.0" y="398.8">8 bowling lanes</text><text class="s" x="651.0" y="422.2">14 × 25 m</text><text class="s" x="651.0" y="612.0">Enclosure 31 × 14 m · 434 m²</text><polygon class="door" points="109,59 123,66 109,73"/><polygon class="door" points="129.6,371 115.6,378 129.6,385"/><polygon class="door" points="129.6,553 115.6,560 129.6,567"/><polygon class="door" points="259.2,231 266.2,217 273.2,231"/><polygon class="door" points="300.8,608.0 307.8,594.0 314.8,608.0"/></svg></figure><ul class="ticks"><li><div><b>Enclosure, 434 m².</b> <span>Eight lanes over 14 × 25 m, with the arcade, billiards, cashier and stairs alongside.</span></div></li><li><div><b>Restaurant and bar.</b> <span>8 × 13 m, opening onto the enclosure.</span></div></li><li><div><b>Support spaces.</b> <span>Kitchen and storage, dark gaming room and office along the left side.</span></div></li><li><div><b>Access points</b> <span>are marked in rust.</span></div></li></ul></div></div><footer class="slide-foot"><span>Redrawn from the supplied layout, not to scale. The 434 m² enclosure is the area named in the commercial terms; the full layout includes the restaurant, kitchen and support spaces beyond it. All boundaries and dimensions are subject to site verification.</span></footer></section>
+<section class="slide " id="slide-10" aria-labelledby="title-10" hidden><header class="slide-head"><p class="eyebrow">Technical and design concept</p><h1 id="title-10" tabindex="-1">Interior perspective and bowling hall</h1></header><div class="body"><div class="split" style="--split:1.55fr 1fr"><figure class="photo"><img src="assets_final/cover.jpg" alt="Interior perspective of X Bowling with lanes, warm golden lighting and greenery"></figure><figure class="photo tall"><img src="assets_final/hall.jpg" alt="Overview of the eight-lane bowling hall with billiards, arcades and the X Bowling reception"></figure></div><ul class="ticks" style="grid-template-columns:repeat(3,1fr);column-gap:30px;border-top:0"><li><div><b>Warm golden LED lighting</b> <span>across lanes and seating.</span></div></li><li><div><b>Dark architectural finishes</b> <span>for a premium atmosphere.</span></div></li><li><div><b>Greenery and integrated zones</b> <span>under one X Bowling identity.</span></div></li></ul></div><footer class="slide-foot"><span>Concept visualizations only, not construction drawings. Equipment counts and placement will follow the 2D plan and final technical design.</span></footer></section>
+<section class="slide " id="slide-11" aria-labelledby="title-11" hidden><header class="slide-head"><p class="eyebrow">Technical and design concept</p><h1 id="title-11" tabindex="-1">Power load schedule</h1><p class="lede">The lanes, arcade games and lighting draw about 25 kW. Air conditioning comes on top of this.</p></header><div class="body"><div class="split" style="--split:1fr 2.1fr;align-items:start"><div class="stats" style="--cols:1;gap:4px"><div class="stat"><strong><span class="count" data-value="24.53" data-decimals="2" data-prefix="" data-suffix=" kW">24.53 kW</span></strong><span>Equipment and lighting load</span></div><div class="stat"><strong><span class="count" data-value="17" data-decimals="0" data-prefix="" data-suffix="">17</span></strong><span>Items in the schedule</span></div></div><ul class="bars"><li class=lead><span>Bowling lanes</span><div class="track"><i style="--w:100.00%;--d:0ms"></i></div><strong>12.00 kW</strong></li><li><span>Arcade games, 17 machines</span><div class="track"><i style="--w:60.25%;--d:70ms"></i></div><strong>7.23 kW</strong></li><li><span>Lighting: lane RGB, UV and RGB spots</span><div class="track"><i style="--w:30.50%;--d:140ms"></i></div><strong>3.66 kW</strong></li><li><span>Other electronics</span><div class="track"><i style="--w:7.50%;--d:210ms"></i></div><strong>0.90 kW</strong></li><li><span>PlayStation and rodeo bull</span><div class="track"><i style="--w:6.17%;--d:280ms"></i></div><strong>0.74 kW</strong></li></ul></div><details><summary>Full schedule · 17 items</summary><div class="detail-panel"><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Item</th><th scope="col" class="n">Qty</th><th scope="col" class="n">kW each</th><th scope="col" class="n">Total kW</th></tr></thead><tbody><tr><th scope="row">Bowling lanes</th><td class="n">8</td><td class="n">1.5</td><td class="n">12.00</td></tr><tr><th scope="row">Boxing arcade</th><td class="n">1</td><td class="n">0.06</td><td class="n">0.06</td></tr><tr><th scope="row">Hammer arcade</th><td class="n">1</td><td class="n">0.37</td><td class="n">0.37</td></tr><tr><th scope="row">Basketball arcade</th><td class="n">2</td><td class="n">0.25</td><td class="n">0.50</td></tr><tr><th scope="row">Air hockey</th><td class="n">2</td><td class="n">0.6</td><td class="n">1.20</td></tr><tr><th scope="row">Darts arcade</th><td class="n">2</td><td class="n">0.225</td><td class="n">0.45</td></tr><tr><th scope="row">Fun balls arcade</th><td class="n">2</td><td class="n">0.2</td><td class="n">0.40</td></tr><tr><th scope="row">Shooting arcade</th><td class="n">1</td><td class="n">1.05</td><td class="n">1.05</td></tr><tr><th scope="row">Driving arcade</th><td class="n">2</td><td class="n">1.25</td><td class="n">2.50</td></tr><tr><th scope="row">Claw machine</th><td class="n">2</td><td class="n">0.2</td><td class="n">0.40</td></tr><tr><th scope="row">Street Fighter arcade</th><td class="n">2</td><td class="n">0.15</td><td class="n">0.30</td></tr><tr><th scope="row">PlayStation</th><td class="n">2</td><td class="n">0.12</td><td class="n">0.24</td></tr><tr><th scope="row">Rodeo bull</th><td class="n">1</td><td class="n">0.5</td><td class="n">0.50</td></tr><tr><th scope="row">Other electronics</th><td class="n">15</td><td class="n">0.06</td><td class="n">0.90</td></tr><tr><th scope="row">Bowling ceiling RGB LED</th><td class="n">8</td><td class="n">0.12</td><td class="n">0.96</td></tr><tr><th scope="row">UV light spots</th><td class="n">30</td><td class="n">0.06</td><td class="n">1.80</td></tr><tr><th scope="row">RGB light spots</th><td class="n">15</td><td class="n">0.06</td><td class="n">0.90</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td></td><td></td><td class="n">24.53</td></tr></tfoot></table></div></div></details></div><footer class="slide-foot"><span>All 17 lines and the total have been checked. Figures are connected load in kW. The schedule covers equipment and lighting only: air conditioning, the kitchen and bar, and the PC and steering gaming room are still to be added in the final technical design.</span></footer></section>
+<section class="slide " id="slide-12" aria-labelledby="title-12" hidden><header class="slide-head"><p class="eyebrow">Agreement and next steps</p><h1 id="title-12" tabindex="-1">Items for mutual agreement</h1><p class="lede">Six points to settle together before the definitive agreement.</p></header><div class="body"><div class="offer" style="--cols:3"><div><h3>Contract expiry and exit</h3><p>End-of-term arrangements after the first five years, including installed equipment and reinstatement.</p></div><div><h3>Utilities</h3><p>Electricity and water metering, billing and who pays.</p></div><div><h3>Alcohol operations</h3><p>Licensing responsibilities, handling fees and the operating structure.</p></div><div><h3>Operating hours</h3><p>Confirm 24-hour operation and support the permits it needs from the authorities.</p></div><div><h3>Technical coordination</h3><p>Enclosure scope, layout dimensions, access, MEP and fire safety, confirmed before the agreement is final.</p></div><div><h3>Revenue reporting</h3><p>The revenue definition and reporting behind the 10% rent.</p></div></div></div><footer class="slide-foot"><span></span></footer></section>
+<section class="slide " id="slide-13" aria-labelledby="title-13" hidden><header class="slide-head"><p class="eyebrow">Agreement and next steps</p><h1 id="title-13" tabindex="-1">Next steps</h1><p class="lede">We welcome your feedback and look forward to a partnership that works for both the resort and X Entertainment.</p></header><div class="body"><ol class="steps" style="--cols:3"><li><span class="step-num">01</span><h2>Feedback and counterproposal</h2><p>Radisson Resort shares its feedback and any commercial counterproposal.</p></li><li><span class="step-num">02</span><h2>Technical review</h2><p>Confirm the enclosure works, MEP, fire safety, layout and the full power load including air conditioning.</p></li><li><span class="step-num">03</span><h2>Definitive agreement</h2><p>Agree the open items and sign, subject to approvals and licensing.</p></li></ol><div class="people" style="--cols:1"><div><h2>Abdulrahman Afash</h2><p><b>CEO, X Entertainment</b><br>Ground Floor, RAK Mall, Ras Al Khaimah, UAE<br>info@xgroup.ae · xgroup.ae · 07 235 3988</p></div></div></div><footer class="slide-foot"><span>This proposal is indicative. All scope, costs and approvals remain subject to technical review and a definitive agreement.</span></footer></section>
+</main>
+<footer class="controls"><span>X Bowling · Marjan</span><button id="present-exit" class="exit" type="button" hidden>Exit</button><div class="pager"><button id="previous" class="prev" type="button" aria-label="Previous slide"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><output id="slide-count" aria-live="polite">01</output><button id="next" type="button" aria-label="Next slide"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></footer>
+</div>
+<dialog id="contents" aria-labelledby="contents-title"><div class="dialog-head"><h2 id="contents-title">Slides</h2><form method="dialog"><button>Close</button></form></div><ol><li><a href="#1">X Bowling</a></li><li><a href="#2">Proposal overview</a></li><li><a href="#3">A destination within the resort</a></li><li><a href="#4">The X Bowling concept</a></li><li><a href="#5">A shared investment</a></li><li><a href="#6">Proposed commercial terms</a></li><li><a href="#7">Illustrative annual rental income</a></li><li><a href="#8">What the hotel recovers</a></li><li><a href="#9">Proposed 2D layout</a></li><li><a href="#10">Interior perspective and bowling hall</a></li><li><a href="#11">Power load schedule</a></li><li><a href="#12">Items for mutual agreement</a></li><li><a href="#13">Next steps</a></li></ol></dialog>
+<script>const DECK_NAME='Marjan Radisson proposal';
+
+const $=s=>document.querySelector(s);
+const slides=[...document.querySelectorAll('.slide')];
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const indexDialog=$('#contents');
+const navLinks=[...indexDialog.querySelectorAll('a')];
+const progress=$('#progress');
+let current=-1,raf=0;
+document.querySelectorAll('.stats,.offer,.steps,.gallery,.chapters,.ticks,.people,.terms').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+function countUp(slide){
+  cancelAnimationFrame(raf);
+  const items=[...slide.querySelectorAll('.count')].map(el=>({el,v:Number(el.dataset.value),p:el.dataset.prefix,s:el.dataset.suffix,
+    f:new Intl.NumberFormat('en-US',{minimumFractionDigits:Number(el.dataset.decimals),maximumFractionDigits:Number(el.dataset.decimals)})}));
+  if(!items.length)return;
+  const start=performance.now()+180;
+  const tick=now=>{const t=motion.matches?1:Math.min(Math.max((now-start)/900,0),1),e=1-(1-t)**3;
+    items.forEach(({el,v,p,s,f})=>{el.textContent=p+f.format(v*e)+s;});if(t<1)raf=requestAnimationFrame(tick);};
+  tick(performance.now());
+}
+function go(index,focus=false){
+  const next=Math.max(0,Math.min(slides.length-1,index));
+  if(next===current)return;
+  if(current>=0){const old=slides[current];old.hidden=true;old.classList.remove('enter');old.querySelectorAll('.count').forEach(el=>{el.textContent=el.dataset.final;});}
+  current=next;const slide=slides[current];
+  slide.hidden=false;void slide.offsetWidth;slide.classList.add('enter');
+  navLinks.forEach((a,i)=>i===current?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('#previous').disabled=current===0;$('#next').disabled=current===slides.length-1;
+  $('#slide-count').textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  progress.style.width=((current+1)/slides.length*100)+'%';
+  document.title=slide.querySelector('h1').innerText.replace(/\s+/g,' ')+' | '+DECK_NAME;
+  window.scrollTo(0,0);
+  if(focus)slide.querySelector('h1').focus({preventScroll:true});
+  countUp(slide);
+}
+const route=()=>{const n=Number(location.hash.slice(1));return Number.isInteger(n)&&n>0&&n<=slides.length?n-1:0;};
+const jump=i=>{if(i>=0&&i<slides.length)location.hash=String(i+1);};
+document.querySelectorAll('.count').forEach(el=>{el.dataset.final=el.textContent;});
+addEventListener('hashchange',()=>go(route(),true));
+$('#previous').onclick=()=>jump(current-1);
+$('#next').onclick=()=>jump(current+1);
+$('#open-contents').onclick=()=>indexDialog.showModal();
+navLinks.forEach(a=>a.addEventListener('click',()=>indexDialog.close()));
+let presentFs=false;
+const setPresenting=on=>{document.body.classList.toggle('presenting',on);$('#present-exit').hidden=!on;};
+$('#fullscreen').onclick=async()=>{setPresenting(true);
+  try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen({navigationUI:'hide'});presentFs=true;}}catch{}
+  try{await screen.orientation?.lock?.('landscape');}catch{}};
+$('#present-exit').onclick=()=>{setPresenting(false);if(presentFs&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});presentFs=false;};
+document.addEventListener('fullscreenchange',()=>{if(presentFs&&!document.fullscreenElement){presentFs=false;setPresenting(false);}});
+let sw=null;const deck=$('.deck');
+deck.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('.table-scroll,dialog')){sw=null;return;}sw={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()};},{passive:true});
+deck.addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y,ok=Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-sw.t<800;sw=null;if(ok)jump(current+(dx<0?1:-1));},{passive:true});
+document.addEventListener('keydown',e=>{
+  if(indexDialog.open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('button,input,textarea,a,summary'))return;
+  const act={ArrowLeft:()=>jump(current-1),ArrowRight:()=>jump(current+1),PageUp:()=>jump(current-1),PageDown:()=>jump(current+1),' ':()=>jump(current+1),Home:()=>jump(0),End:()=>jump(slides.length-1)}[e.key];
+  if(act){e.preventDefault();act();}
+});
+slides.forEach(s=>{s.hidden=true;});go(route());
+</script>
+<script>
+(()=>{
+const root=document.documentElement;
+const deck=document.querySelector('.deck');
+const slides=[...document.querySelectorAll('.slide')];
+let last=Number(location.hash.slice(1))||1;
+const active=()=>document.querySelector('.slide:not([hidden])');
+const top=document.querySelector('.top');
+const seg=document.createElement('div');seg.className='ph-seg';seg.setAttribute('aria-hidden','true');
+seg.innerHTML=slides.map(()=>'<i></i>').join('');top.prepend(seg);
+const segs=[...seg.children];
+const paint=()=>{const n=slides.indexOf(active());segs.forEach((s,i)=>s.classList.toggle('on',i<=n));};
+document.querySelectorAll('.steps').forEach(g=>{if(g.children.length%2)g.classList.add('odd');});
+/* each slide fits the screen: shrink a little only when needed, never below 80% */
+function fit(){
+  const sl=active();if(!sl)return;
+  const avail=deck.clientHeight;root.style.setProperty('--avail',avail+'px');
+  sl.style.zoom='';sl.style.minHeight='0px';
+  const lim=avail-2,H=z=>{sl.style.zoom=z;return sl.getBoundingClientRect().height;};
+  let k=1;
+  if(H(1)>lim){let lo=.8,hi=1;if(H(lo)>lim)k=lo;else{for(let t=0;t<8;t++){const m=(lo+hi)/2;if(H(m)<=lim)lo=m;else hi=m;}k=Math.floor(lo*100)/100;}}
+  sl.style.zoom=k===1?'':k;sl.style.minHeight=(avail/k)+'px';sl.dataset.fit=k.toFixed(2);
+}
+let ft=0;const refit=()=>{cancelAnimationFrame(ft);ft=requestAnimationFrame(fit);};
+addEventListener('resize',refit);addEventListener('orientationchange',()=>setTimeout(refit,300));
+document.querySelectorAll('.slide img').forEach(img=>{if(!img.complete)img.addEventListener('load',refit,{once:true});});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refit);
+addEventListener('hashchange',()=>{const n=Number(location.hash.slice(1))||1;deck.style.setProperty('--dir',n<last?-1:1);last=n;deck.scrollTop=0;paint();refit();});
+paint();requestAnimationFrame(()=>{paint();fit();});
+/* details open as a sheet over the slide */
+const sheet=document.createElement('div');sheet.className='ph-sheet';sheet.hidden=true;
+sheet.innerHTML='<div class="ph-sheet-bg"></div><div class="ph-sheet-card" role="dialog" aria-modal="true"><div class="ph-sheet-head"><h2></h2><button type="button" aria-label="Close">×</button></div><div class="ph-sheet-body"></div></div>';
+document.body.append(sheet);
+const shT=sheet.querySelector('h2'),shB=sheet.querySelector('.ph-sheet-body'),shX=sheet.querySelector('button');
+let from=null,nodes=[];
+const close=()=>{if(!from)return;nodes.forEach(n=>from.append(n));sheet.classList.remove('on');const d=from;from=null;nodes=[];setTimeout(()=>{if(!from)sheet.hidden=true;},260);d.querySelector('summary')?.focus();};
+document.querySelectorAll('.slide details').forEach(d=>{d.open=false;d.querySelector('summary').addEventListener('click',e=>{e.preventDefault();
+  from=d;nodes=[...d.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==='SUMMARY'));shT.textContent=d.querySelector('summary').textContent.trim();
+  shB.replaceChildren(...nodes);shB.scrollTop=0;sheet.hidden=false;requestAnimationFrame(()=>sheet.classList.add('on'));shX.focus();});});
+shX.addEventListener('click',close);sheet.querySelector('.ph-sheet-bg').addEventListener('click',close);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&from){e.stopPropagation();close();}},true);
+addEventListener('hashchange',close);
+/* audit: ?audit=all reports fit and overflow for every slide */
+if(new URLSearchParams(location.search).get('audit')==='all'){
+  setTimeout(()=>{const out=[];const cur=location.hash;
+    slides.forEach((s,i)=>{location.hash=String(i+1);});
+    (async()=>{for(let i=0;i<slides.length;i++){location.hash=String(i+1);await new Promise(r=>setTimeout(r,250));fit();
+      const s=active(),r=s.getBoundingClientRect(),d=deck.getBoundingClientRect();
+      const wide=[...s.querySelectorAll('*')].filter(el=>{const b=el.getBoundingClientRect();return b.width>0&&(b.right>d.right+1||b.left<d.left-1);}).length;
+      out.push((i+1)+':z'+s.dataset.fit+(r.height>d.height+2?' TALL':'')+(wide?' WIDE'+wide:''));}
+      const p=document.createElement('pre');p.id='audit';p.textContent=out.join('\n');p.style.cssText='position:fixed;left:0;top:0;z-index:999;background:#fff;font:11px monospace;padding:6px;margin:0';document.body.append(p);location.hash=cur||'1';})();
+  },600);
+}
+})();
+</script>
+<!-- Fonts: Instrument Serif and Manrope, SIL Open Font License 1.1, see assets_final/OFL.txt -->
+</body></html>

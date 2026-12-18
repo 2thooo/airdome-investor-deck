@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>X Bowling &amp; MVP Paintball | Grand Mall proposal</title><meta name="description" content="X Bowling and MVP Paintball commercial partnership proposal for Grand Mall, Ajman: venue concept, layout, design, hybrid rental terms, rental income outlook and technical plan."><meta name="robots" content="noindex">
+<link rel="preload" href="assets_final/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Instrument Serif";font-weight:400;font-display:swap;src:url(assets_final/InstrumentSerif-400.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(assets_final/Manrope-400.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:600;font-display:swap;src:url(assets_final/Manrope-600.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:700 800;font-display:swap;src:url(assets_final/Manrope-700.woff2) format("woff2")}
+
+:root{--ink:#1a2130;--muted:#555d6a;--paper:#f8f6f2;--white:#fffdf7;--navy:#1b2538;--sky:#2d5f8b;--sky2:#86a4c2;--rule:#d6d0c2;--accent:#a24635;--accent2:#c9876f;--surface:#efebe3;--deep:#141b2b;
+ color-scheme:light;color:var(--ink);background:var(--paper);font-family:Manrope,system-ui,sans-serif;font-synthesis:none}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper)}
+button,select{font:inherit;cursor:pointer}
+button,a{-webkit-tap-highlight-color:transparent}
+:where(a,button,summary,[tabindex="0"]):focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+a{color:inherit}
+[hidden]{display:none!important}
+::selection{background:#dfab91;color:var(--ink)}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+.svg-defs{position:absolute;width:0;height:0}
+.shell{min-height:100svh;display:flex;flex-direction:column}
+.top,.controls{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px clamp(16px,4.7vw,76px);color:var(--ink);background:rgba(248,246,242,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top{border-bottom:1px solid var(--rule)}
+.controls{position:sticky;bottom:0;z-index:3;border-top:1px solid var(--rule);min-height:58px}
+.brand,.controls>span{display:flex;gap:10px;align-items:center;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:750}
+.brand b{display:grid;place-items:center;background:var(--navy);color:var(--white);width:31px;height:31px;border-radius:3px;font-size:16px;letter-spacing:0}
+.toolbar,.pager{display:flex;align-items:center;gap:10px}
+.toolbar button,.pager button,.controls .exit{display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--navy);border:1px solid #b9b7a8;border-radius:4px;padding:7px 10px;font-weight:650}
+.toolbar button:hover,.pager button:hover{background:var(--surface)}
+.toolbar .icon{width:16px;height:16px}
+#fullscreen .icon{width:13px;height:13px;fill:currentColor;stroke:none}
+.pager #next:not(:disabled){background:var(--navy);color:var(--white);border-color:var(--navy)}
+.pager button:disabled{opacity:.4;cursor:default}
+.prev .icon{transform:rotate(180deg)}
+#slide-count{min-width:64px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.controls .exit{margin-left:auto;margin-right:12px}
+.progress{height:2px;background:#e0d9c8}
+.progress div{height:100%;width:0;background:var(--accent);transition:width .28s ease}
+.deck{flex:1;background:radial-gradient(900px 520px at 6% 0%,rgba(45,95,139,.07),transparent 70%),radial-gradient(820px 500px at 100% 35%,rgba(195,146,66,.10),transparent 70%),radial-gradient(900px 600px at 50% 112%,rgba(79,134,173,.07),transparent 70%),var(--paper)}
+body.presenting .top,body.presenting .progress{display:none}
+body.presenting .slide{min-height:calc(100svh - 58px)}
+
+.slide{min-height:calc(100svh - 120px);display:flex;flex-direction:column;padding:clamp(34px,5.2vh,72px) clamp(20px,6vw,104px) 24px;position:relative;overflow:hidden;isolation:isolate}
+.slide-head{margin-bottom:clamp(22px,3.6vh,40px)}
+.eyebrow{display:none}
+h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(40px,4.9vw,80px);letter-spacing:-.025em;line-height:.99;font-weight:400;text-wrap:balance;max-width:20ch;margin:0}
+h1[tabindex="-1"]:focus{outline:none}
+h2,h3,p,figure{margin:0}
+.lede{color:var(--muted);font-size:clamp(14px,1.27vw,19px);margin-top:14px;line-height:1.52;max-width:72ch}
+.body{flex:1;display:grid;gap:clamp(14px,2.4vh,28px);align-content:start;min-width:0}
+.slide-foot{color:var(--muted);border-top:1px solid var(--rule);margin-top:24px;padding-top:11px;font-size:12px;line-height:1.45}
+.slide-foot:has(>span:empty){border:0;padding:0;margin:0}
+.caption,figcaption{font-size:13px;color:var(--muted);line-height:1.5}
+sup{font-size:.6em;line-height:0}
+
+/* cover */
+.cover{background:linear-gradient(160deg,#22304a,#141b2b);color:#fff8eb;padding:clamp(36px,5vw,88px) 55% clamp(25px,5vw,60px) clamp(20px,6vw,104px);justify-content:center}
+.cover .hero-image{position:absolute;z-index:-1;inset:0 0 0 auto;width:50%;height:100%;object-fit:cover;object-position:50% 50%}
+.cover .slide-head{margin:auto 0 0}
+.cover h1{font-size:clamp(52px,6.9vw,116px);line-height:.9;max-width:10ch;color:#fff8eb;text-wrap:initial}
+.cover .lede{color:#d8dde5;max-width:34ch}
+.cover .body{flex:0;margin:26px 0 auto;gap:10px}
+.cover .tag{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:#eac3a9}
+.cover .tag b{color:#fff8eb;font-weight:700}
+.cover .slide-foot{border-color:#aab4c260;color:#c3cad5}
+
+/* overview */
+.chapters{display:grid;max-width:980px;border-top:1px solid var(--rule)}
+.chapters a{display:grid;grid-template-columns:52px 1fr 25px;gap:14px;align-items:center;text-decoration:none;padding:17px 0;border-bottom:1px solid var(--rule);font-size:clamp(17px,2vw,28px);font-weight:650}
+.chapters a:hover{background:var(--surface)}
+.chapters small{color:var(--accent);font-size:13px;font-variant-numeric:tabular-nums;font-weight:750}
+.chapters .icon{color:var(--muted)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:clamp(12px,2.45vw,34px)}
+.stat{border-top:1px solid #b3b1aa;padding:16px 0 6px;min-width:0}
+.stat strong{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-variant-numeric:lining-nums tabular-nums;color:var(--navy);font-size:clamp(34px,4.3vw,70px);letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+.stat .cur{font-family:Manrope,system-ui,sans-serif;font-size:.26em;letter-spacing:.12em;font-weight:750;color:var(--accent);margin-right:.35em;vertical-align:.95em}
+.stat>span{display:block;font-size:clamp(12px,1.12vw,16px);margin-top:4px;color:var(--muted);line-height:1.4}
+.stats.small .stat strong{font-size:clamp(28px,3.2vw,52px)}
+
+/* text lists without boxes */
+.offer{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:clamp(14px,2.4vw,34px)}
+.offer li,.offer>div{list-style:none;border-top:1px solid #b3b1aa;padding-top:14px}
+.offer{margin:0;padding:0}
+.offer .icon{color:var(--accent);width:24px;height:24px;margin-bottom:9px}
+.offer h2,.offer h3{font-size:clamp(15px,1.35vw,20px);font-weight:750;line-height:1.2;margin-bottom:6px}
+.offer p{font-size:clamp(13px,1.08vw,15.5px);line-height:1.52;color:var(--muted)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid #b3b1aa}
+.ticks li{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:clamp(13px,1.15vw,16.5px);line-height:1.45}
+.ticks li::before{content:'';width:7px;height:7px;margin-top:.55em;background:var(--accent);border-radius:1px}
+.ticks b{font-weight:750;color:var(--ink)}
+.ticks span{color:var(--muted)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3.6vw,60px)}
+.cols2 h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:780;margin-bottom:8px}
+.terms{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(18px,3.6vw,60px);margin:0;border-top:1px solid #b3b1aa}
+.terms div{display:grid;grid-template-columns:minmax(130px,.8fr) 1.4fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:clamp(13px,1.15vw,16.5px);line-height:1.4}
+.terms dt{color:var(--muted)}
+.terms dd{margin:0;font-weight:700}
+
+/* photos */
+.split{display:grid;grid-template-columns:var(--split,1.15fr 1fr);gap:clamp(18px,4vw,66px);align-items:center}
+.split>*{min-width:0}
+figure img{display:block;width:100%;border-radius:4px;background:#e9e4d7}
+.photo img{height:clamp(260px,46vh,520px);object-fit:cover}
+.frame{background:#fffdf8;border:1px solid var(--rule);border-radius:4px;padding:14px}
+.frame img{object-fit:contain;max-height:56vh;background:#fff}
+figcaption{margin-top:8px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gallery figure{position:relative;overflow:hidden;border-radius:4px}
+.gallery img{height:clamp(150px,23vh,260px);object-fit:cover;border-radius:4px}
+.gallery figcaption{position:absolute;left:10px;bottom:10px;margin:0;background:var(--deep);color:#fff8eb;padding:6px 11px;border-radius:2px;font-size:13px;font-weight:650}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair img{aspect-ratio:3/2;object-fit:cover}
+
+/* bars */
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:clamp(9px,1.5vh,16px)}
+.bars li{display:grid;grid-template-columns:minmax(180px,1.1fr) 2fr minmax(90px,.5fr);align-items:center;gap:14px;font-size:clamp(13px,1.15vw,16.5px)}
+.bars strong{text-align:right;font-variant-numeric:tabular-nums;font-weight:750}
+.track{height:13px;background:#e9e2d3;border-radius:2px;overflow:hidden;position:relative}
+.track i{display:block;width:var(--w);height:100%;background:var(--sky);border-radius:1px;transform-origin:left}
+.bars li.lead i{background:var(--accent)}
+.bars li.soft i{background:repeating-linear-gradient(135deg,#2d5f8b 0 5px,#86a4c2 5px 9px)}
+
+/* stacked rent rows */
+.rent{list-style:none;margin:0;padding:0;display:grid;gap:clamp(14px,2.6vh,26px);position:relative}
+.rent li{display:grid;grid-template-columns:minmax(190px,.9fr) 2.6fr minmax(130px,.6fr);gap:18px;align-items:center}
+.rent .lab b{display:block;font-size:clamp(15px,1.3vw,19px);font-weight:750}
+.rent .lab span{font-size:12.5px;color:var(--muted)}
+.rent .bar{position:relative;height:30px;background:#e9e2d3;border-radius:2px}
+.rent .fill{display:flex;height:100%;width:var(--w);transform-origin:left}
+.rent .fill i{display:block;height:100%}
+.rent .fill .fx{background:var(--navy)}
+.rent .fill .vr{background:var(--accent)}
+.rent .tot{text-align:right;font-family:"Instrument Serif",Georgia,serif;font-size:clamp(24px,2.4vw,38px);color:var(--navy);line-height:1;white-space:nowrap}
+.rent .tot small{display:block;font-family:Manrope,sans-serif;font-size:11.5px;color:var(--muted);letter-spacing:.02em;margin-top:4px}
+.rent .mark{position:absolute;top:-8px;bottom:-8px;left:var(--b);border-left:2px dashed #7d8796;z-index:1}
+.rent .mark em{position:absolute;top:-22px;left:6px;font-style:normal;font-size:11.5px;font-weight:700;color:#4c5562;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted);font-weight:600}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--k)}
+.key i.dash{background:none;border-left:2px dashed #7d8796;width:2px;height:13px;border-radius:0}
+
+/* column chart */
+.cols{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:clamp(12px,2.4vw,36px);align-items:end;height:clamp(190px,33vh,340px);border-bottom:1px solid #b3b1aa;padding-top:28px}
+.col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.col .stack{height:var(--h);display:flex;flex-direction:column-reverse;transform-origin:bottom;border-radius:2px 2px 0 0;overflow:hidden}
+.col .stack i{display:block}
+.col .stack .fx{background:var(--navy);flex:var(--f)}
+.col .stack .vr{background:var(--accent);flex:var(--v)}
+.col b{position:absolute;left:0;right:0;bottom:calc(var(--h) + 6px);text-align:center;font-size:clamp(12px,1.1vw,15px);font-weight:750;font-variant-numeric:tabular-nums}
+.col-labels{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:clamp(12px,2.4vw,36px);margin-top:8px;font-size:12.5px;color:var(--muted);text-align:center}
+.col-labels span b{display:block;color:var(--ink);font-size:13px}
+
+/* line chart */
+.line{display:block;width:100%;height:auto;max-height:44vh;overflow:visible}
+.line text{font:12.5px Manrope,system-ui,sans-serif;fill:var(--muted)}
+.line .grid{stroke:#d5cdbd;fill:none}
+.line .ln{fill:none;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}
+.line .a{stroke:var(--sky)}.line .b{stroke:var(--accent)}.line .c{stroke:#7d8796;stroke-dasharray:6 6}
+.line circle{stroke:#fffdf7;stroke-width:2}
+.line .lab{font-weight:750;fill:var(--ink)}
+
+/* donut */
+.donut-wrap{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:clamp(18px,3vw,44px);align-items:center}
+.donut{position:relative;aspect-ratio:1}
+.donut svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:13}
+.donut strong{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(28px,3vw,46px);color:var(--navy);line-height:1}
+.donut strong small{display:block;font-family:Manrope,sans-serif;font-size:11px;letter-spacing:.12em;color:var(--accent);font-weight:750;margin-bottom:4px}
+.legend-list{list-style:none;margin:0;padding:0;border-top:1px solid #b3b1aa}
+.legend-list li{display:grid;grid-template-columns:12px 1fr auto;gap:4px 12px;padding:13px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.legend-list li i{width:10px;height:10px;border-radius:2px;background:var(--k)}
+.legend-list b{font-size:clamp(14px,1.25vw,18px)}
+.legend-list strong{font-variant-numeric:tabular-nums;font-size:clamp(14px,1.25vw,18px)}
+.legend-list span{grid-column:2/-1;color:var(--muted);font-size:13px;line-height:1.45}
+
+/* plan drawing */
+.plan svg{display:block;width:100%;height:auto;max-height:58vh}
+.plan .room{fill:#fffdf8;stroke:#263248;stroke-width:1.6}
+.plan .enc{fill:rgba(45,95,139,.05);stroke:var(--sky);stroke-width:2.4}
+.plan .zone{fill:rgba(162,70,53,.06);stroke:#b9a48a;stroke-width:1.2;stroke-dasharray:5 4}
+.plan .tbl{fill:#e9f0f5;stroke:#5d7f9f;stroke-width:1.2}
+.plan .lane{stroke:#c9d5df;stroke-width:1}
+.plan text{font:600 13px Manrope,system-ui,sans-serif;fill:#263248;text-anchor:middle}
+.plan text.s{font-weight:500;font-size:11.5px;fill:#555d6a}
+.plan .door{fill:var(--accent)}
+.enter .plan .room,.enter .plan .enc{stroke-dasharray:2400;animation:drawline 1.8s ease-out both}
+@keyframes drawline{from{stroke-dashoffset:2400}to{stroke-dashoffset:0}}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:clamp(14px,2.4vw,34px)}
+.steps li{border-top:1px solid #b3b1aa;padding-top:14px;display:grid;gap:8px;align-content:start}
+.step-num{display:grid;place-content:center;width:31px;height:31px;border:1px solid #a46d5e;color:#8a3e30;border-radius:3px;font-size:13px;font-weight:750}
+.steps h2{font-size:clamp(15px,1.35vw,20px);font-weight:750;line-height:1.2}
+.steps p{font-size:clamp(13px,1.08vw,15.5px);line-height:1.52;color:var(--muted)}
+.people{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:clamp(14px,2.4vw,34px);border-top:1px solid #b3b1aa;padding-top:14px}
+.people h2{font-size:clamp(16px,1.5vw,22px);font-weight:750}
+.people p{color:var(--muted);font-size:14px;line-height:1.55}
+.people p b{color:var(--accent);font-weight:700}
+
+/* details and tables */
+details{border:1px solid var(--rule);border-radius:4px;min-width:0}
+summary{cursor:pointer;font-weight:700;padding:10px 13px;font-size:14px}
+summary:hover{background:var(--surface)}
+.detail-panel{padding:13px;border-top:1px solid var(--rule)}
+.table-scroll{overflow:auto;border:1px solid var(--rule);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:clamp(12px,1.05vw,15px);line-height:1.3;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:8px 12px;border-bottom:1px solid #dfd6c8}
+td.n,th.n{text-align:right}
+thead{background:var(--navy);color:var(--white)}
+thead th{font-weight:700}
+tbody th{font-weight:600}
+tbody tr:nth-child(even){background:#eee9de}
+tfoot th,tfoot td{font-weight:800;border-top:2px solid var(--navy);border-bottom:0}
+
+/* contents */
+dialog{width:min(92vw,620px);max-height:80dvh;border:1px solid #b0b4bd;border-radius:5px;background:var(--paper);color:var(--ink);padding:20px}
+dialog::backdrop{background:#08151bca}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dialog-head h2{font-size:18px}
+.dialog-head button{background:transparent;border:1px solid #b0b4bd;border-radius:4px;padding:6px 10px}
+dialog ol{padding-left:24px;margin:0}
+dialog li{margin:4px 0}
+dialog a{display:block;padding:5px;text-decoration:none}
+dialog [aria-current]{background:#e6e8ee}
+
+/* motion: fades, rises, growing bars, tracing lines, counting numbers */
+.slide.enter .slide-head>*{animation:arrive .55s cubic-bezier(.2,.75,.25,1) both}
+.slide.enter .slide-head>:nth-child(3){animation-delay:.08s}
+.slide.enter .body>*{animation:arrive .6s cubic-bezier(.2,.75,.25,1) both;animation-delay:.14s}
+.slide.enter .body>:nth-child(2){animation-delay:.24s}
+.slide.enter .body>:nth-child(3){animation-delay:.32s}
+.slide.enter .body>:nth-child(n+4){animation-delay:.4s}
+.slide.enter :is(.stats,.offer,.steps,.gallery,.chapters,.ticks,.people,.terms)>*{animation:arrive .5s ease-out both;animation-delay:calc(.2s + var(--i,0) * 70ms)}
+.slide.enter .slide-foot{animation:fade .6s ease .45s both}
+.slide.enter .track i{animation:grow .8s cubic-bezier(.17,.74,.27,1) var(--d,0ms) both}
+.slide.enter .rent .fill{animation:grow .9s cubic-bezier(.17,.74,.27,1) var(--d,0ms) both}
+.slide.enter .rent .mark{animation:fade .5s ease 1s both}
+.slide.enter .col .stack{animation:growY .85s cubic-bezier(.17,.74,.27,1) var(--d,0ms) both}
+.slide.enter .col b{animation:fade .4s ease calc(var(--d,0ms) + .7s) both}
+.slide.enter .line .ln{stroke-dasharray:1;animation:trace 1.4s ease-out both}
+.slide.enter .line .c{stroke-dasharray:6 6;animation:fade .8s ease .3s both}
+.slide.enter .line circle,.slide.enter .line .lab{animation:fade .35s ease 1.2s both}
+.slide.enter .donut circle.seg{animation:segment .9s ease-out both}
+.slide.enter :is(.photo,.gallery,.pair) img{animation:drift 1.6s cubic-bezier(.2,.75,.25,1) both}
+.cover.enter .hero-image{animation:ken 9s ease-out both}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes segment{from{stroke-dasharray:0 100}}
+@keyframes drift{from{transform:scale(1.06)}to{transform:scale(1)}}
+@keyframes ken{from{transform:scale(1.1)}to{transform:scale(1)}}
+.gallery figure,.photo,.pair{overflow:hidden;border-radius:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important}}
+@media print{.top,.controls,.progress,dialog{display:none!important}.slide[hidden]{display:flex!important}.slide{min-height:0;break-after:page}}
+@media(max-width:900px){.split,.cols2,.terms{grid-template-columns:1fr}.offer{--cols:2}.steps{--cols:1}.gallery{grid-template-columns:1fr 1fr}.cover{padding-right:20px}.cover .hero-image{width:100%;opacity:.25}}
+</style></head>
+<body>
+<svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="i-bowl" viewBox="0 0 24 24"><path d="M9 3c1.3 0 2 1 2 2.3 0 1.2-.8 1.8-.8 3 0 1.5 1.8 2.6 1.8 5.8 0 3.4-1.5 6.9-3 6.9s-3-3.5-3-6.9c0-3.2 1.8-4.3 1.8-5.8 0-1.2-.8-1.8-.8-3C7 4 7.7 3 9 3z"/><circle cx="17" cy="16" r="4"/></symbol><symbol id="i-cue" viewBox="0 0 24 24"><circle cx="7" cy="17" r="4"/><circle cx="16" cy="17" r="4"/><path d="M4 4l16 9"/></symbol><symbol id="i-game" viewBox="0 0 24 24"><path d="M7 7h10c2 0 3 2 4 5l1 5-2 2-5-4H9l-5 4-2-2 1-5c1-3 2-5 4-5ZM6 11h6m-3-3v6m7-3h.01m3 2h.01"/></symbol><symbol id="i-laser" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h13v4a6 6 0 01-6 6H10a6 6 0 01-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 010 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7Z"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></svg>
+<div class="shell">
+<header class="top"><div class="brand"><b aria-hidden="true">X</b> X Entertainment</div><div class="toolbar"><button id="open-contents" type="button"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg> Slides</button><button id="fullscreen" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Present</button></div></header>
+<div class="progress" aria-hidden="true"><div id="progress"></div></div>
+<main class="deck">
+<section class="slide cover" id="slide-1" aria-labelledby="title-1" hidden><img class="hero-image" src="assets_final/reception.jpg" alt="Concept of the X Bowling reception with warm lighting and greenery"><header class="slide-head"><p class="eyebrow">Commercial partnership proposal</p><h1 id="title-1" tabindex="-1">X Bowling &amp; MVP Paintball</h1><p class="lede">A premium indoor entertainment destination for the first floor of Grand Mall, Ajman.</p></header><div class="body"><p class="tag">Prepared for <b>Aqaar Management</b></p><p class="tag">X Entertainment &amp; MVP Paintball · December 2026</p></div><footer class="slide-foot"><span>24,000 sq. ft. · Concept visual</span></footer></section>
+<section class="slide " id="slide-2" aria-labelledby="title-2" hidden><header class="slide-head"><p class="eyebrow">Overview</p><h1 id="title-2" tabindex="-1">Proposal overview</h1></header><div class="body"><nav class="chapters" aria-label="Chapters"><a href="#3"><small>01</small><span>The destination</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#5"><small>02</small><span>Design and layout</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#8"><small>03</small><span>Commercial terms</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#9"><small>04</small><span>Rental income outlook</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#13"><small>05</small><span>Technical plan and next steps</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></nav></div><footer class="slide-foot"><span></span></footer></section>
+<section class="slide " id="slide-3" aria-labelledby="title-3" hidden><header class="slide-head"><p class="eyebrow">The destination</p><h1 id="title-3" tabindex="-1">A destination for Grand Mall</h1><p class="lede">X Entertainment and MVP Paintball propose one premium indoor venue of about 24,000 sq. ft. for families, young adults, groups and corporate visitors.</p></header><div class="body"><div class="stats" style="--cols:4"><div class="stat"><strong><span class="count" data-value="24000" data-decimals="0" data-prefix="" data-suffix="">24,000</span></strong><span>Square feet on the first floor</span></div><div class="stat"><strong><span class="count" data-value="12" data-decimals="0" data-prefix="" data-suffix="">12</span></strong><span>Bowling lanes: 8 standard and 4 VIP</span></div><div class="stat"><strong><span class="count" data-value="8" data-decimals="0" data-prefix="" data-suffix="">8</span></strong><span>Billiard tables at the front of the outlet</span></div><div class="stat"><strong><span class="count" data-value="5" data-decimals="0" data-prefix="" data-suffix=" yrs">5 yrs</span></strong><span>Proposed lease term</span></div></div><div class="offer" style="--cols:4"><div><svg class="icon" aria-hidden="true"><use href="#i-bowl"/></svg><h2>X Bowling</h2><p>Eight standard and four VIP lanes, with two compact reception counters.</p></div><div><svg class="icon" aria-hidden="true"><use href="#i-cue"/></svg><h2>Billiards</h2><p>Eight tables placed at the front of the outlet, facing the mall.</p></div><div><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg><h2>Electronics room</h2><p>Steering simulators, PlayStation stations and gaming PCs.</p></div><div><svg class="icon" aria-hidden="true"><use href="#i-laser"/></svg><h2>MVP Paintball</h2><p>A shared paintball and laser tag arena with its own reception and changing rooms.</p></div></div></div><footer class="slide-foot"><span>Facility counts from the proposal and its preliminary power-load schedule.</span></footer></section>
+<section class="slide " id="slide-4" aria-labelledby="title-4" hidden><header class="slide-head"><p class="eyebrow">Value to Aqaar</p><h1 id="title-4" tabindex="-1">What the venue brings to Aqaar</h1><p class="lede">The venue is designed to draw several customer groups and encourage repeat visits.</p></header><div class="body"><div class="split" style="--split:1fr 1.05fr"><div><ul class="ticks"><li><div><b>More mall visits.</b> <span>A differentiated first-floor attraction that gives families and groups a reason to come and stay longer.</span></div></li><li><div><b>Support for neighbouring retailers.</b> <span>Longer stays bring more footfall to the shops and food outlets around the venue.</span></div></li><li><div><b>New kiosk leasing.</b> <span>Visitor traffic opens room for Aqaar to lease new kiosks near the outlet.</span></div></li><li><div><b>Recurring, performance-linked rent.</b> <span>A fixed base plus 20% of monthly revenue, so Aqaar shares in the venue&#8217;s growth.</span></div></li><li><div><b>Group bookings and events.</b> <span>Celebrations, corporate outings and tournaments across bowling, paintball and laser tag.</span></div></li></ul></div><figure class="pair"><img src="assets_final/reception.jpg" alt="X Bowling reception concept"><img src="assets_final/mvp-reception.jpg" alt="MVP Paintball reception concept"></figure></div></div><footer class="slide-foot"><span>Concept visuals of the X Bowling and MVP Paintball receptions.</span></footer></section>
+<section class="slide " id="slide-5" aria-labelledby="title-5" hidden><header class="slide-head"><p class="eyebrow">Design and layout</p><h1 id="title-5" tabindex="-1">The entertainment experiences</h1></header><div class="body"><div class="gallery"><figure><img src="assets_final/standard.jpg" alt="Standard bowling concept"><figcaption>Standard bowling</figcaption></figure><figure><img src="assets_final/vip.jpg" alt="VIP bowling concept"><figcaption>VIP bowling</figcaption></figure><figure><img src="assets_final/billiards.jpg" alt="Billiards concept"><figcaption>Billiards</figcaption></figure><figure><img src="assets_final/gaming.jpg" alt="Electronic gaming concept"><figcaption>Electronic gaming</figcaption></figure><figure><img src="assets_final/changing.jpg" alt="Changing rooms concept"><figcaption>Changing rooms</figcaption></figure><figure><img src="assets_final/paintball.jpg" alt="Paintball and laser tag concept"><figcaption>Paintball and laser tag</figcaption></figure></div></div><footer class="slide-foot"><span>Concept visuals only. Final equipment and layout remain subject to technical coordination on site.</span></footer></section>
+<section class="slide " id="slide-6" aria-labelledby="title-6" hidden><header class="slide-head"><p class="eyebrow">Design and layout</p><h1 id="title-6" tabindex="-1">Proposed first-floor layout</h1></header><div class="body"><div class="split" style="--split:1.35fr 1fr"><figure class="frame"><img src="assets_final/layout.png" alt="First-floor layout drawing with bowling lanes, VIP lanes, electronics room, paintball and laser tag arena, billiard area and receptions"></figure><ul class="ticks"><li><div><b>Standard bowling.</b> <span>Eight lanes along the left side.</span></div></li><li><div><b>VIP bowling.</b> <span>Four lanes running across the upper section.</span></div></li><li><div><b>Electronics room.</b> <span>Upper right.</span></div></li><li><div><b>Paintball and laser tag.</b> <span>Shared arena in the centre right, with its reception and changing rooms at the entrance.</span></div></li><li><div><b>Billiards.</b> <span>Front left, eight tables.</span></div></li><li><div><b>Receptions.</b> <span>X Bowling counters at the entrance and beside the VIP lanes.</span></div></li></ul></div></div><footer class="slide-foot"><span>Indicative zoning only. Boundaries, structural columns, circulation, equipment clearances and emergency exits must be verified on site.</span></footer></section>
+<section class="slide " id="slide-7" aria-labelledby="title-7" hidden><header class="slide-head"><p class="eyebrow">Design and layout</p><h1 id="title-7" tabindex="-1">Interior identity and experience</h1></header><div class="body"><div class="split" style="--split:1.3fr 1fr"><figure class="photo"><img src="assets_final/interior.jpg" alt="Interior concept board showing the bowling, billiards, gaming and paintball zones under purple, blue and gold lighting"></figure><div><ul class="ticks"><li><div><b>Dark architectural finishes</b> <span>set a premium, immersive tone across every zone.</span></div></li><li><div><b>Purple and blue neon</b> <span>defines the bowling and gaming areas.</span></div></li><li><div><b>Warm golden LEDs</b> <span>mark receptions, seating and circulation.</span></div></li><li><div><b>Touches of greenery</b> <span>tie the zones into one X Bowling identity.</span></div></li></ul></div></div></div><footer class="slide-foot"><span>Concept illustration from design development. Reception positions and equipment counts follow the written scope and final plan.</span></footer></section>
+<section class="slide " id="slide-8" aria-labelledby="title-8" hidden><header class="slide-head"><p class="eyebrow">Commercial terms</p><h1 id="title-8" tabindex="-1">Proposed rental partnership</h1><p class="lede">A guaranteed base lowers fixed occupancy pressure at launch, while the revenue share lets Aqaar take part in the venue&#8217;s growth.</p></header><div class="body"><div class="stats" style="--cols:3"><div class="stat"><strong><small class="cur">AED</small><span class="count" data-value="100000" data-decimals="0" data-prefix="" data-suffix="">100,000</span></strong><span>Guaranteed fixed annual rent</span></div><div class="stat"><strong><span class="count" data-value="20" data-decimals="0" data-prefix="" data-suffix="%">20%</span></strong><span>Variable rent on actual monthly venue revenue</span></div><div class="stat"><strong><span class="count" data-value="5" data-decimals="0" data-prefix="" data-suffix=" years">5 years</span></strong><span>Lease duration</span></div></div><dl class="terms"><div><dt>Premises</dt><dd>Grand Mall, first floor · 24,000 sq. ft.</dd></div><div><dt>Structure</dt><dd>Hybrid: fixed annual rent plus a revenue share</dd></div><div><dt>Variable rent</dt><dd>Paid monthly on actual revenue, with no cap</dd></div><div><dt>Fixed rent</dt><dd>Payment schedule to be agreed</dd></div><div><dt>Reporting</dt><dd>Monthly revenue statements from point-of-sale records</dd></div><div><dt>Taxes</dt><dd>All figures exclude VAT and other charges, to be agreed</dd></div></dl></div><footer class="slide-foot"><span></span></footer></section>
+<section class="slide " id="slide-9" aria-labelledby="title-9" hidden><header class="slide-head"><p class="eyebrow">Rental income outlook</p><h1 id="title-9" tabindex="-1">Illustrative annual rental income</h1><p class="lede">Rental income rises from AED 700,000 to AED 1,100,000 a year as the venue grows from AED 3 million to AED 5 million in revenue.</p></header><div class="body"><ul class="rent"><li><div class="lab"><b>AED 3.0M revenue</b><span>Initial projection</span></div><div class="bar"><div class="fill" style="--w:63.64%;--d:0ms"><i class="fx" style="width:14.29%"></i><i class="vr" style="width:85.71%"></i></div><span class="mark" style="--b:90.91%"><em>AED 1M benchmark</em></span></div><div class="tot"><span class="count" data-value="700000" data-decimals="0" data-prefix="" data-suffix="">700,000</span><small>AED a year · 23.3% of revenue</small></div></li><li><div class="lab"><b>AED 4.0M revenue</b><span>Illustrative midpoint</span></div><div class="bar"><div class="fill" style="--w:81.82%;--d:120ms"><i class="fx" style="width:11.11%"></i><i class="vr" style="width:88.89%"></i></div><span class="mark" style="--b:90.91%"></span></div><div class="tot"><span class="count" data-value="900000" data-decimals="0" data-prefix="" data-suffix="">900,000</span><small>AED a year · 22.5% of revenue</small></div></li><li><div class="lab"><b>AED 5.0M revenue</b><span>Growth target, about two years</span></div><div class="bar"><div class="fill" style="--w:100.00%;--d:240ms"><i class="fx" style="width:9.09%"></i><i class="vr" style="width:90.91%"></i></div><span class="mark" style="--b:90.91%"></span></div><div class="tot"><span class="count" data-value="1100000" data-decimals="0" data-prefix="" data-suffix="">1,100,000</span><small>AED a year · 22.0% of revenue</small></div></li></ul><div class="key"><span><i style="--k:var(--navy)"></i>Fixed rent, AED 100,000</span><span><i style="--k:var(--accent)"></i>20% revenue share</span><span><i class="dash"></i>AED 1,000,000 mall rent benchmark</span></div></div><footer class="slide-foot"><span>Revenue is projected at AED 3 million in the first year, with potential growth to AED 5 million within about two years. AED 4 million is an illustrative midpoint. Projections are not guaranteed.</span></footer></section>
+<section class="slide " id="slide-10" aria-labelledby="title-10" hidden><header class="slide-head"><p class="eyebrow">Rental income outlook</p><h1 id="title-10" tabindex="-1">Rent per square foot against the benchmark</h1><p class="lede">At the opening projection the rent equals 70% of the AED 1 million benchmark. It passes the benchmark once revenue tops AED 4.5 million, and reaches 110% of it at AED 5 million.</p></header><div class="body"><div class="stats" style="--cols:3"><div class="stat"><strong><small class="cur">AED</small><span class="count" data-value="29.17" data-decimals="2" data-prefix="" data-suffix="">29.17</span></strong><span>Per sq. ft. a year at the AED 3M start</span></div><div class="stat"><strong><small class="cur">AED</small><span class="count" data-value="45.83" data-decimals="2" data-prefix="" data-suffix="">45.83</span></strong><span>Per sq. ft. a year at AED 5M revenue</span></div><div class="stat"><strong><small class="cur">AED</small><span class="count" data-value="4.5" data-decimals="1" data-prefix="" data-suffix="M">4.5M</span></strong><span>Revenue at which rent reaches the AED 1M benchmark</span></div></div><ul class="bars"><li><span>AED 3M revenue</span><div class="track"><i style="--w:58.34%;--d:0ms"></i></div><strong><span class="count" data-value="29.17" data-decimals="2" data-prefix="AED " data-suffix="">AED 29.17</span></strong></li><li><span>AED 4M revenue</span><div class="track"><i style="--w:75.00%;--d:90ms"></i></div><strong><span class="count" data-value="37.5" data-decimals="2" data-prefix="AED " data-suffix="">AED 37.50</span></strong></li><li class=lead><span>AED 5M revenue</span><div class="track"><i style="--w:91.66%;--d:180ms"></i></div><strong><span class="count" data-value="45.83" data-decimals="2" data-prefix="AED " data-suffix="">AED 45.83</span></strong></li><li class="soft"><span>Mall benchmark, AED 1M a year</span><div class="track"><i style="--w:83.33%;--d:270ms"></i></div><strong><span class="count" data-value="41.67" data-decimals="2" data-prefix="AED " data-suffix="">AED 41.67</span></strong></li></ul></div><footer class="slide-foot"><span>Per sq. ft. figures divide total annual rent by 24,000 sq. ft. The benchmark rate of AED 41.67 per sq. ft. is AED 1,000,000 over the same area. With no cap on the variable rent, AED 4.5M is a mathematical threshold, not a forecast.</span></footer></section>
+<section class="slide " id="slide-11" aria-labelledby="title-11" hidden><header class="slide-head"><p class="eyebrow">Rental income outlook</p><h1 id="title-11" tabindex="-1">Five-year rental outlook</h1><p class="lede">Over the five-year lease, the proposal points to about AED 4.9 million in rent for Aqaar if the venue reaches its growth target.</p></header><div class="body"><div class="split" style="--split:1.5fr 1fr;align-items:end"><div><div class="cols" style="--n:5" role="img" aria-label="Annual rent by lease year: 700,000, 900,000, then 1,100,000 dirhams in years three to five."><div class="col" style="--h:63.64%;--d:0ms"><b>AED 700k</b><div class="stack" style="--f:0.10;--v:0.60"><i class="fx"></i><i class="vr"></i></div></div><div class="col" style="--h:81.82%;--d:110ms"><b>AED 900k</b><div class="stack" style="--f:0.10;--v:0.80"><i class="fx"></i><i class="vr"></i></div></div><div class="col" style="--h:100.00%;--d:220ms"><b>AED 1,100k</b><div class="stack" style="--f:0.10;--v:1.00"><i class="fx"></i><i class="vr"></i></div></div><div class="col" style="--h:100.00%;--d:330ms"><b>AED 1,100k</b><div class="stack" style="--f:0.10;--v:1.00"><i class="fx"></i><i class="vr"></i></div></div><div class="col" style="--h:100.00%;--d:440ms"><b>AED 1,100k</b><div class="stack" style="--f:0.10;--v:1.00"><i class="fx"></i><i class="vr"></i></div></div></div><div class="col-labels" style="--n:5"><span><b>Year 1</b>AED 3M revenue</span><span><b>Year 2</b>AED 4M revenue</span><span><b>Year 3</b>AED 5M revenue</span><span><b>Year 4</b>AED 5M revenue</span><span><b>Year 5</b>AED 5M revenue</span></div><div class="key" style="margin-top:14px"><span><i style="--k:var(--navy)"></i>Fixed rent</span><span><i style="--k:var(--accent)"></i>Revenue share</span></div></div><div class="stats" style="--cols:1;gap:6px"><div class="stat"><strong><small class="cur">AED</small><span class="count" data-value="4.9" data-decimals="1" data-prefix="" data-suffix="M">4.9M</span></strong><span>Five-year rent if revenue grows to AED 5M by year 3</span></div><div class="stat"><strong><small class="cur">AED</small><span class="count" data-value="3.5" data-decimals="1" data-prefix="" data-suffix="M">3.5M</span></strong><span>Five-year rent if revenue stays at AED 3M</span></div><div class="stat"><strong><small class="cur">AED</small><span class="count" data-value="0.5" data-decimals="1" data-prefix="" data-suffix="M">0.5M</span></strong><span>Guaranteed fixed rent over five years</span></div></div></div></div><footer class="slide-foot"><span>Illustrative only, built from the proposal&#8217;s own figures: AED 3M in year 1, AED 4M in year 2 and AED 5M from year 3. No growth is assumed after year 3 and no figure is a forecast or guarantee.</span></footer></section>
+<section class="slide " id="slide-12" aria-labelledby="title-12" hidden><header class="slide-head"><p class="eyebrow">Commercial terms</p><h1 id="title-12" tabindex="-1">Reporting, payment and alignment</h1><p class="lede">Transparent monthly reporting keeps the revenue share simple to check.</p></header><div class="body"><ol class="steps" style="--cols:3"><li><span class="step-num">01</span><h2>Monthly revenue statements</h2><p>X Entertainment reports revenue each month, supported by point-of-sale records.</p></li><li><span class="step-num">02</span><h2>20% paid every month</h2><p>The revenue share is paid monthly on actual revenue. The fixed rent follows a schedule to be agreed.</p></li><li><span class="step-num">03</span><h2>Verification rights</h2><p>Aqaar receives reasonable rights to verify the reported revenue.</p></li></ol><div class="cols2"><div><h2>Defined in the lease</h2><ul class="ticks"><li><div><b>Revenue definition</b> <span>and the treatment of VAT, refunds and discounts.</span></div></li><li><div><b>Payment deadlines</b> <span>for both the fixed and the variable rent.</span></div></li></ul></div><div><h2>Long-term alignment</h2><ul class="ticks"><li><div><b>Fixed commitment</b> <span>gives Aqaar a guaranteed base income.</span></div></li><li><div><b>Performance-linked upside</b> <span>aligns both parties around steady customer growth.</span></div></li></ul></div></div></div><footer class="slide-foot"><span></span></footer></section>
+<section class="slide " id="slide-13" aria-labelledby="title-13" hidden><header class="slide-head"><p class="eyebrow">Technical plan</p><h1 id="title-13" tabindex="-1">Estimated power load</h1><p class="lede">A preliminary schedule puts the venue&#8217;s connected electrical load at about 76 kW, including a 10 kW spare.</p></header><div class="body"><div class="split" style="--split:1fr 2.1fr;align-items:start"><div class="stats" style="--cols:1;gap:4px"><div class="stat"><strong><span class="count" data-value="76.35" data-decimals="2" data-prefix="" data-suffix=" kW">76.35 kW</span></strong><span>Total estimated connected load</span></div><div class="stat"><strong><span class="count" data-value="66.35" data-decimals="2" data-prefix="" data-suffix=" kW">66.35 kW</span></strong><span>Equipment, lighting and AC, before the 10 kW spare</span></div></div><ul class="bars"><li class=lead><span>Bowling lanes and lane lighting</span><div class="track"><i style="--w:100.00%;--d:0ms"></i></div><strong>19.44 kW</strong></li><li><span>AC fan coil units, 10 × 5 tons</span><div class="track"><i style="--w:77.16%;--d:70ms"></i></div><strong>15.00 kW</strong></li><li><span>Lighting, POS, network and changing rooms</span><div class="track"><i style="--w:67.95%;--d:140ms"></i></div><strong>13.21 kW</strong></li><li><span>Gaming: simulators, PlayStation and PCs</span><div class="track"><i style="--w:57.61%;--d:210ms"></i></div><strong>11.20 kW</strong></li><li class=soft><span>Spare capacity</span><div class="track"><i style="--w:51.44%;--d:280ms"></i></div><strong>10.00 kW</strong></li><li><span>Paintball and laser tag systems</span><div class="track"><i style="--w:38.58%;--d:350ms"></i></div><strong>7.50 kW</strong></li></ul></div><details><summary>Full preliminary schedule · 16 items</summary><div class="detail-panel"><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Equipment or system</th><th scope="col" class="n">Qty</th><th scope="col" class="n">kW per unit</th><th scope="col" class="n">Total kW</th></tr></thead><tbody><tr><th scope="row">Standard bowling lanes</th><td class="n">8</td><td class="n">1.50</td><td class="n">12.00</td></tr><tr><th scope="row">VIP bowling lanes</th><td class="n">4</td><td class="n">1.50</td><td class="n">6.00</td></tr><tr><th scope="row">Billiard table lighting</th><td class="n">8</td><td class="n">0.12</td><td class="n">0.96</td></tr><tr><th scope="row">Steering simulators</th><td class="n">4</td><td class="n">1.25</td><td class="n">5.00</td></tr><tr><th scope="row">PlayStation stations</th><td class="n">4</td><td class="n">0.25</td><td class="n">1.00</td></tr><tr><th scope="row">Gaming PCs and monitors</th><td class="n">8</td><td class="n">0.65</td><td class="n">5.20</td></tr><tr><th scope="row">Reception POS and monitors</th><td class="n">3</td><td class="n">0.25</td><td class="n">0.75</td></tr><tr><th scope="row">Paintball compressor and support</th><td class="n">1</td><td class="n">3.00</td><td class="n">3.00</td></tr><tr><th scope="row">Laser tag charging and control</th><td class="n">1</td><td class="n">1.50</td><td class="n">1.50</td></tr><tr><th scope="row">Arena effects and lighting</th><td class="n">1</td><td class="n">3.00</td><td class="n">3.00</td></tr><tr><th scope="row">Bowling RGB LED lighting</th><td class="n">12</td><td class="n">0.12</td><td class="n">1.44</td></tr><tr><th scope="row">General LED lighting</th><td class="n">1</td><td class="n">8.00</td><td class="n">8.00</td></tr><tr><th scope="row">Changing room lighting and sockets</th><td class="n">1</td><td class="n">1.50</td><td class="n">1.50</td></tr><tr><th scope="row">Network, CCTV and miscellaneous</th><td class="n">1</td><td class="n">2.00</td><td class="n">2.00</td></tr><tr><th scope="row">AC fan coil units, 5 tons</th><td class="n">10</td><td class="n">1.50</td><td class="n">15.00</td></tr><tr><th scope="row">Spare</th><td class="n">1</td><td class="n">10.00</td><td class="n">10.00</td></tr></tbody><tfoot><tr><th scope="row">Total estimated connected load</th><td></td><td></td><td class="n">76.35</td></tr></tfoot></table></div></div></details></div><footer class="slide-foot"><span>Preliminary connected load, grouped from the 16-line schedule. All lines and the total have been checked. The final power-load schedule and investment budget will be developed for this site.</span></footer></section>
+<section class="slide " id="slide-14" aria-labelledby="title-14" hidden><header class="slide-head"><p class="eyebrow">Next steps</p><h1 id="title-14" tabindex="-1">Responsibilities and points to agree</h1><p class="lede">Clear duties on both sides, and four commercial points to settle in the definitive lease.</p></header><div class="body"><div class="cols2"><div><h2>Aqaar</h2><ul class="ticks"><li><div><b>Premises handover</b> <span>and landlord approvals.</span></div></li><li><div><b>Building services</b> <span>made available to the venue.</span></div></li><li><div><b>Technical review</b> <span>of X Entertainment&#8217;s submissions.</span></div></li><li><div><b>Building connections</b> <span>for AC, fire systems and electricity, and servicing of the AC and fire systems.</span></div></li></ul></div><div><h2>X Entertainment &amp; MVP</h2><ul class="ticks"><li><div><b>Fit-out and equipment</b> <span>scope designed and delivered.</span></div></li><li><div><b>Venue operation</b> <span>including staffing, marketing and maintenance.</span></div></li><li><div><b>Monthly reporting</b> <span>of revenue from point-of-sale records.</span></div></li><li><div><b>Rent payments</b> <span>as agreed in the lease.</span></div></li></ul></div></div><div class="offer" style="--cols:4"><div><h3>Commencement</h3><p>Fit-out period and rent start date.</p></div><div><h3>Deposit and utilities</h3><p>Deposit amount and utility arrangements.</p></div><div><h3>Operating hours</h3><p>Permission for 24-hour operation.</p></div><div><h3>Handover and exit</h3><p>Handover condition and end-of-term reinstatement.</p></div></div></div><footer class="slide-foot"><span></span></footer></section>
+<section class="slide " id="slide-15" aria-labelledby="title-15" hidden><header class="slide-head"><p class="eyebrow">Next steps</p><h1 id="title-15" tabindex="-1">Moving toward a lease agreement</h1><p class="lede">We welcome Aqaar&#8217;s feedback and look forward to agreeing a partnership that works for both sides.</p></header><div class="body"><ol class="steps" style="--cols:3"><li><span class="step-num">01</span><h2>Technical and regulatory review</h2><p>Confirm electrical capacity, HVAC, fire safety, accessibility, emergency exits and arena containment.</p></li><li><span class="step-num">02</span><h2>Site budget and power plan</h2><p>Develop the investment budget and final power-load schedule for this site.</p></li><li><span class="step-num">03</span><h2>Definitive lease</h2><p>Agree the commercial points and sign the lease, subject to due diligence and approvals.</p></li></ol><div class="people"><div><h2>Abdulrahman Afash</h2><p><b>CEO, X Entertainment</b><br>Ground Floor, RAK Mall, Ras Al Khaimah<br>info@xgroup.ae · xgroup.ae · 07 235 3988</p></div><div><h2>Mahmoud Sharabati</h2><p><b>CEO, MVP Electronics</b><br>Nuaimiya 1, Ajman</p></div></div></div><footer class="slide-foot"><span>This proposal is indicative and subject to technical due diligence, approvals and a definitive lease.</span></footer></section>
+</main>
+<footer class="controls"><span>X Bowling · Grand Mall</span><button id="present-exit" class="exit" type="button" hidden>Exit</button><div class="pager"><button id="previous" class="prev" type="button" aria-label="Previous slide"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><output id="slide-count" aria-live="polite">01</output><button id="next" type="button" aria-label="Next slide"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></footer>
+</div>
+<dialog id="contents" aria-labelledby="contents-title"><div class="dialog-head"><h2 id="contents-title">Slides</h2><form method="dialog"><button>Close</button></form></div><ol><li><a href="#1">X Bowling &amp; MVP Paintball</a></li><li><a href="#2">Proposal overview</a></li><li><a href="#3">A destination for Grand Mall</a></li><li><a href="#4">What the venue brings to Aqaar</a></li><li><a href="#5">The entertainment experiences</a></li><li><a href="#6">Proposed first-floor layout</a></li><li><a href="#7">Interior identity and experience</a></li><li><a href="#8">Proposed rental partnership</a></li><li><a href="#9">Illustrative annual rental income</a></li><li><a href="#10">Rent per square foot against the benchmark</a></li><li><a href="#11">Five-year rental outlook</a></li><li><a href="#12">Reporting, payment and alignment</a></li><li><a href="#13">Estimated power load</a></li><li><a href="#14">Responsibilities and points to agree</a></li><li><a href="#15">Moving toward a lease agreement</a></li></ol></dialog>
+<script>const DECK_NAME='Grand Mall proposal';
+
+const $=s=>document.querySelector(s);
+const slides=[...document.querySelectorAll('.slide')];
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const indexDialog=$('#contents');
+const navLinks=[...indexDialog.querySelectorAll('a')];
+const progress=$('#progress');
+let current=-1,raf=0;
+document.querySelectorAll('.stats,.offer,.steps,.gallery,.chapters,.ticks,.people,.terms').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+function countUp(slide){
+  cancelAnimationFrame(raf);
+  const items=[...slide.querySelectorAll('.count')].map(el=>({el,v:Number(el.dataset.value),p:el.dataset.prefix,s:el.dataset.suffix,
+    f:new Intl.NumberFormat('en-US',{minimumFractionDigits:Number(el.dataset.decimals),maximumFractionDigits:Number(el.dataset.decimals)})}));
+  if(!items.length)return;
+  const start=performance.now()+180;
+  const tick=now=>{const t=motion.matches?1:Math.min(Math.max((now-start)/900,0),1),e=1-(1-t)**3;
+    items.forEach(({el,v,p,s,f})=>{el.textContent=p+f.format(v*e)+s;});if(t<1)raf=requestAnimationFrame(tick);};
+  tick(performance.now());
+}
+function go(index,focus=false){
+  const next=Math.max(0,Math.min(slides.length-1,index));
+  if(next===current)return;
+  if(current>=0){const old=slides[current];old.hidden=true;old.classList.remove('enter');old.querySelectorAll('.count').forEach(el=>{el.textContent=el.dataset.final;});}
+  current=next;const slide=slides[current];
+  slide.hidden=false;void slide.offsetWidth;slide.classList.add('enter');
+  navLinks.forEach((a,i)=>i===current?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('#previous').disabled=current===0;$('#next').disabled=current===slides.length-1;
+  $('#slide-count').textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  progress.style.width=((current+1)/slides.length*100)+'%';
+  document.title=slide.querySelector('h1').innerText.replace(/\s+/g,' ')+' | '+DECK_NAME;
+  window.scrollTo(0,0);
+  if(focus)slide.querySelector('h1').focus({preventScroll:true});
+  countUp(slide);
+}
+const route=()=>{const n=Number(location.hash.slice(1));return Number.isInteger(n)&&n>0&&n<=slides.length?n-1:0;};
+const jump=i=>{if(i>=0&&i<slides.length)location.hash=String(i+1);};
+document.querySelectorAll('.count').forEach(el=>{el.dataset.final=el.textContent;});
+addEventListener('hashchange',()=>go(route(),true));
+$('#previous').onclick=()=>jump(current-1);
+$('#next').onclick=()=>jump(current+1);
+$('#open-contents').onclick=()=>indexDialog.showModal();
+navLinks.forEach(a=>a.addEventListener('click',()=>indexDialog.close()));
+let presentFs=false;
+const setPresenting=on=>{document.body.classList.toggle('presenting',on);$('#present-exit').hidden=!on;};
+$('#fullscreen').onclick=async()=>{setPresenting(true);
+  try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen({navigationUI:'hide'});presentFs=true;}}catch{}
+  try{await screen.orientation?.lock?.('landscape');}catch{}};
+$('#present-exit').onclick=()=>{setPresenting(false);if(presentFs&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});presentFs=false;};
+document.addEventListener('fullscreenchange',()=>{if(presentFs&&!document.fullscreenElement){presentFs=false;setPresenting(false);}});
+let sw=null;const deck=$('.deck');
+deck.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('.table-scroll,dialog')){sw=null;return;}sw={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()};},{passive:true});
+deck.addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y,ok=Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-sw.t<800;sw=null;if(ok)jump(current+(dx<0?1:-1));},{passive:true});
+document.addEventListener('keydown',e=>{
+  if(indexDialog.open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('button,input,textarea,a,summary'))return;
+  const act={ArrowLeft:()=>jump(current-1),ArrowRight:()=>jump(current+1),PageUp:()=>jump(current-1),PageDown:()=>jump(current+1),' ':()=>jump(current+1),Home:()=>jump(0),End:()=>jump(slides.length-1)}[e.key];
+  if(act){e.preventDefault();act();}
+});
+slides.forEach(s=>{s.hidden=true;});go(route());
+</script>
+
+<!-- Fonts: Instrument Serif and Manrope, SIL Open Font License 1.1, see assets_final/OFL.txt -->
+</body></html>
