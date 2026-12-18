@@ -773,6 +773,10 @@ html.ph .delivery-steps .body>div:last-child>:not(details),html.ph .delivery-ste
 html.ph .delivery-steps .body>div:last-child>details summary{font-size:11.5px!important}
 /* 20 counter inside the expansion card keeps the large figure size */
 html.ph .growth-track strong .count{font-size:inherit!important;color:inherit!important;line-height:inherit}
+html.ph .split figure.plan{overflow:visible!important}
+html.ph .split figure.plan>figcaption{position:static!important;background:none!important;backdrop-filter:none!important;padding:0!important;border-radius:0!important;margin-top:4px!important;color:#5a6270!important}
+html.ph .plan svg{overflow:visible}
+html.ph .ph-fc-cols{height:clamp(150px,26vh,240px)}
 
 </style><!--
 Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) InstrumentSerif-Italic.ttf: Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
@@ -1211,6 +1215,8 @@ rails.forEach(r=>{
    +'<div class="ph-fc-key"><span class="s">Operating surplus</span><span class="c">Operating costs</span><span class="r">Column total = revenue</span></div>';
   svg.after(box);
 })();
+/* 8: room for the larger plan labels */
+(()=>{const v=document.querySelector('#slide-8 .plan svg');if(v)v.setAttribute('viewBox','0 -16 680 405');})();
 /* 15: coverage bars under each multiple */
 (()=>{const sl=document.getElementById('slide-15');if(!sl)return;
   const st=[...sl.querySelectorAll('.stats .stat')];const v=st.map(s=>Number(s.querySelector('.count')?.dataset.value||0));const mx=Math.max(...v)||1;
