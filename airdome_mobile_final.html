@@ -796,6 +796,18 @@ html.ph :is(.model-tools,.phases){flex-wrap:wrap!important;overflow:visible!impo
 html.ph :is(.model-tools,.phases) button{font-size:11px!important;padding:6px 10px!important}
 html.ph .steps.ph-grid li>div{display:contents}
 html.ph .steps.ph-grid li p{grid-column:1/-1}
+/* 4 services: icon beside the title, caption not clipped by the rounded corner */
+html.ph .split figure.svc{overflow:visible!important;border-radius:0!important}
+html.ph .svc li{grid-template-columns:18px minmax(0,1fr)!important;column-gap:6px!important;row-gap:4px!important;align-items:center!important;padding:8px 8px!important}
+html.ph .svc li>div{display:contents}
+html.ph .svc .icon{width:18px!important;height:18px!important}
+html.ph .svc h3{margin:0!important;font-size:11px!important}
+html.ph .svc p{grid-column:1/-1;margin:0!important}
+/* 19 3D model: leave room for the wrapped buttons */
+html.ph .model-slide .model{height:max(200px,calc(var(--avail,640px) - 330px))!important}
+html.ph .model-tools{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
+html.ph .model-tools button{justify-content:center}
+html.ph .phases{justify-content:flex-start}
 
 </style><!--
 Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) InstrumentSerif-Italic.ttf: Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
@@ -1243,8 +1255,8 @@ function fit(){
   if(sl.querySelector('details[open]')||sl.querySelector('#model'))return;
   sl.style.minHeight='0px';
   let h=sl.getBoundingClientRect().height,k=1;
-  for(let t=0;t<4&&h>avail+1;t++){
-    k=Math.max(.78,k*avail/h);sl.style.zoom=k;
+  for(let t=0;t<5&&h>avail-1;t++){
+    k=Math.max(.78,k*(avail-3)/h);sl.style.zoom=k;
     h=sl.getBoundingClientRect().height;
     if(k===.78)break;
   }
