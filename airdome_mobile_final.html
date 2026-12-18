@@ -808,6 +808,22 @@ html.ph .model-slide .model{height:max(200px,calc(var(--avail,640px) - 330px))!i
 html.ph .model-tools{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
 html.ph .model-tools button{justify-content:center}
 html.ph .phases{justify-content:flex-start}
+/* details open as a sheet inside the screen */
+html.ph .ph-sheet{position:fixed;inset:0;z-index:200}
+html.ph .ph-sheet[hidden]{display:none}
+html.ph .ph-sheet-bg{position:absolute;inset:0;background:rgba(27,37,56,.28);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s}
+html.ph .ph-sheet-card{position:absolute;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));max-height:calc(100% - 76px);display:flex;flex-direction:column;background:#fffdf7;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(27,37,56,.22);transform:translateY(24px);opacity:0;transition:transform .3s cubic-bezier(.2,.75,.25,1),opacity .25s;overflow:hidden}
+html.ph .ph-sheet.on .ph-sheet-bg{opacity:1}
+html.ph .ph-sheet.on .ph-sheet-card{transform:none;opacity:1}
+html.ph .ph-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 10px 16px;border-bottom:1px solid var(--line)}
+html.ph .ph-sheet-head h2{margin:0;font-size:14px;line-height:1.25;font-weight:750;color:var(--tx)}
+html.ph .ph-sheet-head button{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--tx);font-size:20px;line-height:1;display:grid;place-items:center;padding:0}
+html.ph .ph-sheet-body{overflow:auto;overscroll-behavior:contain;padding:12px 14px 16px;color:var(--tx)}
+html.ph .ph-sheet-body>*{margin-top:0}
+html.ph .ph-sheet-body .detail-panel{padding:0!important;border:0!important}
+html.ph .ph-sheet-body table{width:100%;font-size:11.5px}
+html.ph .ph-sheet-body :is(p,li,td,th){color:var(--tx)}
+html.ph .ph-sheet-body .cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
 
 </style><!--
 Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) InstrumentSerif-Italic.ttf: Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
@@ -1278,6 +1294,26 @@ addEventListener('hashchange',()=>{
   paint();refit();
 });
 paint();requestAnimationFrame(()=>{paint();fit();});
+
+
+/* details open in a sheet over the slide, so the slide never grows past the screen */
+const sheet=document.createElement('div');sheet.className='ph-sheet';sheet.hidden=true;
+sheet.innerHTML='<div class="ph-sheet-bg"></div><div class="ph-sheet-card" role="dialog" aria-modal="true"><div class="ph-sheet-head"><h2></h2><button type="button" aria-label="Close">×</button></div><div class="ph-sheet-body"></div></div>';
+document.body.append(sheet);
+const shTitle=sheet.querySelector('h2'),shBody=sheet.querySelector('.ph-sheet-body'),shClose=sheet.querySelector('button');
+let shFrom=null,shNodes=[];
+const closeSheet=()=>{if(!shFrom)return;shNodes.forEach(n=>shFrom.append(n));sheet.classList.remove('on');
+  const d=shFrom;shFrom=null;shNodes=[];setTimeout(()=>{if(!shFrom)sheet.hidden=true;},260);d.querySelector('summary')?.focus();};
+document.querySelectorAll('.slide details').forEach(d=>{
+  d.open=false;
+  d.querySelector('summary')?.addEventListener('click',e=>{e.preventDefault();
+    shFrom=d;shNodes=[...d.childNodes].filter(n=>!(n.nodeType===1&&n.tagName==='SUMMARY'));
+    shTitle.textContent=d.querySelector('summary').textContent.trim();shBody.replaceChildren(...shNodes);shBody.scrollTop=0;
+    sheet.hidden=false;requestAnimationFrame(()=>sheet.classList.add('on'));shClose.focus();});
+});
+shClose.addEventListener('click',closeSheet);sheet.querySelector('.ph-sheet-bg').addEventListener('click',closeSheet);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&shFrom){e.stopPropagation();closeSheet();}},true);
+addEventListener('hashchange',closeSheet);
 
 const fs=document.getElementById('fullscreen');
 if(fs)fs.addEventListener('click',()=>{try{screen.orientation?.unlock?.()}catch{}},true);
