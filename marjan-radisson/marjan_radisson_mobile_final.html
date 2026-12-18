@@ -347,7 +347,7 @@ html.ph .terms dd{font-size:12px;line-height:1.3}
 
 /* cover */
 html.ph .cover{padding:0;justify-content:flex-end;position:relative;background:linear-gradient(160deg,#22304a,#141b2b);overflow:hidden;color:#fff8eb}
-html.ph .cover .hero-image{position:absolute;inset:0 0 auto 0;width:100%;height:58%;opacity:1;object-fit:cover;object-position:50% 50%;z-index:0}
+html.ph .cover .hero-image{position:absolute;inset:0 0 auto 0;width:100%;height:54%;opacity:1;object-fit:cover;object-position:50% 50%;z-index:0}
 html.ph .cover::after{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(20,27,43,0) 0%,rgba(20,27,43,0) 34%,rgba(20,27,43,.9) 54%,#18213a 62%)}
 html.ph .cover>*{position:relative;z-index:1}
 html.ph .cover .slide-head{margin:auto 0 0;padding:0 20px}
@@ -371,6 +371,7 @@ html.ph .split{grid-template-columns:1fr;gap:clamp(10px,1.7vh,14px)}
 html.ph .photo,html.ph .gallery figure,html.ph .pair{border-radius:var(--r)}
 html.ph .photo img{height:clamp(140px,25vh,250px);border-radius:var(--r)}
 html.ph .photo.tall img{height:clamp(190px,36vh,330px);object-position:50% 40%}
+html.ph .photo.tall.short img{height:clamp(130px,23vh,230px);object-position:50% 50%}
 html.ph .frame{padding:8px;border-radius:var(--r);border-color:var(--line);box-shadow:var(--sh)}
 html.ph .frame img{max-height:none;height:auto}
 html.ph .gallery{grid-template-columns:1fr 1fr;gap:8px}
