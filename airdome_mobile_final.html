@@ -522,18 +522,10 @@ html.ph .slide .stat>span{font-size:10.5px!important;line-height:1.3;color:var(-
 html.ph .projection .stat strong{font-size:clamp(26px,8vw,34px)!important}
 
 /* side by side: swipe rails */
-html.ph .ph-rail{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:var(--rw,76%);gap:10px!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
-  scrollbar-width:none;margin:0 -16px!important;padding:0 16px 2px!important;scroll-padding:0 16px}
-html.ph .ph-rail::-webkit-scrollbar{display:none}
-html.ph .ph-rail>*{scroll-snap-align:start}
-html.ph .ph-dots{display:flex;justify-content:center;gap:5px;margin-top:-4px}
-html.ph .ph-dots i{width:5px;height:5px;border-radius:5px;background:rgba(27,37,56,.18);transition:width .3s,background .3s}
-html.ph .ph-dots i.on{width:16px;background:var(--gold)}
 html.ph .slide .card{padding:clamp(11px,1.7vh,15px) 13px!important;display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-content:start}
 html.ph .slide .card .icon{grid-row:span 2;width:34px!important;height:34px!important;padding:8px;margin:0!important;border-radius:11px;background:rgba(162,70,53,.09);color:var(--gold)!important;box-sizing:border-box}
 html.ph .slide .card h2{font-size:14px!important;line-height:1.2!important;margin:1px 0 4px!important;font-weight:750}
 html.ph .slide .card p{font-size:12px!important;line-height:1.45!important;margin:0}
-html.ph .cards.two{--rw:calc(50% - 21px)}
 
 /* 1 cover: photo on a navy band, like the PC cover */
 html.ph .cover{padding:0!important;justify-content:flex-end;position:relative;background:linear-gradient(160deg,#22304a,#141b2b)!important;overflow:hidden!important;color:#fff8eb}
@@ -566,7 +558,6 @@ html.ph .svc h3{font-size:11.5px!important;line-height:1.2!important;margin:0 0 
 html.ph .svc p{font-size:10px!important;line-height:1.35!important}
 
 /* 5 leadership rail */
-html.ph .people{--rw:calc(50% - 21px)}
 html.ph .slide .people article{padding:0!important;overflow:hidden}
 html.ph .people img{width:100%!important;height:clamp(140px,28vh,230px)!important;object-fit:cover;object-position:50% 18%;border-radius:0!important;margin:0!important;display:block}
 html.ph .people article>:not(img){padding-left:11px;padding-right:11px}
@@ -733,8 +724,7 @@ html.ph .plan text.lab{font-size:19px!important}
 html.ph .plan .ln{stroke-width:2.4!important}
 html.ph .plan .dim{stroke-width:1.8!important}
 html.ph .plan figcaption{font-size:10px!important;font-weight:500!important;margin-top:6px!important}
-html.ph #slide-8 .ph-rail{grid-auto-flow:row!important;grid-template-columns:2fr 3fr!important;grid-auto-columns:auto!important;overflow:visible!important}
-html.ph #slide-8 .ph-rail+.ph-dots{display:none!important}
+html.ph #slide-8 .ph-grid{grid-auto-flow:row!important;grid-template-columns:2fr 3fr!important;grid-auto-columns:auto!important;overflow:visible!important}
 html.ph #slide-8 .card{padding:11px 10px!important}
 html.ph #slide-8 .card p{font-size:11.5px!important;line-height:1.4!important}
 /* 9 photos a little shorter so the slide fits */
@@ -777,6 +767,35 @@ html.ph .split figure.plan{overflow:visible!important}
 html.ph .split figure.plan>figcaption{position:static!important;background:none!important;backdrop-filter:none!important;padding:0!important;border-radius:0!important;margin-top:4px!important;color:#5a6270!important}
 html.ph .plan svg{overflow:visible}
 html.ph .ph-fc-cols{height:clamp(150px,26vh,240px)}
+
+/* ---- round 3: no sideways swipes, every item on the one screen ---- */
+html.ph .ph-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:8px!important;overflow:visible!important;margin:0!important;padding:0!important}
+html.ph .ph-grid.odd>:last-child{grid-column:1/-1}
+/* compact cards: icon beside the heading, text below across the card */
+html.ph .ph-grid .card{grid-template-columns:26px 1fr!important;column-gap:8px!important;row-gap:5px;padding:10px!important;align-items:center}
+html.ph .ph-grid .card .icon{grid-row:auto!important;width:26px!important;height:26px!important;padding:5px!important;border-radius:8px!important}
+html.ph .ph-grid .card h2{font-size:12.5px!important;line-height:1.2!important;margin:0!important}
+html.ph .ph-grid .card>:not(.icon):not(h2){grid-column:1/-1}
+html.ph .ph-grid .card p{font-size:11px!important;line-height:1.38!important}
+html.ph .ph-grid.odd>.card:last-child p{max-width:none}
+/* leadership: round photo beside name and role */
+html.ph .people.ph-grid article{display:grid!important;grid-template-columns:44px 1fr;column-gap:9px;align-items:center;padding:9px!important}
+html.ph .people.ph-grid img{grid-row:span 2;width:44px!important;height:44px!important;border-radius:50%!important;object-position:50% 18%}
+html.ph .people.ph-grid article>:not(img){padding:0!important}
+html.ph .people.ph-grid h2{font-size:12.5px!important;margin:0 0 2px!important;align-self:end}
+html.ph .people.ph-grid span{font-size:9.5px!important;margin:0!important;align-self:start;line-height:1.25}
+html.ph .people.ph-grid p{grid-column:1/-1;font-size:10.5px!important;line-height:1.35!important;margin:6px 0 0!important}
+/* decision steps */
+html.ph .steps.ph-grid li{grid-template-columns:28px 1fr!important;column-gap:8px!important;row-gap:5px!important;padding:10px!important;align-items:center}
+html.ph .steps.ph-grid .step-num{width:28px!important;height:28px!important}
+html.ph .steps.ph-grid h2{font-size:12.5px!important;margin:0!important}
+html.ph .steps.ph-grid li>:not(.step-num):not(h2){grid-column:1/-1}
+html.ph .steps.ph-grid p{font-size:11px!important;line-height:1.38!important}
+/* 3D model buttons wrap onto lines, no sideways scroll */
+html.ph :is(.model-tools,.phases){flex-wrap:wrap!important;overflow:visible!important;margin:8px 0 0!important;padding:0!important}
+html.ph :is(.model-tools,.phases) button{font-size:11px!important;padding:6px 10px!important}
+html.ph .steps.ph-grid li>div{display:contents}
+html.ph .steps.ph-grid li p{grid-column:1/-1}
 
 </style><!--
 Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) InstrumentSerif-Italic.ttf: Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
@@ -1186,20 +1205,10 @@ seg.innerHTML=slides.map(()=>'<i></i>').join('');top.prepend(seg);
 const segs=[...seg.children];
 const paint=()=>{const n=slides.indexOf(active());segs.forEach((s,i)=>s.classList.toggle('on',i<=n));};
 
-/* side by side: swipe rails with dots */
-const rails=[...document.querySelectorAll('.slide .cards,.slide .people,.slide.dark .steps')];
-rails.forEach(r=>{
-  const items=[...r.children];if(items.length<2)return;
-  r.classList.add('ph-rail');if(items.length===2&&r.classList.contains('cards'))r.classList.add('two');
-  const dots=document.createElement('div');dots.className='ph-dots';dots.setAttribute('aria-hidden','true');
-  dots.innerHTML=items.map(()=>'<i></i>').join('');r.after(dots);
-  const ds=[...dots.children];
-  const upd=()=>{const w=items[0].getBoundingClientRect().width+10;let k=Math.round(r.scrollLeft/(w||1));
-    if(r.scrollLeft+r.clientWidth>=r.scrollWidth-4)k=items.length-1;
-    ds.forEach((d,i)=>d.classList.toggle('on',i===k));
-    const vis=Math.max(1,Math.round(r.clientWidth/w));dots.hidden=vis>=items.length;};
-  r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,60);
-  addEventListener('hashchange',()=>{r.scrollLeft=0;setTimeout(upd,60);});
+/* side by side: every item on the one screen, in a compact grid */
+[...document.querySelectorAll('.slide .cards,.slide .people,.slide.dark .steps')].forEach(r=>{
+  const n=r.children.length;if(n<2)return;
+  r.classList.add('ph-grid');r.dataset.n=n;if(n%2)r.classList.add('odd');
 });
 
 /* 14: phone forecast chart, stacked columns built from the slide's own table */
@@ -1258,6 +1267,28 @@ paint();requestAnimationFrame(()=>{paint();fit();});
 
 const fs=document.getElementById('fullscreen');
 if(fs)fs.addEventListener('click',()=>{try{screen.orientation?.unlock?.()}catch{}},true);
+})();
+</script>
+<script>
+(()=>{const q=new URLSearchParams(location.search);if(!q.has('audit'))return;
+const which=q.get('audit');const sizes=[[360,640],[390,700],[430,800]];
+const file=location.pathname.split('/').pop();
+document.body.innerHTML='';document.body.style.cssText='margin:0;background:#ddd;font:12px monospace';
+const wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:16px;padding:12px;align-items:flex-start';document.body.append(wrap);
+const out=document.createElement('pre');out.id='audit-out';out.style.cssText='padding:12px;white-space:pre-wrap;margin:0';document.body.append(out);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const lines=[];
+function measure(f,w,n){const d=f.contentDocument,deck=d.querySelector('.deck'),sl=d.querySelector('.slide:not([hidden])');
+  const W=d.documentElement.clientWidth;const over=Math.round(deck.scrollHeight-deck.clientHeight);
+  const wide=[];sl.querySelectorAll('*').forEach(el=>{if(el.closest('.table-scroll')&&!el.classList.contains('table-scroll'))return;{const rr=el.closest('.ph-rail,.phases,.model-tools');if(rr&&rr!==el)return;}if(el.closest('svg')&&el.tagName!=='svg')return;const r=el.getBoundingClientRect();if(r.width&&(r.right>W+1||r.left<-1))wide.push((el.className&&el.className.baseVal===undefined?el.tagName.toLowerCase()+'.'+String(el.className).split(' ')[0]:el.tagName.toLowerCase())+'('+Math.round(r.right-W)+')');});
+  const fitk=sl.dataset.fit||'-';
+  if(over>0||wide.length||fitk!=='1.00')lines.push(w+' s'+n+' fit '+fitk+(over>0?' DOWN +'+over:'')+(wide.length?' WIDE '+[...new Set(wide)].slice(0,4).join(' '):''));}
+(async()=>{const frames=sizes.map(([w,h])=>{const f=document.createElement('iframe');f.width=w;f.height=h;f.style.cssText='border:0;background:#fff;flex:none';f.src=file+'?frame='+Date.now()+'#'+(which==='all'?1:which);wrap.append(f);return f;});
+  await Promise.all(frames.map(f=>new Promise(r=>f.onload=r)));await sleep(1500);
+  if(which!=='all'){frames.forEach((f,i)=>measure(f,sizes[i][0],which));out.textContent=lines.join('\n')||'all fit';return;}
+  const N=frames[0].contentDocument.querySelectorAll('.slide').length;
+  for(let n=1;n<=N;n++){frames.forEach(f=>{f.contentWindow.location.hash=String(n);});await sleep(1400);frames.forEach((f,i)=>measure(f,sizes[i][0],n));out.textContent='running '+n+'/'+N+'\n'+lines.join('\n');}
+  out.textContent='DONE '+N+'\n'+(lines.join('\n')||'all fit');})();
 })();
 </script>
 </body></html>
