@@ -421,132 +421,175 @@ body.presenting .slide{min-height:calc(100svh - 58px)}
 @media(max-width:400px){.svc li{padding:11px 0}}
 
 
-/* slide 17 split into three */
-.delivery-steps .body{gap:clamp(18px,3vh,32px)}
-.steps-copy{display:grid;gap:12px;max-width:980px}
-.steps-copy h2{font-size:20px}.steps-copy p{font-size:15px;line-height:1.45;color:var(--muted)}
-.film-wrap{display:flex;justify-content:center}
-.film-slide .construction-film{width:100%;max-width:1100px;max-height:min(60vh,620px)!important;height:auto;border-radius:6px;box-shadow:0 18px 40px rgba(20,34,52,.16)}
-.model-slide .assembly{max-width:1180px;margin:0 auto;width:100%}
-.model-slide .model{height:clamp(320px,56vh,640px)!important}
-
-/* ===== phone edition ===== */
+/* ===== phone edition: every slide fits one screen ===== */
 html,body{height:100%;overscroll-behavior:none}
 body{background:#141b2b;-webkit-text-size-adjust:100%}
 .shell{position:fixed;inset:0;display:flex;flex-direction:column;width:100%;max-width:none;background:#f8f6f2;overflow:hidden}
 @media(min-width:620px){
   body{background:radial-gradient(900px 600px at 50% 0%,#2a3a58,#141b2b)}
-  .shell{inset:18px auto;left:50%;width:430px;margin-left:-215px;border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
+  .shell{top:18px;bottom:18px;left:50%;width:430px;margin-left:-215px;border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
 }
-.top{flex:none;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top))}
-.brand{font-size:10px!important;gap:8px}
-.brand b{width:26px!important;height:26px!important;font-size:13px}
-.toolbar{gap:6px}
-.toolbar button{padding:6px 9px!important;font-size:12px!important}
-.progress{flex:none}
-.deck{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;position:relative;background:radial-gradient(500px 320px at 0% 0%,rgba(45,95,139,.08),transparent 70%),radial-gradient(420px 300px at 100% 60%,rgba(195,146,66,.11),transparent 70%),#f8f6f2!important}
-.controls{flex:none;min-height:0!important;padding:8px 14px!important;padding-bottom:max(8px,env(safe-area-inset-bottom))!important;position:relative!important}
-.controls>span{display:none}
-.pager{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pager button{width:52px;height:42px;display:grid;place-items:center}
-#slide-count{flex:1;font-size:13px;letter-spacing:.08em}
-.controls .exit{margin:0 8px 0 0}
 body.presenting .shell{inset:0;width:100%;left:0;margin:0;border-radius:0}
 
-/* slides */
-.slide{min-height:100%!important;padding:26px 20px 20px!important;justify-content:flex-start}
-.slide .body{align-content:start;gap:16px}
-.slide h1,.slide:not(.cover) .slide-head h1{font-size:clamp(31px,8.6vw,38px)!important;line-height:1.02!important;max-width:none}
-.slide:not(.cover) .slide-head{margin-bottom:20px!important}
-.slide .lede{font-size:14.5px!important;line-height:1.5;margin-top:10px}
-.slide-foot{font-size:11px!important;margin-top:20px!important;padding-top:10px}
+/* slim top bar and pager */
+.top{flex:none;min-height:0!important;padding:8px 14px!important;padding-top:max(8px,env(safe-area-inset-top))!important}
+.brand{font-size:9.5px!important;letter-spacing:.16em;gap:8px}
+.brand b{width:24px!important;height:24px!important;font-size:12px}
+.toolbar{gap:6px}
+.toolbar button{padding:5px 9px!important;font-size:12px!important;min-height:0!important}
+.toolbar .icon{width:14px;height:14px}
+.progress{flex:none;height:2px!important}
+.deck{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;position:relative;scrollbar-width:none;
+  background:radial-gradient(500px 320px at 0% 0%,rgba(45,95,139,.08),transparent 70%),radial-gradient(420px 300px at 100% 60%,rgba(195,146,66,.11),transparent 70%),#f8f6f2!important}
+.deck::-webkit-scrollbar{display:none}
+.controls{flex:none;min-height:0!important;padding:6px 14px!important;padding-bottom:max(6px,env(safe-area-inset-bottom))!important;position:relative!important}
+.controls>span{display:none}
+.pager{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pager button{width:48px;height:38px;display:grid;place-items:center}
+#slide-count{flex:1;text-align:center;font-size:12px;letter-spacing:.1em}
+.controls .exit{margin:0 8px 0 0}
+
+/* slide frame */
+.slide{min-height:100%;width:100%;padding:clamp(16px,2.6vh,24px) 18px clamp(10px,1.6vh,16px)!important;justify-content:flex-start;overflow:visible!important;box-sizing:border-box}
+.slide-head,.slide:not(.cover) .slide-head{margin:0 0 clamp(12px,2vh,18px)!important;padding:0!important;border:0!important;max-width:none!important}
+.eyebrow{font-size:10.5px!important;letter-spacing:.14em;margin-bottom:6px!important}
+.slide h1,.slide:not(.cover) .slide-head h1{font-size:clamp(25px,min(7.4vw,4.3vh),34px)!important;line-height:1.04!important;max-width:none!important;letter-spacing:-.01em}
+.slide .lede{font-size:clamp(13px,1.95vh,14.5px)!important;line-height:1.45!important;margin-top:7px!important;max-width:none!important}
+.slide>.body{flex:0 1 auto!important;margin:0!important;display:grid;align-content:start!important;gap:clamp(10px,1.8vh,16px)!important;min-width:0}
+.slide-foot{flex:none;margin-top:auto!important;padding-top:10px!important;font-size:10.5px!important;line-height:1.35}
+.slide-foot:has(span:empty){display:none}
 .slide.enter{animation:phIn .5s cubic-bezier(.2,.75,.25,1) both}
-@keyframes phIn{from{opacity:0;transform:translateX(calc(var(--dir,1) * 46px))}to{opacity:1;transform:none}}
+@keyframes phIn{from{opacity:0;transform:translateX(calc(var(--dir,1) * 40px))}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.slide.enter{animation:none}}
+.slide *{min-width:0}
+.slide img{max-width:100%}
+.split,.visual-pair,.execute,.experiences{display:grid!important;grid-template-columns:1fr!important;gap:clamp(10px,1.8vh,16px)!important}
+figure{margin:0}
+figcaption,.caption{font-size:11.5px!important;margin-top:6px!important;line-height:1.35}
 
-/* cover */
-.cover{padding:0 20px 20px!important;min-height:100%!important;justify-content:flex-start!important}
-.cover .hero-image{position:relative!important;inset:auto!important;width:calc(100% + 40px)!important;height:44vh!important;max-height:380px;margin:0 -20px!important;order:-1;object-position:50% 42%!important;border-radius:0}
-.cover .slide-head{margin:24px 0 0!important}
-.cover .slide-head h1{font-size:clamp(46px,12.5vw,56px)!important;line-height:.92!important}
-.cover .lede{font-size:15px!important}
-.cover .body{margin:16px 0 0!important}
+/* 1 cover: picture on top, title under it */
+.cover{padding:0 18px clamp(12px,2vh,18px)!important;justify-content:flex-start!important}
+.cover .hero-image{position:relative!important;inset:auto!important;display:block;width:calc(100% + 36px)!important;max-width:none!important;height:clamp(200px,44vh,400px)!important;margin:0 -18px!important;order:-1;object-fit:cover;object-position:50% 45%!important;border-radius:0}
+.cover .slide-head{margin:clamp(16px,3vh,26px) 0 0!important}
+.cover .slide-head h1{font-size:clamp(38px,min(12vw,6.6vh),54px)!important;line-height:.95!important}
+.cover .lede{font-size:clamp(13.5px,2vh,15px)!important}
+.cover>.body{margin:clamp(10px,2vh,18px) 0 0!important}
 
-/* stats: one per row, number then label */
-.stats,.financial .stats{grid-template-columns:1fr!important;gap:0!important}
-.slide .stat{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 0 9px!important}
-.slide .stat strong,.financial .stat strong,.projection .stat strong{font-size:34px!important;line-height:1.05}
-.stat>span{text-align:right;font-size:12.5px!important;max-width:52%;line-height:1.3}
+/* 2 chapters */
+.chapters{max-width:none!important}
+.chapters a{grid-template-columns:30px 1fr 16px!important;gap:10px!important;padding:clamp(11px,2vh,16px) 0!important;font-size:15.5px!important}
 
-/* cards: icon beside the heading, one column */
-.cards,.cards[style]{grid-template-columns:1fr!important;gap:0!important}
-.slide .card{display:grid;grid-template-columns:26px 1fr;column-gap:12px;padding:13px 0 11px!important}
-.card>.icon{grid-row:1/span 2;margin:1px 0 0!important;width:22px!important;height:22px!important}
+/* numbers: one row each, number left, label right */
+.stats,.financial .stats{display:grid!important;grid-template-columns:1fr!important;gap:0!important}
+.slide .stat{display:flex!important;align-items:baseline;justify-content:space-between;gap:14px;padding:clamp(7px,1.3vh,11px) 0!important;margin:0!important}
+.slide .stat strong,.financial .stat strong,.projection .stat strong{font-size:clamp(26px,4.2vh,34px)!important;line-height:1.05;white-space:nowrap}
+.stat>span{text-align:right;font-size:12px!important;max-width:54%;line-height:1.3}
+
+/* cards: small icon beside the heading */
+.cards,.cards[style]{display:grid!important;grid-template-columns:1fr!important;gap:0!important}
+.slide .card{display:grid!important;grid-template-columns:22px 1fr;column-gap:12px;padding:clamp(8px,1.4vh,12px) 0!important;background:none!important;border:0!important;border-top:1px solid var(--rule)!important;border-radius:0!important;box-shadow:none!important}
+.slide .card:first-child{border-top:0!important}
+.card>.icon{grid-row:1/span 2;margin:2px 0 0!important;width:19px!important;height:19px!important}
 .card>:not(.icon){grid-column:2}
-.card h2{font-size:15.5px!important;margin-bottom:4px}
-.card p{font-size:13.5px!important}
+.card h2{font-size:14.5px!important;margin:0 0 2px!important;line-height:1.25}
+.card p{font-size:12.5px!important;line-height:1.4;margin:0!important}
 
-.split,.visual-pair,.execute,.experiences{grid-template-columns:1fr!important;gap:16px!important}
-.people{grid-template-columns:1fr 1fr!important;gap:16px 12px!important}
-.people img{height:150px!important}
-.people h2{font-size:15px!important}
-.people p{font-size:12.5px!important}
-.chapters a{grid-template-columns:34px 1fr 18px!important;gap:10px!important;padding:13px 0!important;font-size:16px!important}
-.experiences img{height:190px!important}
-figure figcaption{font-size:12px}
-.svc ul{grid-template-columns:1fr!important}
-.svc li{padding:11px 0!important}
-.plan{padding:8px!important}
-.plan text{font-size:16px!important}
-.pair{gap:6px}
+/* 4 services: two compact columns */
+.svc{margin:0!important;padding:0!important}
+.svc-title{font-size:10.5px!important;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px!important}
+.svc ul{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px 12px!important;margin:0!important;padding:0!important}
+.svc li{display:flex!important;gap:7px;align-items:flex-start;padding:0!important;border:0!important}
+.svc li .icon{width:16px!important;height:16px!important;flex:none;margin-top:1px}
+.svc h3{font-size:12.5px!important;margin:0!important;line-height:1.25}
+.svc p{font-size:11px!important;line-height:1.35;margin:1px 0 0!important;color:var(--muted)}
+
+/* 5 team: photo beside the text */
+.people{display:grid!important;grid-template-columns:1fr!important;gap:clamp(6px,1.1vh,10px)!important}
+.people article{display:grid!important;grid-template-columns:clamp(52px,8.4vh,66px) 1fr;column-gap:12px;align-items:center;padding:0!important}
+.people img{grid-row:1/span 3;width:100%!important;height:auto!important;aspect-ratio:1;object-fit:cover;object-position:50% 20%;border-radius:8px;margin:0!important}
+.people h2{font-size:14.5px!important;margin:0!important}
+.people article>span{font-size:11.5px!important;margin:0!important}
+.people p{font-size:11.5px!important;line-height:1.35;margin:1px 0 0!important}
+
+/* pictures */
+.split figure img{width:100%!important;height:clamp(120px,22vh,200px)!important;object-fit:cover;border-radius:6px}
+.experiences{grid-template-columns:1fr 1fr!important;gap:10px!important}
+.experiences img{width:100%!important;height:clamp(110px,20vh,180px)!important;object-fit:cover;border-radius:6px}
+.pair{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}
+.pair img{height:clamp(90px,15vh,140px)!important;width:100%;object-fit:cover;border-radius:5px}
+#slide-9 .split>div:nth-child(2) img{height:clamp(110px,19vh,170px)!important;width:100%;object-fit:cover;object-position:top;border-radius:5px}
+.plan{padding:6px!important;margin:0!important}
+.plan svg{max-height:34vh;width:100%}
+.plan text{font-size:17px!important}
 
 /* charts */
-.data-card{padding:16px!important}
-.data-card h2{font-size:16px!important}
-.donut-layout{grid-template-columns:118px 1fr!important;gap:14px!important}
-.donut{max-width:118px}
-.donut strong{font-size:26px!important}
-.keys li{font-size:12.5px!important;padding:7px 0!important}
-.bars li{grid-template-columns:1fr auto!important;row-gap:5px!important;column-gap:10px!important;font-size:13px!important}
+.data-card{padding:clamp(10px,1.8vh,14px) 14px!important}
+.data-card h2{font-size:14px!important;margin-bottom:8px!important}
+.visual-pair{gap:10px!important}
+.donut-layout{display:grid!important;grid-template-columns:clamp(78px,12vh,104px) 1fr!important;gap:12px!important;align-items:center}
+.donut{max-width:clamp(78px,12vh,104px)!important}
+.donut strong{font-size:clamp(17px,2.8vh,22px)!important}
+.keys li{font-size:11.5px!important;padding:4px 0!important;gap:6px!important}
+.bars li{grid-template-columns:1fr auto!important;row-gap:4px!important;column-gap:10px!important;font-size:12.5px!important;padding:5px 0!important}
 .bars li .track{grid-column:1/-1;grid-row:2}
-.bar-keys{font-size:12px!important;gap:6px 14px!important}
-.whole-bar{height:18px!important}
-.exit-row h3{font-size:14px!important}
+.bar-keys{font-size:11.5px!important;gap:4px 12px!important}
+.whole-bar{height:16px!important}
+.exit-row{padding:8px 0!important}
+.exit-row h3{font-size:13px!important}
+.exit-row strong{font-size:clamp(24px,3.8vh,30px)!important}
+.forecast{max-height:30vh!important;width:100%}
 .forecast text{font-size:24px!important}
 .forecast polyline{stroke-width:5!important}
 .forecast circle{r:8px}
-.legend{font-size:13px;gap:14px!important;flex-wrap:wrap}
+.legend{font-size:12px!important;gap:12px!important;flex-wrap:wrap;justify-content:center}
 
-/* tables */
-table{font-size:13px}
-td,th{padding:9px 10px!important}
-.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-details summary{font-size:14.5px!important;padding:12px 14px!important}
+/* tables and details */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table{font-size:12px!important;min-width:0}
+td,th{padding:6px 8px!important}
+details{margin:0!important}
+details summary{font-size:13.5px!important;padding:10px 12px!important}
+.detail-panel{padding:10px 12px!important}
 
-/* delivery and 3D */
-.milestones{grid-template-columns:1fr 1fr!important;gap:16px 12px!important}
+/* 17: timeline, build and 3D model as tabs */
+.ph-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:3px;background:#ebe6dc;border-radius:10px}
+.ph-tabs button{border:0;background:none;padding:8px 6px;border-radius:8px;font-family:inherit;font-size:13px;font-weight:600;line-height:1;color:var(--muted,#5b6470);cursor:pointer}
+.ph-tabs button[aria-selected="true"]{background:#fff;color:var(--ink,#16202e);box-shadow:0 1px 3px rgba(20,30,45,.14)}
+.ph-pane{display:grid;gap:clamp(10px,1.8vh,14px);animation:paneIn .35s ease-out both}
+.ph-pane[hidden]{display:none}
+@keyframes paneIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.milestones{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px 12px!important;margin:0!important}
 .milestones::before{display:none}
-.model{height:300px!important}
-.construction-film{max-height:none!important;width:100%;aspect-ratio:16/9;height:auto}
-.model-tools button,.phases button{font-size:12.5px!important;padding:7px 9px!important}
-.assembly{padding:8px!important}
+.milestones li{padding:8px 0 0!important}
+.milestones strong{font-size:13.5px!important}
+.milestones li>span:last-child{font-size:11.5px!important}
+.steps-copy{display:grid;gap:8px}
+.steps-copy h2{font-size:15px!important;margin:0}
+.steps-copy p{font-size:12.5px!important;line-height:1.45;color:var(--muted);margin:0}
+.ph-film .construction-film{width:100%;max-height:none!important;aspect-ratio:16/9;height:auto;border-radius:8px;box-shadow:0 14px 30px rgba(20,34,52,.16)}
+.ph-model .assembly{padding:7px!important;margin:0}
+.ph-model .model{height:max(220px,calc(var(--avail,600px) - 330px))!important}
+.model-tools{gap:6px!important;margin-top:7px!important}
+.model-tools button,.phases button{font-size:12px!important;padding:6px 8px!important}
+.phases{gap:5px!important;margin-top:6px!important;flex-wrap:wrap}
+.assembly .caption{margin-top:6px!important}
 
-/* growth and next steps */
-.growth-track{grid-template-columns:1fr!important;gap:0}
-.growth-track .connector{width:2px!important;height:22px!important;margin:0 auto}
-.growth-track strong{font-size:34px!important}
-.steps li{padding:11px 0!important}
-.steps h2{font-size:15.5px!important}
-.steps p{font-size:13.5px!important}
+/* 18 growth */
+.growth-track{display:grid!important;grid-template-columns:1fr!important;gap:0!important}
+.growth-track .launch,.growth-track .expansion{padding:clamp(10px,1.8vh,14px) 14px!important}
+.growth-track .connector{width:2px!important;height:12px!important;margin:0 auto!important}
+.growth-track strong{font-size:clamp(24px,3.8vh,30px)!important}
+.growth-track span{font-size:12px!important}
 
+/* 19 next steps */
+.steps{margin:0!important}
+.steps li{padding:clamp(7px,1.2vh,10px) 0!important;gap:10px!important}
+.steps h2{font-size:14.5px!important;margin:0!important}
+.steps p{font-size:12.5px!important;margin:2px 0 0!important}
+
+/* slides list */
 dialog{width:min(92vw,400px);max-height:80vh}
 dialog a{font-size:15px}
-.slide>.body{flex:0 1 auto!important}
-.slide-foot{margin-top:auto!important}
-.people>*:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
-.model-slide .model{height:min(56vh,440px)!important}
-.film-slide .construction-film{max-height:none!important;aspect-ratio:16/9;width:100%}
-.film-slide .film-wrap{margin-top:8px}
 
 </style><!--
 Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) InstrumentSerif-Italic.ttf: Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
@@ -771,12 +814,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section class="slide  financial projection" id="slide-14" aria-labelledby="title-14" hidden><header class="slide-head"><p class="eyebrow">Financial performance</p><h1 id="title-14" tabindex="-1">Five-year operating forecast</h1><p class="lede">Operating surplus is shown after investor rent.</p></header><div class="body"><div class="stats"><div class="stat"><strong><span class="count" data-value="25" data-prefix="" data-suffix="%" data-decimals="0">25%</span></strong><span>Projected revenue growth · 2027–31</span></div><div class="stat"><strong><span class="count" data-value="30" data-prefix="" data-suffix="%" data-decimals="0">30%</span></strong><span>Projected surplus growth · 2027–31</span></div></div><svg class="forecast" viewbox="0 0 800 245" role="img" aria-label="Operating forecast from 2027 to 2031. Revenue, surplus and costs rise. Exact values follow in the table."><path class="grid" d="M90 202.0H738"></path><text x="78" y="206.0" text-anchor="end">$0M</text><path class="grid" d="M90 159.5H738"></path><text x="78" y="163.5" text-anchor="end">$0.3M</text><path class="grid" d="M90 117.0H738"></path><text x="78" y="121.0" text-anchor="end">$0.6M</text><path class="grid" d="M90 74.5H738"></path><text x="78" y="78.5" text-anchor="end">$0.9M</text><path class="grid" d="M90 32.0H738"></path><text x="78" y="36.0" text-anchor="end">$1.2M</text><polyline class="revenue" pathlength="1" points="90,70.1 252,59.6 414,52.4 576,44.9 738,37.1"></polyline><circle class="revenue" cx="90" cy="70.1" r="4"></circle><circle class="revenue" cx="252" cy="59.6" r="4"></circle><circle class="revenue" cx="414" cy="52.4" r="4"></circle><circle class="revenue" cx="576" cy="44.9" r="4"></circle><circle class="revenue" cx="738" cy="37.1" r="4"></circle><polyline class="surplus" pathlength="1" points="90,119.3 252,111.5 414,106.1 576,100.6 738,94.8"></polyline><circle class="surplus" cx="90" cy="119.3" r="4"></circle><circle class="surplus" cx="252" cy="111.5" r="4"></circle><circle class="surplus" cx="414" cy="106.1" r="4"></circle><circle class="surplus" cx="576" cy="100.6" r="4"></circle><circle class="surplus" cx="738" cy="94.8" r="4"></circle><polyline class="cost" pathlength="1" points="90,152.8 252,150.2 414,148.3 576,146.3 738,144.3"></polyline><circle class="cost" cx="90" cy="152.8" r="4"></circle><circle class="cost" cx="252" cy="150.2" r="4"></circle><circle class="cost" cx="414" cy="148.3" r="4"></circle><circle class="cost" cx="576" cy="146.3" r="4"></circle><circle class="cost" cx="738" cy="144.3" r="4"></circle><text x="90" y="229" text-anchor="middle">2027</text><text x="252" y="229" text-anchor="middle">2028</text><text x="414" y="229" text-anchor="middle">2029</text><text x="576" y="229" text-anchor="middle">2030</text><text x="738" y="229" text-anchor="middle">2031</text></svg><div class="legend"><span class="revenue">Revenue</span><span class="surplus">Operating surplus</span><span class="cost">Costs</span></div><details><summary>Annual figures and growth assumptions</summary><div class="detail-panel"><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Projection</th><th scope="col">2027</th><th scope="col">2028</th><th scope="col">2029</th><th scope="col">2030</th><th scope="col">2031</th></tr></thead><tbody><tr><th scope="row">Revenue growth</th><td>Opening year</td><td>8%</td><td>5%</td><td>5%</td><td>5%</td></tr><tr><th scope="row">Revenue</th><td>$931,000</td><td>$1,005,000</td><td>$1,056,000</td><td>$1,109,000</td><td>$1,164,000</td></tr><tr><th scope="row">Operating costs</th><td>$347,000</td><td>$366,000</td><td>$379,000</td><td>$393,000</td><td>$407,000</td></tr><tr><th scope="row">Operating surplus</th><td>$584,000</td><td>$639,000</td><td>$677,000</td><td>$716,000</td><td>$757,000</td></tr></tbody></table></div></div></details></div><footer class="slide-foot"><span>Management forecast. The 2028 growth assumption includes potential visitor demand following the planned Wynn Marjan Island opening.</span></footer></section>
 <section class="slide  financial" id="slide-15" aria-labelledby="title-15" hidden><header class="slide-head"><p class="eyebrow">Financial performance</p><h1 id="title-15" tabindex="-1">Downside and investor rent coverage</h1><p class="lede">Both rents and other costs are fixed in this test. Café direct costs vary with café sales.</p></header><div class="body"><div class="stats"><div class="stat"><strong><span class="count" data-value="8.3" data-prefix="" data-suffix="×" data-decimals="1">8.3×</span></strong><span>Base forecast coverage</span></div><div class="stat"><strong><span class="count" data-value="5.5" data-prefix="" data-suffix="×" data-decimals="1">5.5×</span></strong><span>At 25% below forecast</span></div><div class="stat"><strong><span class="count" data-value="2.7" data-prefix="" data-suffix="×" data-decimals="1">2.7×</span></strong><span>At 50% below forecast</span></div></div><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Annual revenue</th><th scope="col">Surplus after rents</th><th scope="col">Rent coverage</th></tr></thead><tbody><tr><th scope="row">Base forecast</th><td>$931,000</td><td>$584,000</td><td>8.3×</td></tr><tr><th scope="row">25% below forecast</th><td>$698,000</td><td>$361,000</td><td>5.5×</td></tr><tr><th scope="row">50% below forecast</th><td>$466,000</td><td>$139,000</td><td>2.7×</td></tr><tr><th scope="row">Operating break-even</th><td>~$321,000</td><td>$0</td><td>1.0×</td></tr></tbody></table></div><p class="caption">Rent coverage = (surplus after rents + $80,000 investor rent) ÷ $80,000. The break-even estimate uses fixed costs of $307,000 and the modelled café direct cost ratio.</p></div><footer class="slide-foot"><span>Sensitivity scenarios use management assumptions.</span></footer></section>
 <section class="slide  financial" id="slide-16" aria-labelledby="title-16" hidden><header class="slide-head"><p class="eyebrow">Investor returns and exit</p><h1 id="title-16" tabindex="-1">Investor returns and buyback</h1><p class="lede">$450,000 structure investment, $80,000 annual rent and a 17.8% gross annual rental yield.</p></header><div class="body"><div class="data-card returns"><h2>Proposed receipts by exit date</h2><div class="exit-row"><h3>3 rental years · investor-elected exit</h3><strong><span class="count" data-value="690000" data-prefix="$" data-suffix="" data-decimals="0">$690,000</span></strong><div class="exit-fill" style="--exit:81.176471%"><div class="whole-bar" aria-hidden="true"><span style="--part:65.217391%;--tone:#2d5f8b"></span><span style="--part:34.782609%;--tone:#a44735"></span></div><div class="bar-keys"></div></div></div><div class="exit-row"><h3>5 rental years · scheduled buyback</h3><strong><span class="count" data-value="850000" data-prefix="$" data-suffix="" data-decimals="0">$850,000</span></strong><div class="exit-fill" style="--exit:100.000000%"><div class="whole-bar" aria-hidden="true"><span style="--part:52.941176%;--tone:#2d5f8b"></span><span style="--part:47.058824%;--tone:#a44735"></span></div><div class="bar-keys"></div></div></div><div class="bar-keys"><span><i style="--key:#2d5f8b"></i>$450,000 return of capital at either exit</span><span><i style="--key:#a44735"></i>Cumulative rent and gross gain of 53.3% or 88.9%</span></div></div><details><summary>Contractual return calculations and asset rights</summary><div class="detail-panel"><div class="stats"><div class="stat"><strong><span class="count" data-value="450000" data-prefix="$" data-suffix="" data-decimals="0">$450,000</span></strong><span>Investor capital</span></div><div class="stat"><strong><span class="count" data-value="80000" data-prefix="$" data-suffix="" data-decimals="0">$80,000</span></strong><span>Annual contractual rent</span></div><div class="stat"><strong><span class="count" data-value="17.8" data-prefix="" data-suffix="%" data-decimals="1">17.8%</span></strong><span>Gross annual rental yield</span></div></div><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">USD</th><th scope="col">3 rental years · investor-elected exit</th><th scope="col">5 rental years · scheduled buyback</th></tr></thead><tbody><tr><th scope="row">Cumulative rent</th><td>$240,000</td><td>$400,000</td></tr><tr><th scope="row">Buyback proceeds</th><td>$450,000</td><td>$450,000</td></tr><tr><th scope="row">Gross cumulative gain</th><td>53.3%</td><td>88.9%</td></tr><tr><th scope="row">Total receipts</th><td>$690,000</td><td>$850,000</td></tr></tbody></table></div><p class="caption">Gross annual rental yield = $80,000 ÷ $450,000. Gross cumulative gain = cumulative rent ÷ original capital.</p><div class="cards" style="--cols:3"><article class="card"><svg class="icon" aria-hidden="true"><use href="#i-game"></use></svg><h2>Equipment investment</h2><p>X Entertainment provides the bowling and related equipment, furnishings and machinery from its own inventory.</p></article><article class="card"><svg class="icon" aria-hidden="true"><use href="#i-asset"></use></svg><h2>Repurposing and third-party leasing</h2><p>The structure can support other leisure or commercial uses and third-party leases, subject to site permissions and contract rights.</p></article><article class="card"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg><h2>Contractual exit</h2><p>Proposed buyback at $450,000 after five rental years, or after three at the investor’s election.</p></article></div></div></details></div><footer class="slide-foot"><span>Proposed terms are subject to definitive agreement.</span></footer></section>
-<section class="slide  delivery-steps" id="slide-17" aria-labelledby="title-17" hidden><header class="slide-head"><p class="eyebrow">Execution and growth</p><h1 id="title-17" tabindex="-1">Factory order to commercial opening</h1><p class="lede">Supplier work and site preparations advance in parallel.</p></header><div class="body"><ol class="milestones"><li style="--step:0"><span class="marker">1</span><strong>Release order</strong><span>~$160k deposit</span></li><li style="--step:1"><span class="marker">2</span><strong>Produce and inspect</strong><span>20–40 days · ~$170k balance and shipping</span></li><li style="--step:2"><span class="marker">3</span><strong>Ship and install</strong><span>UAE arrival ≥3 months from first payment</span></li><li style="--step:3"><span class="marker">4</span><strong>Commission and open</strong><span>Investor rent starts</span></li></ol><div class="steps-copy"><h2>Run site work and production in parallel</h2><p>Progress the Corniche lease and permissions during manufacture. Inspect before dispatch and complete site works, fit-out and safety approvals before opening.</p><details><summary>Factory payment and delivery details</summary><div class="detail-panel"><ol class="steps"><li><span class="step-num">01</span><div><h2>Order placement · ~$160,000</h2><p>Pay the 50% factory deposit after confirming supplier terms and authorizing release.</p></div></li><li><span class="step-num">02</span><div><h2>Factory completion · ~$170,000</h2><p>Allow 20–40 days for production. The balance includes estimated shipping. Inspect before dispatch.</p></div></li><li><span class="step-num">03</span><div><h2>UAE arrival · at least three months</h2><p>Measure from the first payment. Align site readiness and installation with the shipping schedule.</p></div></li></ol></div></details><details><summary>Opening responsibilities and dependencies</summary><div class="detail-panel"><ol class="steps"><li><span class="step-num">01</span><div><h2>Agree terms and pay the deposit</h2><p>Sign preliminary agreements, then release the factory deposit.</p></div></li><li><span class="step-num">02</span><div><h2>Advance the site and production</h2><p>Progress the Ras Al Khaimah lease and permissions alongside Dubai and Sharjah alternatives.</p></div></li><li><span class="step-num">03</span><div><h2>Inspect, ship and install</h2><p>Inspect before dispatch. Allow at least three months from payment to UAE arrival, then complete installation and fit-out.</p></div></li><li><span class="step-num">04</span><div><h2>Commission and open</h2><p>Complete safety checks, insurance and approvals. Rent starts on official commercial opening.</p></div></li></ol></div></details></div></div><footer class="slide-foot"><span>Timing is indicative. UAE arrival precedes installation, fit-out, approvals and commercial opening.</span></footer></section> <section class="slide  film-slide" id="slide-18" aria-labelledby="title-18" hidden><header class="slide-head"><p class="eyebrow">Execution and growth</p><h1 id="title-18" tabindex="-1">How the dome goes up</h1><p class="lede">The construction sequence, from site works to the finished dome.</p></header><div class="body"><div class="film-wrap"><video id="construction-film" class="construction-film" aria-label="Silent AirDome construction sequence" src="assets_final/build-film.mp4" poster="assets_final/film-poster.jpg" preload="metadata" muted playsinline controls></video></div></div><footer class="slide-foot"><span>Silent construction sequence. Illustrative.</span></footer></section> <section class="slide  model-slide" id="slide-19" aria-labelledby="title-19" hidden><header class="slide-head"><p class="eyebrow">Execution and growth</p><h1 id="title-19" tabindex="-1">The X Bowling Air Dome in 3D</h1><p class="lede">Turn the model, switch views or play the build from the ground up.</p></header><div class="body"><div class="assembly"><div id="model" class="model"><img class="poster" src="assets_final/hero.jpg" alt=""><canvas id="gl" tabindex="0" aria-label="3D model of the X Bowling Air Dome. Drag to turn, scroll or pinch to zoom."></canvas><span class="m-hint" id="m-hint">Drag to turn · pinch to zoom</span></div><div class="model-tools"><button id="model-play" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg> Play build</button><button id="model-dusk" type="button" aria-pressed="false" disabled>Dusk</button><button id="model-full" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg> Full screen</button></div><div id="phases" class="phases" role="group" aria-label="Camera views"><button type="button" data-view="street" aria-pressed="true" disabled>Street</button><button type="button" data-view="aerial" aria-pressed="false" disabled>Aerial</button><button type="button" data-view="entrance" aria-pressed="false" disabled>Entrance</button><button type="button" data-view="inside" aria-pressed="false" disabled>Interior cutaway</button><button type="button" data-view="waterfront" aria-pressed="false" disabled>Waterfront</button></div><div id="interior-key" class="interior-key" hidden><span>12 lanes &amp; scoring</span><span>Billiards &amp; gaming</span><span>Café &amp; seating</span></div><p id="model-status" class="caption" aria-live="polite">Loading the 3D model</p></div></div><footer class="slide-foot"><span>Architectural concept. Final design subject to supplier drawings and approvals.</span></footer></section>
-<section class="slide  growth" id="slide-20" aria-labelledby="title-20" hidden><header class="slide-head"><p class="eyebrow">Execution and growth</p><h1 id="title-20" tabindex="-1">From one venue to a four-centre target</h1><p class="lede">The expansion target is subject to funding, suitable sites and approvals.</p></header><div class="body"><div class="growth-track"><div class="launch"><small>Proposed launch</small><strong>Ras Al Khaimah</strong><span>12 lanes at the first venue</span></div><span class="connector" aria-hidden="true"></span><div class="expansion"><small>2027 expansion target</small><strong><span class="count" data-value="3" data-prefix="+" data-suffix=" centres" data-decimals="0">+3 centres</span></strong><span>36 additional lanes · <span class="count" data-value="48" data-prefix="" data-suffix="" data-decimals="0">48</span> total at four centres</span></div></div><div class="cards" style="--cols:3"><article class="card"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg><h2>Shared operations</h2><p>Centralize booking, payments, automated scoring and remote system monitoring.</p></article><article class="card"><svg class="icon" aria-hidden="true"><use href="#i-team"></use></svg><h2>AI-assisted administration</h2><p>Use demand forecasts to support staffing, scheduling and routine reporting.</p></article><article class="card"><svg class="icon" aria-hidden="true"><use href="#i-asset"></use></svg><h2>Flexible expansion</h2><p>Deploy adaptable structures for other activities or lease them to third-party operators.</p></article></div></div><footer class="slide-foot"><span>Lane inventory is management-reported. Expansion targets sit outside the first-venue forecast.</span></footer></section>
-<section class="slide dark" id="slide-21" aria-labelledby="title-21" hidden><header class="slide-head"><p class="eyebrow">Execution and growth</p><h1 id="title-21" tabindex="-1">Decision and next steps</h1><p class="lede">Proposed investment in the first X Bowling structure.</p></header><div class="body"><div class="stats"><div class="stat"><strong><span class="count" data-value="450000" data-prefix="$" data-suffix="" data-decimals="0">$450,000</span></strong><span>Structure investment</span></div><div class="stat"><strong><span class="count" data-value="80000" data-prefix="$" data-suffix="" data-decimals="0">$80,000</span></strong><span>Annual rent from opening</span></div><div class="stat"><strong><span class="count" data-value="450000" data-prefix="$" data-suffix="" data-decimals="0">$450,000</span></strong><span>Proposed full-value buyback</span></div></div><ol class="steps"><li><span class="step-num">01</span><div><h2>Agree terms and sign</h2><p>Document structure ownership, rent dates, buyback funding and mechanics, plus relocation and third-party use rights.</p></div></li><li><span class="step-num">02</span><div><h2>Authorize the factory order</h2><p>Confirm supplier scope, inspection, freight and deposit release. X Entertainment bears government rent, fees and charges.</p></div></li><li><span class="step-num">03</span><div><h2>Deliver and open</h2><p>Complete site works, installation and commissioning. Confirm the official opening date for rent commencement.</p></div></li></ol></div><footer class="slide-foot"><span>Scheduled buyback after five rental years, or after three at investor election.</span></footer></section></main>
-<footer class="controls"><span>X Bowling Air Dome</span><button id="present-exit" class="exit" type="button" hidden>Exit</button><div class="pager"><button id="previous" class="prev" aria-label="Previous slide"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><output id="slide-count" aria-live="polite">01 / 21</output><button id="next" aria-label="Next slide"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></footer>
+<section class="slide  delivery" id="slide-17" aria-labelledby="title-17" hidden><header class="slide-head"><p class="eyebrow">Execution and growth</p><h1 id="title-17" tabindex="-1">Factory order to commercial opening</h1><p class="lede">Supplier work and site preparations advance in parallel.</p></header><div class="body"><div class="ph-tabs" role="tablist" aria-label="Delivery"><button type="button" role="tab">Timeline</button><button type="button" role="tab">Build</button><button type="button" role="tab">3D model</button></div><div class="ph-pane ph-steps"><ol class="milestones"><li style="--step:0"><span class="marker">1</span><strong>Release order</strong><span>~$160k deposit</span></li><li style="--step:1"><span class="marker">2</span><strong>Produce and inspect</strong><span>20–40 days · ~$170k balance and shipping</span></li><li style="--step:2"><span class="marker">3</span><strong>Ship and install</strong><span>UAE arrival ≥3 months from first payment</span></li><li style="--step:3"><span class="marker">4</span><strong>Commission and open</strong><span>Investor rent starts</span></li></ol><div class="steps-copy"><h2>Run site work and production in parallel</h2><p>Progress the Corniche lease and permissions during manufacture. Inspect before dispatch and complete site works, fit-out and safety approvals before opening.</p><details><summary>Factory payment and delivery details</summary><div class="detail-panel"><ol class="steps"><li><span class="step-num">01</span><div><h2>Order placement · ~$160,000</h2><p>Pay the 50% factory deposit after confirming supplier terms and authorizing release.</p></div></li><li><span class="step-num">02</span><div><h2>Factory completion · ~$170,000</h2><p>Allow 20–40 days for production. The balance includes estimated shipping. Inspect before dispatch.</p></div></li><li><span class="step-num">03</span><div><h2>UAE arrival · at least three months</h2><p>Measure from the first payment. Align site readiness and installation with the shipping schedule.</p></div></li></ol></div></details><details><summary>Opening responsibilities and dependencies</summary><div class="detail-panel"><ol class="steps"><li><span class="step-num">01</span><div><h2>Agree terms and pay the deposit</h2><p>Sign preliminary agreements, then release the factory deposit.</p></div></li><li><span class="step-num">02</span><div><h2>Advance the site and production</h2><p>Progress the Ras Al Khaimah lease and permissions alongside Dubai and Sharjah alternatives.</p></div></li><li><span class="step-num">03</span><div><h2>Inspect, ship and install</h2><p>Inspect before dispatch. Allow at least three months from payment to UAE arrival, then complete installation and fit-out.</p></div></li><li><span class="step-num">04</span><div><h2>Commission and open</h2><p>Complete safety checks, insurance and approvals. Rent starts on official commercial opening.</p></div></li></ol></div></details></div></div><div class="ph-pane ph-film" hidden><video id="construction-film" class="construction-film" aria-label="Silent AirDome construction sequence" src="assets_final/build-film.mp4" poster="assets_final/film-poster.jpg" preload="metadata" muted playsinline controls></video><p class="caption">Silent construction sequence, from site works to the finished dome.</p></div><div class="ph-pane ph-model" hidden><div class="assembly"><div id="model" class="model"><img class="poster" src="assets_final/hero.jpg" alt=""><canvas id="gl" tabindex="0" aria-label="3D model of the X Bowling Air Dome. Drag to turn, scroll or pinch to zoom."></canvas><span class="m-hint" id="m-hint">Drag to turn · pinch to zoom</span></div><div class="model-tools"><button id="model-play" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg> Play build</button><button id="model-dusk" type="button" aria-pressed="false" disabled>Dusk</button><button id="model-full" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg> Full screen</button></div><div id="phases" class="phases" role="group" aria-label="Camera views"><button type="button" data-view="street" aria-pressed="true" disabled>Street</button><button type="button" data-view="aerial" aria-pressed="false" disabled>Aerial</button><button type="button" data-view="entrance" aria-pressed="false" disabled>Entrance</button><button type="button" data-view="inside" aria-pressed="false" disabled>Interior cutaway</button><button type="button" data-view="waterfront" aria-pressed="false" disabled>Waterfront</button></div><div id="interior-key" class="interior-key" hidden><span>12 lanes &amp; scoring</span><span>Billiards &amp; gaming</span><span>Café &amp; seating</span></div><p id="model-status" class="caption" aria-live="polite">Loading the 3D model</p></div></div></div><footer class="slide-foot"><span>Timing is indicative. UAE arrival precedes installation, fit-out, approvals and commercial opening.</span></footer></section>
+<section class="slide  growth" id="slide-18" aria-labelledby="title-18" hidden><header class="slide-head"><p class="eyebrow">Execution and growth</p><h1 id="title-18" tabindex="-1">From one venue to a four-centre target</h1><p class="lede">The expansion target is subject to funding, suitable sites and approvals.</p></header><div class="body"><div class="growth-track"><div class="launch"><small>Proposed launch</small><strong>Ras Al Khaimah</strong><span>12 lanes at the first venue</span></div><span class="connector" aria-hidden="true"></span><div class="expansion"><small>2027 expansion target</small><strong><span class="count" data-value="3" data-prefix="+" data-suffix=" centres" data-decimals="0">+3 centres</span></strong><span>36 additional lanes · <span class="count" data-value="48" data-prefix="" data-suffix="" data-decimals="0">48</span> total at four centres</span></div></div><div class="cards" style="--cols:3"><article class="card"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg><h2>Shared operations</h2><p>Centralize booking, payments, automated scoring and remote system monitoring.</p></article><article class="card"><svg class="icon" aria-hidden="true"><use href="#i-team"></use></svg><h2>AI-assisted administration</h2><p>Use demand forecasts to support staffing, scheduling and routine reporting.</p></article><article class="card"><svg class="icon" aria-hidden="true"><use href="#i-asset"></use></svg><h2>Flexible expansion</h2><p>Deploy adaptable structures for other activities or lease them to third-party operators.</p></article></div></div><footer class="slide-foot"><span>Lane inventory is management-reported. Expansion targets sit outside the first-venue forecast.</span></footer></section>
+<section class="slide dark" id="slide-19" aria-labelledby="title-19" hidden><header class="slide-head"><p class="eyebrow">Execution and growth</p><h1 id="title-19" tabindex="-1">Decision and next steps</h1><p class="lede">Proposed investment in the first X Bowling structure.</p></header><div class="body"><div class="stats"><div class="stat"><strong><span class="count" data-value="450000" data-prefix="$" data-suffix="" data-decimals="0">$450,000</span></strong><span>Structure investment</span></div><div class="stat"><strong><span class="count" data-value="80000" data-prefix="$" data-suffix="" data-decimals="0">$80,000</span></strong><span>Annual rent from opening</span></div><div class="stat"><strong><span class="count" data-value="450000" data-prefix="$" data-suffix="" data-decimals="0">$450,000</span></strong><span>Proposed full-value buyback</span></div></div><ol class="steps"><li><span class="step-num">01</span><div><h2>Agree terms and sign</h2><p>Document structure ownership, rent dates, buyback funding and mechanics, plus relocation and third-party use rights.</p></div></li><li><span class="step-num">02</span><div><h2>Authorize the factory order</h2><p>Confirm supplier scope, inspection, freight and deposit release. X Entertainment bears government rent, fees and charges.</p></div></li><li><span class="step-num">03</span><div><h2>Deliver and open</h2><p>Complete site works, installation and commissioning. Confirm the official opening date for rent commencement.</p></div></li></ol></div><footer class="slide-foot"><span>Scheduled buyback after five rental years, or after three at investor election.</span></footer></section></main>
+<footer class="controls"><span>X Bowling Air Dome</span><button id="present-exit" class="exit" type="button" hidden>Exit</button><div class="pager"><button id="previous" class="prev" aria-label="Previous slide"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><output id="slide-count" aria-live="polite">01 / 19</output><button id="next" aria-label="Next slide"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></footer>
 </div>
-<dialog id="contents" aria-labelledby="contents-title"><div class="dialog-head"><h2 id="contents-title">Slides</h2><form method="dialog"><button>Close</button></form></div><ol><li><a href="#1">X Bowling Air Dome investment</a></li><li><a href="#2">Presentation overview</a></li><li><a href="#3">A $450,000 structure investment</a></li><li><a href="#4">X Entertainment’s operating platform</a></li><li><a href="#5">The leadership team</a></li><li><a href="#6">Ras Al Khaimah waterfront launch</a></li><li><a href="#7">The guest experience and its customers</a></li><li><a href="#8">A flexible 1,375 m² commercial building</a></li><li><a href="#9">Air-supported technology and safety</a></li><li><a href="#10">Capital budget and operator investment</a></li><li><a href="#11">Ras Al Khaimah sales benchmark</a></li><li><a href="#12">Year 1 operating economics</a></li><li><a href="#13">Power, energy and utilities</a></li><li><a href="#14">Five-year operating forecast</a></li><li><a href="#15">Downside and investor rent coverage</a></li><li><a href="#16">Investor returns and buyback</a></li><li><a href="#17">Factory order to commercial opening</a></li><li><a href="#18">How the dome goes up</a></li><li><a href="#19">The X Bowling Air Dome in 3D</a></li><li><a href="#20">From one venue to a four-centre target</a></li><li><a href="#21">Decision and next steps</a></li></ol></dialog>
+<dialog id="contents" aria-labelledby="contents-title"><div class="dialog-head"><h2 id="contents-title">Slides</h2><form method="dialog"><button>Close</button></form></div><ol><li><a href="#1">X Bowling Air Dome investment</a></li><li><a href="#2">Presentation overview</a></li><li><a href="#3">A $450,000 structure investment</a></li><li><a href="#4">X Entertainment’s operating platform</a></li><li><a href="#5">The leadership team</a></li><li><a href="#6">Ras Al Khaimah waterfront launch</a></li><li><a href="#7">The guest experience and its customers</a></li><li><a href="#8">A flexible 1,375 m² commercial building</a></li><li><a href="#9">Air-supported technology and safety</a></li><li><a href="#10">Capital budget and operator investment</a></li><li><a href="#11">Ras Al Khaimah sales benchmark</a></li><li><a href="#12">Year 1 operating economics</a></li><li><a href="#13">Power, energy and utilities</a></li><li><a href="#14">Five-year operating forecast</a></li><li><a href="#15">Downside and investor rent coverage</a></li><li><a href="#16">Investor returns and buyback</a></li><li><a href="#17">Factory order to commercial opening</a></li><li><a href="#18">From one venue to a four-centre target</a></li><li><a href="#19">Decision and next steps</a></li></ol></dialog>
 
 <script type="module">
 const $=s=>document.querySelector(s);
@@ -813,8 +856,10 @@ function go(index,focus=false){
     slides[current].hidden=true;
     slides[current].classList.remove('enter');
     slides[current].querySelectorAll('.count').forEach(el=>{el.textContent=el.dataset.final;});
-    if(slides[current].querySelector('#construction-film'))$('#construction-film').pause();
-    if(slides[current].querySelector('#model'))pauseBuild();
+    if(slides[current].classList.contains('delivery')){
+      $('#construction-film').pause();
+      pauseBuild();
+    }
   }
   current=next;
   const slide=slides[current];
@@ -829,8 +874,10 @@ function go(index,focus=false){
   window.scrollTo(0,0);
   if(focus)slide.querySelector('h1').focus({preventScroll:true});
   countUp(slide);
-  if(slide.querySelector('#construction-film'))$('#construction-film').play().catch(()=>{});
-  if(slide.querySelector('#model'))activateBuild();
+  if(slide.classList.contains('delivery')){
+    if(!$('#construction-film').closest('[hidden]'))$('#construction-film').play().catch(()=>{});
+    activateBuild();
+  }
 }
 function route(){
   const requested=Number(location.hash.slice(1));
@@ -941,8 +988,84 @@ slides.forEach(s=>{s.hidden=true;});go(route());
 
 </script>
 <script>
-(()=>{const deck=document.querySelector('.deck');let last=Number(location.hash.slice(1))||1;
-addEventListener('hashchange',()=>{const n=Number(location.hash.slice(1))||1;deck.style.setProperty('--dir',n<last?-1:1);last=n;deck.scrollTop=0;});
-const fs=document.getElementById('fullscreen');if(fs)fs.addEventListener('click',()=>{try{screen.orientation?.unlock?.()}catch{}},true);})();
+(()=>{
+const deck=document.querySelector('.deck');
+const root=document.documentElement;
+let last=Number(location.hash.slice(1))||1;
+const active=()=>document.querySelector('.slide:not([hidden])');
+
+/* every slide fits the screen: shrink a little when needed, never past 76% */
+function fit(){
+  const sl=active(); if(!sl)return;
+  const avail=deck.clientHeight;
+  root.style.setProperty('--avail',avail+'px');
+  sl.style.zoom='';sl.style.minHeight='';sl.classList.remove('is-fitted');
+  if(sl.querySelector('details[open]')||sl.querySelector('#model'))return;
+  sl.style.minHeight='0px';
+  let h=sl.getBoundingClientRect().height,k=1;
+  for(let t=0;t<4&&h>avail+1;t++){
+    k=Math.max(.76,k*avail/h);sl.style.zoom=k;
+    h=sl.getBoundingClientRect().height;
+    if(k===.76)break;
+  }
+  sl.style.minHeight=(avail/k)+'px';
+  if(k<1)sl.classList.add('is-fitted');
+  sl.dataset.fit=k.toFixed(2);
+}
+let fitTimer=0;const refit=()=>{cancelAnimationFrame(fitTimer);fitTimer=requestAnimationFrame(fit);};
+addEventListener('resize',refit);
+addEventListener('orientationchange',()=>setTimeout(refit,300));
+document.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS')refit();},true);
+document.querySelectorAll('.slide img').forEach(img=>{if(!img.complete)img.addEventListener('load',refit,{once:true});});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refit);
+
+addEventListener('hashchange',()=>{
+  const n=Number(location.hash.slice(1))||1;
+  deck.style.setProperty('--dir',n<last?-1:1);last=n;deck.scrollTop=0;
+  refit();
+});
+requestAnimationFrame(fit);
+
+/* slide 17: steps, build video and 3D model as three tabs on one slide */
+const tabs=document.querySelector('.ph-tabs');
+if(tabs){
+  const btns=[...tabs.querySelectorAll('button')],panes=[...document.querySelectorAll('.ph-pane')];
+  const film=document.getElementById('construction-film');
+  const show=i=>{
+    btns.forEach((b,j)=>b.setAttribute('aria-selected',String(j===i)));
+    panes.forEach((p,j)=>{p.hidden=j!==i;});
+    if(film){if(i===1)film.play().catch(()=>{});else film.pause();}
+    if(i===2)setTimeout(()=>dispatchEvent(new Event('resize')),30);
+  };
+  btns.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+  addEventListener('hashchange',()=>setTimeout(()=>{if(active()&&active().contains(tabs))show(0);},0));
+  show(0);
+}
+
+const fs=document.getElementById('fullscreen');
+if(fs)fs.addEventListener('click',()=>{try{screen.orientation?.unlock?.()}catch{}},true);
+})();
+</script>
+<script>
+(()=>{const q=new URLSearchParams(location.search);if(!q.has('audit'))return;
+const which=q.get('audit');const sizes=[[360,640],[390,700],[430,800]];
+const file=location.pathname.split('/').pop();
+document.body.innerHTML='';document.body.style.cssText='margin:0;background:#ddd;font:12px monospace';
+const wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:16px;padding:12px;align-items:flex-start';document.body.append(wrap);
+const out=document.createElement('pre');out.id='audit-out';out.style.cssText='padding:12px;white-space:pre-wrap;margin:0';document.body.append(out);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const lines=[];
+function measure(f,w,n){const d=f.contentDocument,deck=d.querySelector('.deck'),sl=d.querySelector('.slide:not([hidden])');
+  const W=d.documentElement.clientWidth;const over=Math.round(deck.scrollHeight-deck.clientHeight);
+  const wide=[];sl.querySelectorAll('*').forEach(el=>{if(el.closest('.table-scroll')&&!el.classList.contains('table-scroll'))return;if(el.closest('svg')&&el.tagName!=='svg')return;const r=el.getBoundingClientRect();if(r.width&&(r.right>W+1||r.left<-1))wide.push((el.className&&el.className.baseVal===undefined?el.tagName.toLowerCase()+'.'+String(el.className).split(' ')[0]:el.tagName.toLowerCase())+'('+Math.round(r.right-W)+')');});
+  const fitk=sl.dataset.fit||'-';
+  if(over>0||wide.length||fitk!=='1.00')lines.push(w+' s'+n+' fit '+fitk+(over>0?' DOWN +'+over:'')+(wide.length?' WIDE '+[...new Set(wide)].slice(0,4).join(' '):''));}
+(async()=>{const frames=sizes.map(([w,h])=>{const f=document.createElement('iframe');f.width=w;f.height=h;f.style.cssText='border:0;background:#fff;flex:none';f.src=file+'?frame#'+(which==='all'?1:which);wrap.append(f);return f;});
+  await Promise.all(frames.map(f=>new Promise(r=>f.onload=r)));await sleep(1500);
+  if(which!=='all'){frames.forEach((f,i)=>measure(f,sizes[i][0],which));out.textContent=lines.join('\n')||'all fit';return;}
+  const N=frames[0].contentDocument.querySelectorAll('.slide').length;
+  for(let n=1;n<=N;n++){frames.forEach(f=>{f.contentWindow.location.hash=String(n);});await sleep(1400);frames.forEach((f,i)=>measure(f,sizes[i][0],n));out.textContent='running '+n+'/'+N+'\n'+lines.join('\n');}
+  out.textContent='DONE '+N+'\n'+(lines.join('\n')||'all fit');})();
+})();
 </script>
 </body></html>
