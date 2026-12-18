@@ -574,6 +574,9 @@ document.querySelectorAll('.slide details').forEach(d=>{d.open=false;d.querySele
 shX.addEventListener('click',close);sheet.querySelector('.ph-sheet-bg').addEventListener('click',close);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&from){e.stopPropagation();close();}},true);
 addEventListener('hashchange',close);
+/* test hook: ?frame=360 narrows the framed phone on a wide screen */
+{const fw=Number(new URLSearchParams(location.search).get('frame'));const sh=document.querySelector('.shell');
+ if(fw>=320&&fw<=600&&innerWidth>=620&&sh){sh.style.width=fw+'px';sh.style.marginLeft=(-fw/2)+'px';refit();}}
 /* audit: ?audit=all reports fit and overflow for every slide */
 if(new URLSearchParams(location.search).get('audit')==='all'){
   setTimeout(()=>{const out=[];const cur=location.hash;
