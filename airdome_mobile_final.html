@@ -1367,26 +1367,4 @@ const fs=document.getElementById('fullscreen');
 if(fs)fs.addEventListener('click',()=>{try{screen.orientation?.unlock?.()}catch{}},true);
 })();
 </script>
-<script>
-(()=>{const q=new URLSearchParams(location.search);if(!q.has('audit'))return;
-const which=q.get('audit');const sizes=[[360,640],[390,700],[430,800]];
-const file=location.pathname.split('/').pop();
-document.body.innerHTML='';document.body.style.cssText='margin:0;background:#ddd;font:12px monospace';
-const wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:16px;padding:12px;align-items:flex-start';document.body.append(wrap);
-const out=document.createElement('pre');out.id='audit-out';out.style.cssText='padding:12px;white-space:pre-wrap;margin:0';document.body.append(out);
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const lines=[];
-function measure(f,w,n){const d=f.contentDocument,deck=d.querySelector('.deck'),sl=d.querySelector('.slide:not([hidden])');
-  const W=d.documentElement.clientWidth;const over=Math.round(deck.scrollHeight-deck.clientHeight);
-  const wide=[];sl.querySelectorAll('*').forEach(el=>{if(el.closest('.table-scroll')&&!el.classList.contains('table-scroll'))return;{const rr=el.closest('.ph-rail,.phases,.model-tools');if(rr&&rr!==el)return;}if(el.closest('svg')&&el.tagName!=='svg')return;const r=el.getBoundingClientRect();if(r.width&&(r.right>W+1||r.left<-1))wide.push((el.className&&el.className.baseVal===undefined?el.tagName.toLowerCase()+'.'+String(el.className).split(' ')[0]:el.tagName.toLowerCase())+'('+Math.round(r.right-W)+')');});
-  const fitk=sl.dataset.fit||'-';
-  if(over>0||wide.length||fitk!=='1.00')lines.push(w+' s'+n+' fit '+fitk+(over>0?' DOWN +'+over:'')+(wide.length?' WIDE '+[...new Set(wide)].slice(0,4).join(' '):''));}
-(async()=>{const frames=sizes.map(([w,h])=>{const f=document.createElement('iframe');f.width=w;f.height=h;f.style.cssText='border:0;background:#fff;flex:none';f.src=file+'?frame='+Date.now()+'#'+(which==='all'?1:which);wrap.append(f);return f;});
-  await Promise.all(frames.map(f=>new Promise(r=>f.onload=r)));await sleep(1500);
-  if(which!=='all'){frames.forEach((f,i)=>measure(f,sizes[i][0],which));out.textContent=lines.join('\n')||'all fit';return;}
-  const N=frames[0].contentDocument.querySelectorAll('.slide').length;
-  for(let n=1;n<=N;n++){frames.forEach(f=>{f.contentWindow.location.hash=String(n);});await sleep(1400);frames.forEach((f,i)=>measure(f,sizes[i][0],n));out.textContent='running '+n+'/'+N+'\n'+lines.join('\n');}
-  out.textContent='DONE '+N+'\n'+(lines.join('\n')||'all fit');})();
-})();
-</script>
 </body></html>
