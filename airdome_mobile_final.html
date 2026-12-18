@@ -825,6 +825,18 @@ html.ph .ph-sheet-body table{width:100%;font-size:11.5px}
 html.ph .ph-sheet-body :is(p,li,td,th){color:var(--tx)}
 html.ph .ph-sheet-body .cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
 
+/* detail panels: readable table headers, records instead of wide tables */
+html.ph thead th{color:#fffdf7!important;background:transparent!important}
+html.ph .ph-hide{display:none!important}
+html.ph .ph-recs{display:grid;gap:8px}
+html.ph .ph-rec{background:#fffdf7;border:1px solid var(--line);border-radius:14px;padding:9px 11px}
+html.ph .ph-rec h3{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--tx);line-height:1.25}
+html.ph .ph-rec dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px}
+html.ph .ph-rec dl.n2,html.ph .ph-rec dl.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.ph .ph-rec dl>div{min-width:0}
+html.ph .ph-rec dt{font-size:9.5px;color:#5a6270;line-height:1.25;letter-spacing:.02em}
+html.ph .ph-rec dd{margin:1px 0 0;font-size:12px;font-weight:600;color:var(--tx);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
 </style><!--
 Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) InstrumentSerif-Italic.ttf: Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
 
@@ -1315,6 +1327,29 @@ shClose.addEventListener('click',closeSheet);sheet.querySelector('.ph-sheet-bg')
 addEventListener('keydown',e=>{if(e.key==='Escape'&&shFrom){e.stopPropagation();closeSheet();}},true);
 addEventListener('hashchange',closeSheet);
 
+/* wide tables in detail panels: one tidy record per row, no sideways scroll */
+[...document.querySelectorAll('.slide details table')].forEach(tb=>{
+  const head=[...tb.querySelectorAll('thead th')].map(th=>th.textContent.trim());
+  if(head.length<4)return;
+  const wrap=document.createElement('div');wrap.className='ph-recs';
+  [...tb.querySelectorAll('tbody tr')].forEach(tr=>{
+    const cells=[...tr.children];const rec=document.createElement('div');rec.className='ph-rec';
+    const h=document.createElement('h3');h.textContent=cells[0].textContent.trim();rec.appendChild(h);
+    const g=document.createElement('dl');g.className='n'+(cells.length-1);
+    cells.slice(1).forEach((c,i)=>{const d=document.createElement('div');
+      const dt=document.createElement('dt');dt.textContent=head[i+1]||'';
+      const dd=document.createElement('dd');dd.textContent=c.textContent.trim();
+      d.append(dt,dd);g.appendChild(d);});
+    rec.appendChild(g);wrap.appendChild(rec);
+  });
+  const box=tb.closest('.table-scroll')||tb;box.classList.add('ph-hide');box.after(wrap);
+});
+/* building drawing: give the end-elevation measure its own line below the label */
+(()=>{const sv=document.querySelector('#slide-8 .plan svg');if(!sv)return;
+ sv.setAttribute('viewBox','0 0 680 408');
+ [...sv.querySelectorAll('path.dim')].forEach(d=>{if(d.getAttribute('d')==='M465 363.4H640')d.setAttribute('d','M465 374H640M465 368v12M640 368v12');});
+ [...sv.querySelectorAll('text')].forEach(t=>{if(t.getAttribute('y')==='379.4')t.setAttribute('y','400');});
+})();
 const fs=document.getElementById('fullscreen');
 if(fs)fs.addEventListener('click',()=>{try{screen.orientation?.unlock?.()}catch{}},true);
 })();
