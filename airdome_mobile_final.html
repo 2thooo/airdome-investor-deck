@@ -722,6 +722,57 @@ html.ph dialog button{background:var(--glass);border:1px solid var(--line);color
 
 html.ph .growth-track .expansion :is(small,strong,span){color:#fffdf7!important}
 html.ph .growth-track .expansion small{color:#eac3a9!important}
+/* ---- round 2: figures revised for phone ---- */
+/* 4 services title stays above the tiles */
+html.ph .split figure>figcaption.svc-title{position:static!important;background:none!important;backdrop-filter:none!important;padding:0!important;border-radius:0!important;font-size:10px!important;font-weight:700!important}
+html.ph .svc li{padding:9px 8px!important}
+/* 8 plan drawing: full width, labels large enough to read */
+html.ph .plan svg{max-height:none!important;width:100%!important;height:auto!important}
+html.ph .plan text{font-size:22px!important}
+html.ph .plan text.lab{font-size:19px!important}
+html.ph .plan .ln{stroke-width:2.4!important}
+html.ph .plan .dim{stroke-width:1.8!important}
+html.ph .plan figcaption{font-size:10px!important;font-weight:500!important;margin-top:6px!important}
+html.ph #slide-8 .ph-rail{grid-auto-flow:row!important;grid-template-columns:2fr 3fr!important;grid-auto-columns:auto!important;overflow:visible!important}
+html.ph #slide-8 .ph-rail+.ph-dots{display:none!important}
+html.ph #slide-8 .card{padding:11px 10px!important}
+html.ph #slide-8 .card p{font-size:11.5px!important;line-height:1.4!important}
+/* 9 photos a little shorter so the slide fits */
+html.ph .pair img{height:clamp(100px,17vh,170px)!important}
+html.ph #slide-9 .split>div:last-child figure img{height:clamp(96px,16vh,170px)!important}
+/* 13 tables: values never wrap, totals stand out */
+html.ph td{white-space:nowrap!important;text-align:right}
+html.ph #slide-13 tbody tr:last-child :is(th,td){font-weight:750!important;background:#efe8da!important}
+html.ph #slide-15 td{text-align:left}
+/* 14 forecast: stacked columns with values */
+html.ph #slide-14 svg.forecast,html.ph #slide-14 .legend{display:none!important}
+html.ph .ph-fc{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:12px 10px 10px}
+html.ph .ph-fc-cols{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;height:clamp(170px,30vh,260px)}
+html.ph .ph-fc-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;text-align:center;min-width:0}
+html.ph .ph-fc-col b{font:400 clamp(13px,3.7vw,16px)/1 "Instrument Serif",Georgia,serif;color:var(--tx);margin-bottom:5px;white-space:nowrap}
+html.ph .ph-fc-bar{display:flex;flex-direction:column;border-radius:9px 9px 4px 4px;overflow:hidden;transform-origin:bottom}
+html.ph .ph-fc-bar i{display:flex;align-items:center;justify-content:center;min-height:0}
+html.ph .ph-fc-bar .s{background:linear-gradient(180deg,#bd5f46,#a24635)}
+html.ph .ph-fc-bar .c{background:linear-gradient(180deg,#4f7aa3,#2d5f8b)}
+html.ph .ph-fc-bar em{font:700 9.5px/1 Manrope,system-ui,sans-serif;font-style:normal;color:#fffdf7;letter-spacing:-.01em}
+html.ph .ph-fc-col span{font-size:10.5px;font-weight:650;color:var(--mu);margin-top:6px}
+html.ph .ph-fc-key{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin-top:9px;font-size:10.5px;color:var(--mu)}
+html.ph .ph-fc-key span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+html.ph .ph-fc-key .s::before{background:#a24635}html.ph .ph-fc-key .c::before{background:#2d5f8b}
+html.ph .ph-fc-key .r::before{background:none;border:1.5px solid var(--tx)}
+html.ph .slide.enter .ph-fc-bar{animation:phGrowY .9s cubic-bezier(.17,.74,.27,1) both;animation-delay:calc(.3s + var(--i,0) * 90ms)}
+html.ph .slide.enter .ph-fc-col b{animation:phPop .5s ease both;animation-delay:calc(.7s + var(--i,0) * 90ms)}
+/* 15 coverage bars */
+html.ph .ph-cov{display:block;height:6px;border-radius:9px;background:#ece5d6;margin-top:7px;position:relative;overflow:hidden}
+html.ph .ph-cov::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:9px;background:linear-gradient(90deg,#2d5f8b,#a24635);transform-origin:left}
+html.ph .slide.enter .ph-cov::after{animation:phGrowX .9s cubic-bezier(.17,.74,.27,1) .45s both}
+@keyframes phGrowX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* 17 the two detail rows sit side by side */
+html.ph .delivery-steps .body>div:last-child{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+html.ph .delivery-steps .body>div:last-child>:not(details),html.ph .delivery-steps .body>div:last-child>details[open]{grid-column:1/-1}
+html.ph .delivery-steps .body>div:last-child>details summary{font-size:11.5px!important}
+/* 20 counter inside the expansion card keeps the large figure size */
+html.ph .growth-track strong .count{font-size:inherit!important;color:inherit!important;line-height:inherit}
 
 </style><!--
 Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) InstrumentSerif-Italic.ttf: Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
@@ -1146,6 +1197,25 @@ rails.forEach(r=>{
   r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,60);
   addEventListener('hashchange',()=>{r.scrollLeft=0;setTimeout(upd,60);});
 });
+
+/* 14: phone forecast chart, stacked columns built from the slide's own table */
+(()=>{const sl=document.getElementById('slide-14');if(!sl)return;
+  const t=sl.querySelector('details table');const svg=sl.querySelector('svg.forecast');if(!t||!svg)return;
+  const yrs=[...t.querySelectorAll('thead th')].slice(1).map(x=>x.textContent.trim());
+  const row=n=>{const r=[...t.querySelectorAll('tbody tr')].find(tr=>tr.querySelector('th').textContent.trim()===n);return r?[...r.querySelectorAll('td')].map(td=>Number(td.textContent.replace(/[^0-9.]/g,''))):null;};
+  const rev=row('Revenue'),cost=row('Operating costs'),sur=row('Operating surplus');if(!rev||!cost||!sur)return;
+  const mx=Math.max(...rev);const m=v=>'$'+(v/1e6).toFixed(2)+'M';const k=v=>'$'+Math.round(v/1000)+'k';
+  const box=document.createElement('div');box.className='ph-fc';box.setAttribute('role','img');
+  box.setAttribute('aria-label','Revenue each year from '+yrs[0]+' to '+yrs[yrs.length-1]+', split into operating surplus and operating costs.');
+  box.innerHTML='<div class="ph-fc-cols">'+yrs.map((y,i)=>'<div class="ph-fc-col" style="--i:'+i+'"><b>'+m(rev[i])+'</b><div class="ph-fc-bar" style="height:'+(rev[i]/mx*100).toFixed(1)+'%"><i class="s" style="flex:'+sur[i]+'"><em>'+k(sur[i])+'</em></i><i class="c" style="flex:'+cost[i]+'"><em>'+k(cost[i])+'</em></i></div><span>'+y+'</span></div>').join('')+'</div>'
+   +'<div class="ph-fc-key"><span class="s">Operating surplus</span><span class="c">Operating costs</span><span class="r">Column total = revenue</span></div>';
+  svg.after(box);
+})();
+/* 15: coverage bars under each multiple */
+(()=>{const sl=document.getElementById('slide-15');if(!sl)return;
+  const st=[...sl.querySelectorAll('.stats .stat')];const v=st.map(s=>Number(s.querySelector('.count')?.dataset.value||0));const mx=Math.max(...v)||1;
+  st.forEach((s,i)=>{const e=document.createElement('em');e.className='ph-cov';e.setAttribute('aria-hidden','true');e.style.setProperty('--w',(v[i]/mx*100).toFixed(1)+'%');s.append(e);});
+})();
 /* stagger order for grid items */
 document.querySelectorAll('.stats,.cards,.chapters,.svc ul,.people,.steps,.milestones,.visual-pair,.experiences,.pair').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
 
